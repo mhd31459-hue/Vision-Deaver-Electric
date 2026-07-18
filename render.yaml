@@ -2,16 +2,12 @@ services:
   - type: web
     name: vde-takeoff
     runtime: python
-    plan: starter          # persistent disks require a paid instance; free tier has no disk
+    plan: free             # DEMO: free tier — sleeps after 15 min idle, NO persistent disk.
+                           # Saved jobs reset on sleep/redeploy. For production: plan: starter
+                           # + a disk at /var/data and DATA_DIR=/var/data (see git history).
     buildCommand: "echo 'stdlib only — nothing to install'"
     startCommand: "python serve.py"
     envVars:
       - key: HOST
         value: 0.0.0.0
-      - key: DATA_DIR
-        value: /var/data
-      # PORT is injected by Render automatically
-    disk:
-      name: vde-jobs
-      mountPath: /var/data
-      sizeGB: 1
+      # PORT is injected by Render automatically; DATA_DIR defaults to ./data (ephemeral)
