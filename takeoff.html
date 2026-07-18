@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VDE Takeoff — Electrical Plan Markup</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root{
+    --bg:#1e2126; --panel:#262a31; --panel2:#2d323b; --line:#3a404b;
+    --text:#e8eaed; --dim:#9aa3af; --accent:#4c9aff; --mark:#e03131; --ok:#37b24d; --warn:#f59f00;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%; overflow:hidden;}
+  body{font:13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); display:flex; flex-direction:column;}
+
+  /* ---------- toolbar ---------- */
+  #toolbar{display:flex; align-items:center; gap:6px; padding:6px 10px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap;}
+  #toolbar .grp{display:flex; align-items:center; gap:4px; padding-right:8px; border-right:1px solid var(--line);}
+  #toolbar .grp:last-child{border-right:none;}
+  button, select{background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:5px; padding:5px 9px; cursor:pointer; font:inherit;}
+  button:hover{border-color:var(--accent);}
+  button.active{background:var(--accent); color:#fff; border-color:var(--accent);}
+  button:disabled{opacity:.4; cursor:default;}
+  .brand{font-weight:700; margin-right:6px; color:var(--accent); white-space:nowrap;}
+  #fileName{color:var(--dim); max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+
+  /* ---------- layout ---------- */
+  #main{flex:1; display:flex; min-height:0;}
+  #left{width:172px; background:var(--panel); border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0;}
+  #pages{overflow-y:auto; padding:8px; border-bottom:1px solid var(--line); max-height:34%;}
+  .thumb{margin-bottom:8px; cursor:pointer; border:2px solid transparent; border-radius:4px; text-align:center; padding:3px;}
+  .thumb.cur{border-color:var(--accent);}
+  .thumb canvas{background:#fff; width:100%; border-radius:2px;}
+  .thumb .pn{color:var(--dim); font-size:11px;}
+  #palette{flex:1; overflow-y:auto; padding:8px;}
+  #palette h3, #tally h3, #selInfo h3, #siteBox h3{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); margin:6px 0;}
+  #siteBox{padding:8px; border-top:1px solid var(--line); max-height:38%; overflow-y:auto;}
+  #siteBox .srow{display:flex; align-items:center; gap:4px; font-size:12px; margin-bottom:2px;}
+  #siteBox .srow span.nm{flex:1;}
+  #siteBox .srow button{padding:0 7px; line-height:18px;}
+  #siteBox .srow .cnt{min-width:18px; text-align:center; font-variant-numeric:tabular-nums;}
+  #siteBox .srow .cnt.zero{color:var(--dim);}
+  .sym{display:flex; align-items:center; gap:8px; width:100%; text-align:left; margin-bottom:3px; padding:4px 6px;}
+  .sym.active{background:var(--accent); color:#fff;}
+  .sym canvas{flex:none;}
+  .sym .k{margin-left:auto; color:var(--dim); font-size:11px; border:1px solid var(--line); border-radius:3px; padding:0 4px;}
+  .sym.active .k{color:#fff; border-color:#fff8;}
+
+  #center{flex:1; position:relative; min-width:0; background:#4a4e57;}
+  #legendBox{position:absolute; top:12px; right:12px; width:178px; background:rgba(255,255,255,0.93);
+    border:1px solid #333; border-radius:3px; color:#111; z-index:5; cursor:grab;
+    transform-origin:top left; user-select:none; box-shadow:0 1px 6px rgba(0,0,0,0.25);}
+  #legendBox.dragging{cursor:grabbing;}
+  #legendHead{font:700 11px system-ui, sans-serif; padding:6px 8px 2px;}
+  #legendRows{padding:2px 8px 8px;}
+  .lgd-row{display:flex; align-items:center; gap:6px; height:22px; font:500 11px system-ui, sans-serif;}
+  .lgd-row canvas{flex:0 0 auto;}
+  #legendGrip{position:absolute; right:0; bottom:0; width:14px; height:14px; cursor:nwse-resize;
+    background:linear-gradient(135deg, transparent 50%, #999 50%); border-bottom-right-radius:3px;}
+  #pdfCanvas,#markCanvas{position:absolute; top:0; left:0;}
+  #markCanvas{cursor:crosshair; touch-action:none;}
+  #dropHint{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; color:#cbd2dc; pointer-events:none; text-align:center;}
+  #dropHint .big{font-size:20px; font-weight:600;}
+
+  #right{width:230px; background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0;}
+  #tally{flex:1; overflow-y:auto; padding:10px;}
+  #tally table{width:100%; border-collapse:collapse;}
+  #tally td{padding:3px 2px; border-bottom:1px solid var(--line); font-size:12px;}
+  #tally td.n{text-align:right; font-variant-numeric:tabular-nums;}
+  #tally td.tot{color:var(--dim);}
+  #selInfo{border-top:1px solid var(--line); padding:10px; font-size:12px; color:var(--dim); min-height:74px;}
+
+  /* ---------- status bar ---------- */
+  #status{display:flex; gap:16px; padding:4px 12px; background:var(--panel); border-top:1px solid var(--line); color:var(--dim); font-size:12px; align-items:center; flex-wrap:wrap;}
+  #status .calOk{color:var(--ok);} #status .calNo{color:var(--warn);}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed; inset:0; background:#000a; display:none; align-items:center; justify-content:center; z-index:50;}
+  .modal.open{display:flex;}
+  .modal .box{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px 20px; width:420px; max-height:80vh; overflow-y:auto;}
+  .modal h2{font-size:15px; margin-bottom:10px;}
+  .modal label{display:block; margin:10px 0 4px; color:var(--dim);}
+  .modal input[type=text]{width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:5px; color:var(--text); padding:6px 8px; font:inherit;}
+  .modal .row{display:flex; gap:8px; justify-content:flex-end; margin-top:14px;}
+  .modal .note{color:var(--dim); font-size:12px; margin-top:8px;}
+  kbd{background:var(--panel2); border:1px solid var(--line); border-radius:3px; padding:0 5px; font-size:11px;}
+  .grid{width:100%; border-collapse:collapse; font-size:12px;}
+  .grid th{position:sticky; top:0; background:var(--panel2); text-align:left; padding:4px 6px; color:var(--dim); font-weight:600; z-index:1;}
+  .grid td{border-bottom:1px solid var(--line); padding:2px 4px;}
+  .grid input, .grid select{width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:4px; color:var(--text); padding:3px 5px; font:inherit; box-sizing:border-box;}
+  .grid input.num{text-align:right;}
+  #helpBody td{padding:2px 8px 2px 0; vertical-align:top;}
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <span class="brand">VDE Takeoff</span>
+  <div class="grp">
+    <button id="btnOpenPdf" title="Open a blueprint PDF">Open PDF</button>
+    <button id="btnSave" title="Save project (Ctrl+S)">Save</button>
+    <a href="/dashboard" style="text-decoration:none"><button title="Customer job dashboard">Dashboard</button></a>
+    <span id="jobBadge" style="display:none; font-size:11px; font-weight:700; padding:0 6px;"></span>
+    <button id="btnLoad" title="Load a saved .takeoff.json">Load</button>
+    <button id="btnEstimate" title="Send the takeoff to the Python brain (run: python3 serve.py)">Estimate ▶</button>
+    <button id="btnAsm" title="Edit material costs, labor hours & assembly components">Assemblies</button>
+    <span id="fileName">no plan loaded</span>
+  </div>
+  <div class="grp">
+    <button id="toolSelect" class="active" title="Select / move (V)">Select</button>
+    <button id="toolPan" title="Pan (H, or hold Space / middle-drag)">Pan</button>
+    <button id="toolMeasure" title="Measure (M) — click points, double-click to finish">Measure</button>
+    <button id="toolDelete" title="Click-delete tool (Z) — click symbols to remove them">Delete</button>
+    <button id="btnClearMeas" title="Clear measurements on this page">Clear&nbsp;meas.</button>
+  </div>
+  <div class="grp">
+    <button id="btnCalib" title="Two-point scale calibration">Calibrate</button>
+    <select id="scalePreset" title="Preset architectural scale (assumes plan printed at 100%)">
+      <option value="">Scale preset…</option>
+      <option value="8">1/8″ = 1′-0″</option>
+      <option value="5.3333333">3/16″ = 1′-0″</option>
+      <option value="4">1/4″ = 1′-0″</option>
+      <option value="2.6666667">3/8″ = 1′-0″</option>
+      <option value="2">1/2″ = 1′-0″</option>
+      <option value="1.3333333">3/4″ = 1′-0″</option>
+      <option value="1">1″ = 1′-0″</option>
+    </select>
+  </div>
+  <div class="grp">
+    <button id="btnDetect" title="Scan the PDF text layer for room labels (BATH, BEDROOM, HALL…)">Detect rooms</button>
+    <button id="toolRoom" title="Draw a room box manually (B)">Room box</button>
+    <button id="btnRoomsVis" class="active" title="Show / hide room boxes">Show rooms</button>
+    <button id="btnLegend" class="active" title="Show / hide the symbol legend overlay">Legend</button>
+  </div>
+  <div class="grp">
+    <button id="btnZoomOut" title="Zoom out (-)">−</button>
+    <button id="btnZoomIn" title="Zoom in (+)">+</button>
+    <button id="btnFit" title="Fit page (0)">Fit</button>
+    <button id="btnRotate" title="Rotate view 90°">⟳ 90°</button>
+  </div>
+  <div class="grp">
+    <button id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
+    <button id="btnRedo" title="Redo (Ctrl+Shift+Z)">↷</button>
+    <button id="btnHelp" title="Keyboard shortcuts">?</button>
+  </div>
+</div>
+
+<div id="main">
+  <div id="left">
+    <div id="pages"></div>
+    <div id="variantBar" style="display:none; padding:8px; border-bottom:1px solid var(--line);">
+      <h3>Options</h3>
+      <div id="variantWrap">
+        <label style="font-size:11px;color:var(--dim)">Size / voltage</label>
+        <select id="variantSel" style="width:100%; margin-bottom:6px;"></select>
+      </div>
+      <div id="finishWrap">
+        <label style="font-size:11px;color:var(--dim)">Finish</label>
+        <select id="finishSel" style="width:100%;">
+          <option value="">White (std)</option>
+          <option value="la">Light almond</option>
+          <option value="iv">Ivory</option>
+        </select>
+      </div>
+    </div>
+    <div id="palette"><h3>Symbols</h3></div>
+    <div id="siteBox"><h3>Site items (counted)</h3><div id="siteRows"></div></div>
+  </div>
+  <div id="center">
+    <canvas id="pdfCanvas"></canvas>
+    <canvas id="markCanvas"></canvas>
+    <div id="legendBox" style="display:none">
+      <div id="legendHead">LEGEND</div>
+      <div id="legendRows"></div>
+      <div id="legendGrip" title="Drag to resize"></div>
+    </div>
+    <div id="dropHint">
+      <div class="big">Drop a house-plan PDF here</div>
+      <div>or use <b>Open PDF</b> — then <b>Calibrate</b> the scale and start dropping symbols.</div>
+    </div>
+  </div>
+  <div id="right">
+    <div id="tally"><h3>Live tally</h3><table id="tallyTable"></table></div>
+    <div id="selInfo"><h3>Selection</h3><div id="selBody">Nothing selected.</div></div>
+  </div>
+</div>
+
+<div id="status">
+  <span id="stPage">Page –/–</span>
+  <span id="stZoom">Zoom –</span>
+  <span id="stCal" class="calNo">Not calibrated</span>
+  <span id="stMsg"></span>
+</div>
+
+<!-- calibration distance dialog -->
+<div class="modal" id="calModal">
+  <div class="box">
+    <h2>Calibrate scale</h2>
+    <div>Enter the real-world length of the line you just drew.</div>
+    <label>Distance (e.g. <b>12'6"</b>, <b>12.5'</b>, or <b>30"</b>)</label>
+    <input type="text" id="calInput" autocomplete="off">
+    <label><input type="checkbox" id="calAllPages"> Apply to all pages</label>
+    <div class="note">Calibration is stored per page. Measure and cable tools stay disabled until a page is calibrated.</div>
+    <div class="row">
+      <button id="calCancel">Cancel</button>
+      <button id="calOk" class="active">Set scale</button>
+    </div>
+  </div>
+</div>
+
+<!-- help dialog -->
+<div class="modal" id="helpModal">
+  <div class="box">
+    <h2>Keyboard shortcuts</h2>
+    <table id="helpBody">
+      <tr><td><kbd>V</kbd></td><td>Select tool</td></tr>
+      <tr><td><kbd>H</kbd> / hold <kbd>Space</kbd></td><td>Pan (middle-drag always pans)</td></tr>
+      <tr><td><kbd>M</kbd></td><td>Measure — click points, double-click/Enter to finish</td></tr>
+      <tr><td><kbd>B</kbd></td><td>Room box — drag a rectangle, name it</td></tr>
+      <tr><td><kbd>Z</kbd></td><td>Delete tool — click symbols to remove them one by one</td></tr>
+      <tr><td>Rooms</td><td>click a room's edge or label to select · drag = move · corners = resize · double-click = rename · <kbd>Del</kbd> = delete</td></tr>
+      <tr><td>Symbol hotkeys</td><td>shown in the palette — tool stays active for repeat drops; <kbd>Esc</kbd> returns to Select</td></tr>
+      <tr><td><kbd>Tab</kbd> / <kbd>Q</kbd> <kbd>E</kbd></td><td>Rotate selected 90° / ±45°</td></tr>
+      <tr><td>Arrows (<kbd>Shift</kbd>=big)</td><td>Nudge selected</td></tr>
+      <tr><td><kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd></td><td>Copy / paste selected (great for identical baths)</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>Delete selected</td></tr>
+      <tr><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd></td><td>Undo / redo</td></tr>
+      <tr><td><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></td><td>Zoom in / out / fit</td></tr>
+      <tr><td><kbd>PgUp</kbd> / <kbd>PgDn</kbd></td><td>Previous / next page</td></tr>
+      <tr><td><kbd>Ctrl+S</kbd></td><td>Save project JSON</td></tr>
+    </table>
+    <div class="row"><button id="helpClose">Close</button></div>
+  </div>
+</div>
+
+<!-- assemblies editor -->
+<div class="modal" id="asmModal">
+  <div class="box" style="width:920px; max-width:95vw;">
+    <h2>Materials &amp; assemblies <span id="asmStatus" style="font-size:12px; color:var(--dim); font-weight:400;"></span></h2>
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <button id="tabMat" class="active">Materials &amp; costs</button>
+      <button id="tabAsm">Assemblies &amp; labor</button>
+    </div>
+    <div id="matPane" style="max-height:55vh; overflow:auto;"></div>
+    <div id="asmPane" style="display:none; max-height:55vh; overflow:auto;"></div>
+    <div class="note" style="color:var(--dim); font-size:12px; margin-top:8px;">Edits apply to the very next Estimate — no restart. Saving keeps a backup (assemblies.backup.json).</div>
+    <div class="row">
+      <button id="asmCancel">Close</button>
+      <button id="asmSave" class="active">Save to brain</button>
+    </div>
+  </div>
+</div>
+
+<!-- estimate results -->
+<div class="modal" id="estModal">
+  <div class="box" style="width:560px">
+    <h2>Estimate — from the brain</h2>
+    <div id="estBody"></div>
+    <div class="row"><button id="estClose">Close</button></div>
+  </div>
+</div>
+
+<input type="file" id="pdfFile" accept="application/pdf" hidden>
+<input type="file" id="jsonFile" accept=".json,application/json" hidden>
+
+<script>
+"use strict";
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+/* =========================================================
+   Symbol library — glyphs drawn in PDF-point units, centered
+   on (0,0). Symbols scale with the drawing, like a real plan.
+   ========================================================= */
+const SYMBOLS = [
+  { type:"receptacle",       name:"Duplex receptacle",     key:"r" },
+  { type:"gfci",             name:"GFCI receptacle",       key:"g" },
+  { type:"wr",               name:"Weather-resistant",     key:"w" },
+  { type:"floor_recep",      name:"Floor receptacle",      key:"f" },
+  { type:"switch",           name:"Single-pole switch",    key:"s" },
+  { type:"switch3",          name:"Three-way switch",      key:"3" },
+  { type:"switch4",          name:"Four-way switch",       key:"4" },
+  { type:"dimmer",           name:"Dimmer",                key:"d" },
+  { type:"can",              name:"Can light",             key:"c" },
+  { type:"fixture",          name:"Decorative fixture",    key:"l" },
+  { type:"smoke",            name:"Smoke detector",        key:"k" },
+  { type:"data",             name:"Data outlet",           key:"u" },
+  { type:"tv",               name:"TV outlet",             key:"t" },
+  { type:"appliance",        name:"Dedicated appliance",   key:"a" },
+  { type:"usb_recep",        name:"USB receptacle",        key:"1" },
+  { type:"occ_sensor",       name:"Occupancy sensor",      key:"i" },
+  { type:"wafer",            name:"Wafer LED",             key:"6" },
+  { type:"keyless",          name:"Keyless lampholder",    key:"y" },
+  { type:"undercab",         name:"Undercab LED tape",     key:"8" },
+  { type:"ceiling_fan",      name:"Ceiling fan",           key:"5" },
+  { type:"bath_fan",         name:"Bath exhaust fan",      key:"2" },
+  { type:"doorbell",         name:"Doorbell/chime",        key:"j" },
+  { type:"ac_disconnect",    name:"A/C disconnect",        key:"9" },
+  { type:"panel",            name:"Panel",                 key:"p" },
+  { type:"ev",               name:"EV charger",            key:"x" },
+  { type:"generator",        name:"Generator",             key:"n" },
+  { type:"service",          name:"Service equipment",     key:"o" },
+];
+const SYM_BY_TYPE = Object.fromEntries(SYMBOLS.map(s => [s.type, s]));
+const SYM_BY_KEY  = Object.fromEntries(SYMBOLS.map(s => [s.key, s.type]));
+
+/* Size/voltage variants per symbol type ("" = standard assembly). The brain
+   maps (symbolType, variant) to variant assemblies in assemblies.json. */
+const VARIANTS = {
+  receptacle: [["","15A / 14-2 (std)"], ["20a","20A circuit / 12-2"]],
+  gfci:       [["","15A GFCI (std)"], ["20a","20A GFCI / 12-2"]],
+  appliance:  [["","120V 20A / 12-2 (std)"], ["dryer30","240V 30A dryer / MC 10-3"], ["range50","240V 50A range / 6-3"]],
+  can:        [["","6″ IC (std)"], ["4in","4″ IC"], ["slope","6″ sloped ceiling"]],
+  panel:      [["","200A main (std)"], ["100a","100A main"], ["sub225","225A MLO subpanel"]],
+  service:    [["","200A meter/main (std)"], ["100a","100A meter/main"]],
+};
+const FINISH_TYPES = new Set(["receptacle","gfci","switch","switch3","switch4","dimmer"]);
+
+function updateVariantBar(){
+  const selSyms = state.symbols.filter(s => state.selection.has(s.id));
+  const type = state.tool === "place" ? state.placeType
+             : (selSyms.length ? selSyms[0].symbolType : null);
+  const vs = $("variantSel"), fs = $("finishSel");
+  const hasV = type && VARIANTS[type], hasF = type && FINISH_TYPES.has(type);
+  $("variantBar").style.display = (hasV || hasF) ? "" : "none";
+  $("variantWrap").style.display = hasV ? "" : "none";
+  $("finishWrap").style.display = hasF ? "" : "none";
+  if (hasV){
+    vs.innerHTML = "";
+    for (const [val, label] of VARIANTS[type]){
+      const o = document.createElement("option");
+      o.value = val; o.textContent = label; vs.appendChild(o);
+    }
+    vs.value = selSyms.length ? (selSyms[0].variant || "") : (state.placeVariant || "");
+  }
+  if (hasF) fs.value = selSyms.length ? (selSyms[0].finish || "") : (state.placeFinish || "");
+}
+
+function placeSymbolAt(type, x, y){
+  const vOK = (VARIANTS[type] || []).some(([v]) => v && v === state.placeVariant);
+  state.symbols.push({
+    id: uuid(), symbolType: type, page: state.pageNum,
+    x: x, y: y, rotation: 0,
+    layer: "base_estimate", floor: null, room: null, circuit: null, notes: "",
+    variant: vOK ? state.placeVariant : null,
+    finish: (FINISH_TYPES.has(type) && state.placeFinish) || null,
+    createdAt: new Date().toISOString(),
+  });
+  assignRooms();
+  refreshAll();
+}
+
+function applyOption(field, value){
+  const selSyms = state.symbols.filter(s => state.selection.has(s.id));
+  if (selSyms.length){
+    pushUndo();
+    for (const s of selSyms) s[field] = value || null;
+    refreshAll();
+  }
+  if (field === "variant") state.placeVariant = value;
+  else state.placeFinish = value;
+}
+
+function glyphText(ctx, txt, size, x, y){
+  ctx.font = "600 " + size + "px system-ui, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(txt, x, y);
+}
+function drawGlyph(ctx, type){
+  ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.lineCap = "round";
+  const circle = r => { ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.stroke(); };
+  const duplex = () => {
+    // convention: duplex receptacle drawn vertical — two parallel lines
+    // through the circle, perpendicular to the wall
+    circle(7);
+    ctx.beginPath();
+    ctx.moveTo(-3,-10); ctx.lineTo(-3,10);
+    ctx.moveTo( 3,-10); ctx.lineTo( 3,10);
+    ctx.stroke();
+  };
+  const tri = () => {
+    ctx.beginPath(); ctx.moveTo(0,-9); ctx.lineTo(8,7); ctx.lineTo(-8,7);
+    ctx.closePath(); ctx.stroke();
+  };
+  switch(type){
+    case "receptacle": duplex(); break;
+    case "gfci":       duplex(); glyphText(ctx,"GFCI",5.5,0,14); break;
+    case "wr":         duplex(); glyphText(ctx,"WR",5.5,0,14); break;
+    case "floor_recep": duplex(); ctx.strokeRect(-10,-10,20,20); break;
+    case "switch":     glyphText(ctx,"S",14,0,0); break;
+    case "switch3":    glyphText(ctx,"S",14,-2,0); glyphText(ctx,"3",8,6,4); break;
+    case "switch4":    glyphText(ctx,"S",14,-2,0); glyphText(ctx,"4",8,6,4); break;
+    case "dimmer":     glyphText(ctx,"S",14,-3,0); glyphText(ctx,"DM",6,7,4); break;
+    case "can":        circle(7); ctx.beginPath(); ctx.arc(0,0,2.4,0,Math.PI*2); ctx.fill(); break;
+    case "fixture": {
+      circle(6);
+      ctx.beginPath();
+      for (let i=0;i<4;i++){
+        const a = Math.PI/4 + i*Math.PI/2;
+        ctx.moveTo(Math.cos(a)*6, Math.sin(a)*6);
+        ctx.lineTo(Math.cos(a)*10, Math.sin(a)*10);
+      }
+      ctx.stroke(); break;
+    }
+    case "smoke":      circle(8); glyphText(ctx,"SD",6,0,0); break;
+    case "data":       tri(); glyphText(ctx,"D",6,0,2.5); break;
+    case "tv":         tri(); glyphText(ctx,"TV",5.5,0,2.5); break;
+    case "appliance":  circle(8); glyphText(ctx,"A",8,0,0); break;
+    case "usb_recep":  duplex(); glyphText(ctx,"USB",5,0,14); break;
+    case "occ_sensor": glyphText(ctx,"S",14,-3,0); glyphText(ctx,"OS",6,7,4); break;
+    case "wafer":      circle(7); glyphText(ctx,"W",6,0,0); break;
+    case "keyless":    circle(7); glyphText(ctx,"K",7,0,0); break;
+    case "undercab":   ctx.strokeRect(-12,-5,24,10); glyphText(ctx,"UC",6,0,0); break;
+    case "ceiling_fan": {
+      circle(4);
+      ctx.beginPath();
+      for (let i=0;i<3;i++){
+        const a = -Math.PI/2 + i*2*Math.PI/3;
+        ctx.moveTo(Math.cos(a)*4, Math.sin(a)*4);
+        ctx.lineTo(Math.cos(a)*11, Math.sin(a)*11);
+      }
+      ctx.stroke(); break;
+    }
+    case "bath_fan":   circle(8); glyphText(ctx,"EF",6,0,0); break;
+    case "doorbell":   ctx.strokeRect(-9,-7,18,14); glyphText(ctx,"CH",6,0,0); break;
+    case "ac_disconnect": ctx.strokeRect(-9,-9,18,18); glyphText(ctx,"DS",6,0,0); break;
+    case "panel":      ctx.fillRect(-4,-12,8,24); break;
+    case "ev":         ctx.strokeRect(-9,-9,18,18); glyphText(ctx,"EV",7,0,0); break;
+    case "generator":  circle(9); glyphText(ctx,"GEN",5.5,0,0); break;
+    case "service":    ctx.strokeRect(-12,-8,24,16); glyphText(ctx,"SE",7,0,0); break;
+    default:           circle(7); glyphText(ctx,"?",8,0,0);
+  }
+}
+
+/* =========================================================
+   State — symbols live in PDF page coordinates (points).
+   Screen position is always derived; the PDF is never touched.
+   ========================================================= */
+const state = {
+  pdfDoc:null, pdfName:"", pageNum:1, pageCount:0,
+  page:null, viewport:null,
+  zoom:1, userRot:0, panX:0, panY:0,
+  tool:"select", placeType:null, placeVariant:"", placeFinish:"",
+  symbols:[],          // {id,symbolType,page,x,y,rotation,layer,floor,room,circuit,notes,createdAt}
+  measurements:[],     // {page, pts:[{x,y}...]}
+  calib:{},            // pageNum -> feet per PDF point
+  rooms:[],            // {id,page,name,roomType,x,y,w,h,confirmed}
+  siteItems:{},        // assemblyId -> count; counted site scope with no canvas position
+  roomsVisible:true, legendVisible:true, selRoomId:null, roomDraft:null,
+  selection:new Set(),
+  clipboard:[],
+  undoStack:[], redoStack:[],
+  // transient interaction
+  drag:null, rubber:null, measurePts:[], calPts:[], mouse:null,
+};
+
+const $ = id => document.getElementById(id);
+const pdfCanvas = $("pdfCanvas"), markCanvas = $("markCanvas");
+const pdfCtx = pdfCanvas.getContext("2d"), markCtx = markCanvas.getContext("2d");
+const center = $("center");
+const DPR = () => window.devicePixelRatio || 1;
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID()
+  : "id-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+
+/* ---------- coordinate transforms ---------- */
+function makeViewport(){
+  if (!state.page) return null;
+  state.viewport = state.page.getViewport({
+    scale: state.zoom,
+    rotation: (state.page.rotate + state.userRot) % 360,
+  });
+  return state.viewport;
+}
+function pdfToScreen(x, y){
+  const [vx, vy] = state.viewport.convertToViewportPoint(x, y);
+  return { x: vx + state.panX, y: vy + state.panY };
+}
+function screenToPdf(sx, sy){
+  const [px, py] = state.viewport.convertToPdfPoint(sx - state.panX, sy - state.panY);
+  return { x: px, y: py };
+}
+
+/* =========================================================
+   Rendering pipeline
+   - crisp region render (debounced) into an offscreen canvas
+   - every frame: blit offscreen with delta transform + redraw markup
+   ========================================================= */
+let lastRender = null;      // {canvas, cssW, cssH, zoom, panX, panY, rot, pageNum}
+let renderTask = null, renderTimer = null, drawQueued = false;
+
+function cssSize(){ return { w: center.clientWidth, h: center.clientHeight }; }
+
+function resizeCanvases(){
+  const { w, h } = cssSize(), dpr = DPR();
+  for (const c of [pdfCanvas, markCanvas]){
+    c.width = Math.max(1, Math.round(w * dpr));
+    c.height = Math.max(1, Math.round(h * dpr));
+    c.style.width = w + "px"; c.style.height = h + "px";
+  }
+}
+
+function scheduleRender(delay){
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(renderPdfRegion, delay == null ? 120 : delay);
+}
+
+async function renderPdfRegion(){
+  if (!state.page) return;
+  if (renderTask){ try{ renderTask.cancel(); }catch(e){} renderTask = null; }
+  const { w, h } = cssSize(), dpr = DPR();
+  const vp = makeViewport();
+  const off = document.createElement("canvas");
+  off.width = Math.max(1, Math.round(w * dpr));
+  off.height = Math.max(1, Math.round(h * dpr));
+  const octx = off.getContext("2d");
+  octx.fillStyle = "#ffffff";
+  // paint paper only where the page actually is
+  const px = state.panX, py = state.panY;
+  octx.fillRect(px * dpr, py * dpr, vp.width * dpr, vp.height * dpr);
+  const snap = { zoom: state.zoom, panX: state.panX, panY: state.panY,
+                 rot: state.userRot, pageNum: state.pageNum };
+  try {
+    renderTask = state.page.render({
+      canvasContext: octx,
+      viewport: vp,
+      transform: [dpr, 0, 0, dpr, state.panX * dpr, state.panY * dpr],
+    });
+    await renderTask.promise;
+    renderTask = null;
+    lastRender = { canvas: off, cssW: w, cssH: h, ...snap };
+    requestDraw();
+  } catch(e){ /* cancelled — a newer render superseded this one */ }
+}
+
+function requestDraw(){
+  if (drawQueued) return;
+  drawQueued = true;
+  requestAnimationFrame(() => { drawQueued = false; draw(); });
+}
+
+function draw(){
+  const { w, h } = cssSize(), dpr = DPR();
+  pdfCtx.setTransform(1,0,0,1,0,0);
+  pdfCtx.clearRect(0,0,pdfCanvas.width,pdfCanvas.height);
+  pdfCtx.setTransform(dpr,0,0,dpr,0,0);
+  pdfCtx.fillStyle = "#4a4e57"; pdfCtx.fillRect(0,0,w,h);
+
+  if (lastRender && lastRender.pageNum === state.pageNum && lastRender.rot === state.userRot){
+    const lr = lastRender, k = state.zoom / lr.zoom;
+    const dx = -lr.panX * k + state.panX, dy = -lr.panY * k + state.panY;
+    pdfCtx.imageSmoothingEnabled = true;
+    pdfCtx.drawImage(lr.canvas, 0,0, lr.canvas.width, lr.canvas.height,
+                     dx, dy, lr.cssW * k, lr.cssH * k);
+  }
+  drawMarkup();
+  updateStatus();
+}
+
+/* ---------- markup layer ---------- */
+function drawMarkup(){
+  const dpr = DPR(), { w, h } = cssSize();
+  markCtx.setTransform(1,0,0,1,0,0);
+  markCtx.clearRect(0,0,markCanvas.width,markCanvas.height);
+  markCtx.setTransform(dpr,0,0,dpr,0,0);
+  if (!state.viewport) return;
+
+  const rotRad = (state.userRot + (state.page ? state.page.rotate : 0)) * Math.PI/180;
+
+  drawRooms();
+
+  // symbols on current page
+  for (const s of state.symbols){
+    if (s.page !== state.pageNum) continue;
+    const p = pdfToScreen(s.x, s.y);
+    if (p.x < -60 || p.y < -60 || p.x > w+60 || p.y > h+60) continue;
+    markCtx.save();
+    markCtx.translate(p.x, p.y);
+    markCtx.scale(state.zoom, state.zoom);
+    markCtx.rotate((s.rotation||0) * Math.PI/180 + rotRad);
+    markCtx.strokeStyle = markCtx.fillStyle = "#c8102e";
+    drawGlyph(markCtx, s.symbolType);
+    markCtx.restore();
+    if (state.selection.has(s.id)){
+      markCtx.save();
+      markCtx.strokeStyle = "#4c9aff"; markCtx.lineWidth = 1.5;
+      markCtx.setLineDash([4,3]);
+      markCtx.beginPath();
+      markCtx.arc(p.x, p.y, Math.max(16, 15*state.zoom), 0, Math.PI*2);
+      markCtx.stroke();
+      markCtx.restore();
+    }
+  }
+
+  // ghost preview while placing
+  if (state.tool === "place" && state.placeType && state.mouse){
+    markCtx.save();
+    markCtx.globalAlpha = 0.5;
+    markCtx.translate(state.mouse.x, state.mouse.y);
+    markCtx.scale(state.zoom, state.zoom);
+    markCtx.rotate(rotRad);
+    markCtx.strokeStyle = markCtx.fillStyle = "#c8102e";
+    drawGlyph(markCtx, state.placeType);
+    markCtx.restore();
+  }
+
+  // stored measurements + in-progress measurement
+  const meas = state.measurements.filter(m => m.page === state.pageNum);
+  for (const m of meas) drawMeasure(m.pts, false);
+  if (state.tool === "measure" && state.measurePts.length)
+    drawMeasure(state.measurePts, true);
+
+  // calibration line in progress
+  if (state.tool === "calibrate" && state.calPts.length){
+    const a = pdfToScreen(state.calPts[0].x, state.calPts[0].y);
+    const b = state.calPts[1] ? pdfToScreen(state.calPts[1].x, state.calPts[1].y) : state.mouse;
+    if (b){
+      markCtx.strokeStyle = "#f59f00"; markCtx.lineWidth = 2;
+      markCtx.beginPath(); markCtx.moveTo(a.x,a.y); markCtx.lineTo(b.x,b.y); markCtx.stroke();
+      crossTick(a); crossTick(b);
+    }
+  }
+
+  // rubber-band selection
+  if (state.rubber){
+    const r = state.rubber;
+    const del = r.del;
+    markCtx.strokeStyle = del ? "#fa5252" : "#4c9aff";
+    markCtx.fillStyle = del ? "#fa525222" : "#4c9aff22";
+    markCtx.lineWidth = 1;
+    const x = Math.min(r.x0,r.x1), y = Math.min(r.y0,r.y1);
+    const rw = Math.abs(r.x1-r.x0), rh = Math.abs(r.y1-r.y0);
+    markCtx.fillRect(x,y,rw,rh); markCtx.strokeRect(x,y,rw,rh);
+  }
+}
+
+/* ---------- legend overlay (HTML — draggable, resizable) ---------- */
+let legendScale = 1, legendMoved = false, legendTypesShown = "";
+
+function renderLegend(){
+  const box = $("legendBox");
+  const used = new Set(state.symbols.map(s => s.symbolType));
+  const show = state.legendVisible && state.pdfDoc && used.size;
+  box.style.display = show ? "" : "none";
+  if (!show) return;
+  const key = SYMBOLS.filter(s => used.has(s.type)).map(s => s.type).join(",");
+  if (key === legendTypesShown) return;   // rows unchanged — skip rebuild
+  legendTypesShown = key;
+  const holder = $("legendRows");
+  holder.innerHTML = "";
+  for (const s of SYMBOLS){
+    if (!used.has(s.type)) continue;
+    const row = document.createElement("div");
+    row.className = "lgd-row";
+    const c = document.createElement("canvas");
+    c.width = 24; c.height = 24;
+    const ctx = c.getContext("2d");
+    ctx.translate(12, 12); ctx.scale(0.55, 0.55);
+    ctx.strokeStyle = ctx.fillStyle = "#111";
+    drawGlyph(ctx, s.type);
+    const nm = document.createElement("span");
+    nm.textContent = s.name;
+    row.appendChild(c); row.appendChild(nm);
+    holder.appendChild(row);
+  }
+}
+
+function applyLegendScale(){
+  legendScale = Math.max(0.6, Math.min(2.5, legendScale));
+  $("legendBox").style.transform = "scale(" + legendScale + ")";
+}
+
+(function wireLegend(){
+  const box = $("legendBox");
+  let drag = null;
+  box.addEventListener("pointerdown", e => {
+    e.stopPropagation();
+    box.setPointerCapture(e.pointerId);
+    const r = box.getBoundingClientRect();
+    const host = center.getBoundingClientRect();
+    if (e.target.id === "legendGrip"){
+      drag = { kind:"resize", startX:e.clientX, startY:e.clientY, scale:legendScale, w:r.width };
+    } else {
+      // switch from right-anchored to left/top so it moves freely
+      if (!legendMoved){
+        box.style.left = (r.left - host.left) + "px";
+        box.style.top = (r.top - host.top) + "px";
+        box.style.right = "auto";
+        legendMoved = true;
+      }
+      drag = { kind:"move", dx:e.clientX - r.left, dy:e.clientY - r.top };
+      box.classList.add("dragging");
+    }
+  });
+  box.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const host = center.getBoundingClientRect();
+    if (drag.kind === "move"){
+      const x = e.clientX - host.left - drag.dx;
+      const y = e.clientY - host.top - drag.dy;
+      box.style.left = Math.max(0, Math.min(host.width - 40, x)) + "px";
+      box.style.top = Math.max(0, Math.min(host.height - 24, y)) + "px";
+    } else {
+      const d = Math.max(e.clientX - drag.startX, e.clientY - drag.startY);
+      legendScale = drag.scale * (1 + d / drag.w);
+      applyLegendScale();
+    }
+  });
+  const end = e => { drag = null; box.classList.remove("dragging"); };
+  box.addEventListener("pointerup", end);
+  box.addEventListener("pointercancel", end);
+  box.addEventListener("dblclick", e => { legendScale = 1; applyLegendScale(); e.stopPropagation(); });
+})();
+function crossTick(p){
+  markCtx.beginPath();
+  markCtx.moveTo(p.x-6,p.y); markCtx.lineTo(p.x+6,p.y);
+  markCtx.moveTo(p.x,p.y-6); markCtx.lineTo(p.x,p.y+6);
+  markCtx.stroke();
+}
+function drawMeasure(pts, live){
+  if (pts.length < 1) return;
+  const ftPerPt = state.calib[state.pageNum];
+  markCtx.save();
+  markCtx.strokeStyle = live ? "#37b24d" : "#2b8a3e";
+  markCtx.lineWidth = 2;
+  markCtx.beginPath();
+  let scr = pts.map(p => pdfToScreen(p.x, p.y));
+  scr.forEach((p,i) => i ? markCtx.lineTo(p.x,p.y) : markCtx.moveTo(p.x,p.y));
+  if (live && state.mouse) markCtx.lineTo(state.mouse.x, state.mouse.y);
+  markCtx.stroke();
+  scr.forEach(crossTick);
+
+  // total length label
+  let totPt = 0;
+  for (let i=1;i<pts.length;i++) totPt += Math.hypot(pts[i].x-pts[i-1].x, pts[i].y-pts[i-1].y);
+  if (live && state.mouse && pts.length){
+    const last = pts[pts.length-1], mp = screenToPdf(state.mouse.x, state.mouse.y);
+    totPt += Math.hypot(mp.x-last.x, mp.y-last.y);
+  }
+  const at = (live && state.mouse) ? state.mouse : scr[scr.length-1];
+  const label = ftPerPt ? formatFeet(totPt * ftPerPt) : totPt.toFixed(0) + " pt (uncalibrated)";
+  markCtx.font = "600 12px system-ui, sans-serif";
+  const tw = markCtx.measureText(label).width;
+  markCtx.fillStyle = "#1e2126"; markCtx.fillRect(at.x+8, at.y-22, tw+10, 18);
+  markCtx.fillStyle = "#69db7c"; markCtx.textAlign="left"; markCtx.textBaseline="middle";
+  markCtx.fillText(label, at.x+13, at.y-13);
+  markCtx.restore();
+}
+
+/* =========================================================
+   Rooms — text-label detection + manual boxes.
+   Room tags are what the NEC rules engine will key on later
+   (bath → GFCI 210.8, hallway ≥10′ → 210.52(H), etc.)
+   ========================================================= */
+const ROOM_KEYWORDS = [
+  [/(BATH|POWDER|W\.?C\.?\b|TOILET)/, "bathroom"],
+  [/(KITCHEN|KIT\.?\b)/, "kitchen"],
+  [/(GARAGE|GAR\.?\b)/, "garage"],
+  [/(LAUNDRY|UTILITY|MUD\s?R)/, "laundry"],
+  [/(MASTER|PRIMARY|OWNER|BED|BDRM|BR\s?\d)/, "bedroom"],
+  [/(HALL)/, "hallway"],
+  [/(FOYER|ENTRY|VESTIBULE)/, "foyer"],
+  [/(DINETTE|NOOK|BREAKFAST|DINING)/, "dining"],
+  [/(LIVING|FAMILY|GREAT\s?R(OO)?M|BONUS|LOFT|REC|GAME|MEDIA|THEATER)/, "living"],
+  [/(OFFICE|STUDY|DEN|LIBRARY)/, "office"],
+  [/(CLOSET|W\.?I\.?C)/, "closet"],
+  [/(PANTRY)/, "pantry"],
+  [/(PORCH|PATIO|DECK|BALCONY|EXTERIOR)/, "exterior"],
+  [/(BASEMENT)/, "basement"],
+  [/(STAIR)/, "stairway"],
+  [/(MECH|FURNACE|STOR)/, "utility"],
+  [/(CRAWL)/, "crawl"],
+  [/(ATTIC)/, "attic"],
+];
+function inferRoomType(str){
+  const s = str.toUpperCase();
+  const compact = s.replace(/\s+/g, "");   // CAD plans often letter-space labels: "B A T H"
+  for (const [re, type] of ROOM_KEYWORDS)
+    if (re.test(s) || re.test(compact)) return type;
+  return null;
+}
+function titleCase(s){ return s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()); }
+
+async function detectRooms(){
+  if (!state.page){ setMsg("Open a PDF first."); return; }
+  setMsg("Scanning page text…");
+  const tc = await state.page.getTextContent();
+  const items = tc.items
+    .filter(it => it.str && it.str.trim())
+    .map(it => ({ str: it.str.trim(), x: it.transform[4], y: it.transform[5], w: it.width || 0 }));
+  if (!items.length){ detectRoomsOCR(); return; }
+  // group items into text lines (same baseline, adjacent) — tolerant of
+  // CAD exports that emit each letter as its own item with wide tracking
+  items.sort((a,b) => (b.y - a.y) || (a.x - b.x));
+  const lines = [];
+  for (const it of items){
+    const ln = lines.length ? lines[lines.length-1] : null;
+    if (ln && Math.abs(ln.y - it.y) < 4 && it.x - (ln.x + ln.w) < 40 && it.x >= ln.x - 5){
+      ln.str += " " + it.str; ln.w = Math.max(ln.w, (it.x + it.w) - ln.x);
+    } else {
+      lines.push({ str: it.str, x: it.x, y: it.y, w: it.w });
+    }
+  }
+  finishDetect(lines.map(l => ({ str: l.str, cx: l.x + l.w/2, cy: l.y })), "text layer");
+}
+
+function finishDetect(labels, source){
+  const ftPerPt = state.calib[state.pageNum];
+  const side = ftPerPt ? 10 / ftPerPt : 150;   // suggested box: 10 ft square
+  const before = snapshot();
+  let added = 0;
+  for (const lb of labels){
+    if (lb.str.length > 34) continue;                    // long note text, not a room label
+    if (/^[\d\s'".xX×-]+$/.test(lb.str)) continue;       // dimension strings
+    const type = inferRoomType(lb.str);
+    if (!type) continue;
+    const dupe = state.rooms.some(r => r.page === state.pageNum &&
+      lb.cx >= r.x - 20 && lb.cx <= r.x + r.w + 20 && lb.cy >= r.y - 20 && lb.cy <= r.y + r.h + 20);
+    if (dupe) continue;
+    state.rooms.push({
+      id: uuid(), page: state.pageNum,
+      name: titleCase(lb.str.replace(/[^\w\s.'/-]/g, "").trim()).slice(0, 28) || "Room",
+      roomType: type,
+      x: lb.cx - side/2, y: lb.cy - side/2, w: side, h: side,
+      confirmed: false,
+    });
+    added++;
+  }
+  if (added){
+    state.undoStack.push(before);
+    if (state.undoStack.length > 100) state.undoStack.shift();
+    state.redoStack.length = 0;
+    assignRooms();
+    setMsg("Found " + added + " room label(s) via " + source + " — drag edges/corners to fit the walls, double-click to rename.");
+  } else {
+    console.log("[Detect rooms] no keyword matches via " + source + ". Lines seen:");
+    console.table(labels.slice(0, 150).map(l => ({ text: l.str, x: Math.round(l.cx), y: Math.round(l.cy) })));
+    setMsg("Read " + labels.length + " text line(s) via " + source + " but no room keywords matched — see console (F12).");
+  }
+  refreshAll();
+}
+
+/* ---------- OCR fallback for scanned / raster plans ---------- */
+let tessLoad = null;
+function loadTesseract(){
+  if (window.Tesseract) return Promise.resolve();
+  if (!tessLoad){
+    tessLoad = new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/7.0.0/tesseract.min.js";
+      s.onload = res;
+      s.onerror = () => { tessLoad = null; rej(new Error("couldn't download the OCR engine — check internet")); };
+      document.head.appendChild(s);
+    });
+  }
+  return tessLoad;
+}
+function collectOcrLines(data){
+  if (Array.isArray(data.lines) && data.lines.length) return data.lines;   // tesseract.js v5 shape
+  const out = [];                                                          // v6/v7: nested in blocks
+  for (const b of data.blocks || [])
+    for (const pg of b.paragraphs || [])
+      for (const ln of pg.lines || []) out.push(ln);
+  return out;
+}
+async function detectRoomsOCR(){
+  try {
+    setMsg("No text layer — running OCR on this page (first run downloads the engine, give it ~20 s)…");
+    await loadTesseract();
+    // render the page to an offscreen canvas at OCR-friendly resolution
+    const vp1 = state.page.getViewport({ scale: 1 });
+    const scale = Math.min(3, 4000 / Math.max(vp1.width, vp1.height));
+    const vp = state.page.getViewport({ scale });
+    const c = document.createElement("canvas");
+    c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const cctx = c.getContext("2d");
+    cctx.fillStyle = "#fff"; cctx.fillRect(0, 0, c.width, c.height);
+    await state.page.render({ canvasContext: cctx, viewport: vp }).promise;
+    setMsg("Reading room labels…");
+    const worker = await Tesseract.createWorker("eng");
+    const { data } = await worker.recognize(c, {}, { blocks: true, text: true });
+    await worker.terminate();
+    const labels = [];
+    const ocrLines = collectOcrLines(data);
+    // word-level grouping: OCR "lines" on plans often merge distant labels
+    // (appliance glyph noise + LAUNDRY + KITCHEN heading = one bogus line)
+    const words = [];
+    for (const ln of ocrLines)
+      for (const w of (ln.words || [])){
+        const t = (w.text || "").trim();
+        if (!t || !w.bbox) continue;
+        if (w.confidence != null && w.confidence < 55) continue;
+        if (!/^[A-Za-z][A-Za-z.'/-]*$/.test(t)) continue;   // words only; dims & glyph junk out
+        words.push({ t, b: w.bbox });
+      }
+    if (words.length){
+      words.sort((a,b) => (a.b.y0 - b.b.y0) || (a.b.x0 - b.b.x0));
+      const runs = [];
+      for (const w of words){
+        const r = runs.length ? runs[runs.length-1] : null;
+        const h = Math.max(4, w.b.y1 - w.b.y0);
+        if (r && Math.abs(w.b.y0 - r.y0) < h * 0.8 &&
+            (w.b.x0 - r.x1) < h * 1.6 && w.b.x0 >= r.x1 - h){
+          r.t += " " + w.t; r.x1 = Math.max(r.x1, w.b.x1); r.y1 = Math.max(r.y1, w.b.y1);
+        } else {
+          runs.push({ t: w.t, x0: w.b.x0, x1: w.b.x1, y0: w.b.y0, y1: w.b.y1 });
+        }
+      }
+      for (const r of runs){
+        const [px, py] = vp.convertToPdfPoint((r.x0 + r.x1)/2, (r.y0 + r.y1)/2);
+        labels.push({ str: r.t, cx: px, cy: py });
+      }
+    } else {
+      for (const ln of ocrLines){
+        const t = (ln.text || "").replace(/\s+/g, " ").trim();
+        if (!t) continue;
+        if (ln.confidence != null && ln.confidence < 50) continue;
+        const b = ln.bbox || {};
+        const [px, py] = vp.convertToPdfPoint(((b.x0||0) + (b.x1||0)) / 2, ((b.y0||0) + (b.y1||0)) / 2);
+        labels.push({ str: t, cx: px, cy: py });
+      }
+    }
+    finishDetect(labels, "OCR");
+  } catch(err){
+    setMsg("OCR failed (" + err.message + ") — trace rooms with the Room box tool (B).");
+  }
+}
+
+const ROOM_SNAP_FT = 8;   // OCR room boxes undershoot; snap symbols within this range
+
+function assignRooms(){
+  for (const s of state.symbols){
+    let best = null, bestA = Infinity;
+    for (const r of state.rooms){
+      if (r.page !== s.page) continue;
+      if (s.x >= r.x && s.x <= r.x + r.w && s.y >= r.y && s.y <= r.y + r.h){
+        const a = r.w * r.h;
+        if (a < bestA){ best = r; bestA = a; }
+      }
+    }
+    if (!best){
+      // no containing box — snap to the nearest room edge within tolerance
+      const fpp = state.calib[s.page];
+      const tol = fpp ? ROOM_SNAP_FT / fpp : 60;
+      let bestD = Infinity;
+      for (const r of state.rooms){
+        if (r.page !== s.page) continue;
+        const dx = Math.max(r.x - s.x, 0, s.x - (r.x + r.w));
+        const dy = Math.max(r.y - s.y, 0, s.y - (r.y + r.h));
+        const d = Math.hypot(dx, dy);
+        if (d <= tol && (d < bestD || (d === bestD && r.w * r.h < bestA))){
+          best = r; bestD = d; bestA = r.w * r.h;
+        }
+      }
+    }
+    s.room = best ? best.name : null;
+    s.roomType = best ? best.roomType : null;
+  }
+}
+
+function roomScreenRect(r){
+  const a = pdfToScreen(r.x, r.y), b = pdfToScreen(r.x + r.w, r.y + r.h);
+  return { x: Math.min(a.x,b.x), y: Math.min(a.y,b.y), w: Math.abs(b.x-a.x), h: Math.abs(b.y-a.y) };
+}
+function roomHandles(sr){
+  return [[sr.x,sr.y],[sr.x+sr.w,sr.y],[sr.x,sr.y+sr.h],[sr.x+sr.w,sr.y+sr.h]];
+}
+function hitRoom(sx, sy){
+  const pt = screenToPdf(sx, sy);
+  let best = null, bestA = Infinity;
+  for (const r of state.rooms){
+    if (r.page !== state.pageNum) continue;
+    if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h){
+      const a = r.w * r.h;
+      if (a < bestA){ best = r; bestA = a; }
+    }
+  }
+  return best;
+}
+// select a room only by its edge or label so rubber-band still works inside rooms
+function hitRoomForSelect(sx, sy){
+  let best = null, bestA = Infinity;
+  for (const r of state.rooms){
+    if (r.page !== state.pageNum) continue;
+    const sr = roomScreenRect(r);
+    const inX = sx >= sr.x - 5 && sx <= sr.x + sr.w + 5;
+    const inY = sy >= sr.y - 5 && sy <= sr.y + sr.h + 5;
+    const onEdge = inX && inY &&
+      (Math.abs(sx - sr.x) <= 5 || Math.abs(sx - (sr.x + sr.w)) <= 5 ||
+       Math.abs(sy - sr.y) <= 5 || Math.abs(sy - (sr.y + sr.h)) <= 5);
+    const onLabel = sx >= sr.x && sx <= sr.x + (r.name.length * 7 + 14) &&
+                    sy >= sr.y - 16 && sy <= sr.y;
+    if (onEdge || onLabel){
+      const a = sr.w * sr.h;
+      if (a < bestA){ best = r; bestA = a; }
+    }
+  }
+  return best;
+}
+function hitRoomHandle(sx, sy){
+  if (!state.selRoomId) return null;
+  const r = state.rooms.find(t => t.id === state.selRoomId && t.page === state.pageNum);
+  if (!r) return null;
+  const sr = roomScreenRect(r);
+  const hs = roomHandles(sr);
+  for (let i = 0; i < 4; i++)
+    if (Math.abs(sx - hs[i][0]) <= 7 && Math.abs(sy - hs[i][1]) <= 7)
+      return { room: r, corner: i, sr };
+  return null;
+}
+function drawRooms(){
+  if (!state.roomsVisible) return;
+  for (const r of state.rooms){
+    if (r.page !== state.pageNum) continue;
+    const sr = roomScreenRect(r);
+    const sel = r.id === state.selRoomId;
+    const col = r.confirmed ? "#37b24d" : "#f59f00";
+    markCtx.save();
+    markCtx.strokeStyle = col;
+    markCtx.fillStyle = col + "14";
+    markCtx.lineWidth = sel ? 2.5 : 1.5;
+    markCtx.setLineDash(r.confirmed ? [] : [6,4]);
+    markCtx.fillRect(sr.x, sr.y, sr.w, sr.h);
+    markCtx.strokeRect(sr.x, sr.y, sr.w, sr.h);
+    markCtx.setLineDash([]);
+    const label = r.name + (r.confirmed ? "" : " ?");
+    markCtx.font = "600 11px system-ui, sans-serif";
+    const tw = markCtx.measureText(label).width;
+    markCtx.fillStyle = "#1e2126cc";
+    markCtx.fillRect(sr.x, sr.y - 16, tw + 10, 15);
+    markCtx.fillStyle = col;
+    markCtx.textAlign = "left"; markCtx.textBaseline = "middle";
+    markCtx.fillText(label, sr.x + 5, sr.y - 8.5);
+    if (sel){
+      markCtx.fillStyle = "#4c9aff";
+      for (const [hx, hy] of roomHandles(sr)) markCtx.fillRect(hx - 4, hy - 4, 8, 8);
+    }
+    markCtx.restore();
+  }
+  if (state.roomDraft){
+    const a = pdfToScreen(state.roomDraft.a.x, state.roomDraft.a.y);
+    const b = pdfToScreen(state.roomDraft.b.x, state.roomDraft.b.y);
+    markCtx.save();
+    markCtx.strokeStyle = "#f59f00"; markCtx.setLineDash([6,4]); markCtx.lineWidth = 1.5;
+    markCtx.strokeRect(Math.min(a.x,b.x), Math.min(a.y,b.y), Math.abs(b.x-a.x), Math.abs(b.y-a.y));
+    markCtx.restore();
+  }
+}
+function finishRoomDraw(){
+  const d = state.roomDraft;
+  state.roomDraft = null;
+  if (!d){ requestDraw(); return; }
+  const w = Math.abs(d.b.x - d.a.x), h = Math.abs(d.b.y - d.a.y);
+  if (w > 5 && h > 5){
+    const nm = prompt("Room name (e.g. Bath 2, Kitchen, Hall):", "");
+    if (nm && nm.trim()){
+      pushUndo();
+      state.rooms.push({
+        id: uuid(), page: state.pageNum, name: titleCase(nm.trim()),
+        roomType: inferRoomType(nm) || "other",
+        x: Math.min(d.a.x, d.b.x), y: Math.min(d.a.y, d.b.y), w, h, confirmed: true,
+      });
+      assignRooms();
+    }
+  }
+  refreshAll();
+}
+
+/* ---------- feet parsing / formatting ---------- */
+function parseDistance(str){
+  if (!str) return null;
+  str = str.trim();
+  const ftM = str.match(/(\d+(?:\.\d+)?)\s*(?:'|ft)/i);
+  const inM = str.match(/(\d+(?:\.\d+)?)\s*(?:"|in)/i);
+  let ft = 0, found = false;
+  if (ftM){ ft += parseFloat(ftM[1]); found = true; }
+  if (inM){ ft += parseFloat(inM[1]) / 12; found = true; }
+  if (!found){
+    const n = parseFloat(str);
+    if (isNaN(n) || n <= 0) return null;
+    ft = n; // bare number = feet
+  }
+  return ft > 0 ? ft : null;
+}
+function formatFeet(ft){
+  const whole = Math.floor(ft);
+  let inches = Math.round((ft - whole) * 12);
+  let f = whole;
+  if (inches === 12){ f += 1; inches = 0; }
+  return f + "′-" + inches + "″";
+}
+
+/* =========================================================
+   Undo / redo — snapshot of markup state before each mutation
+   ========================================================= */
+function snapshot(){
+  return JSON.stringify({ symbols: state.symbols, measurements: state.measurements, rooms: state.rooms });
+}
+function pushUndo(){
+  state.undoStack.push(snapshot());
+  if (state.undoStack.length > 100) state.undoStack.shift();
+  state.redoStack.length = 0;
+}
+function applySnap(json){
+  const d = JSON.parse(json);
+  state.symbols = d.symbols; state.measurements = d.measurements;
+  state.rooms = d.rooms || [];
+  state.selection.clear(); state.selRoomId = null;
+  assignRooms();
+  refreshAll();
+}
+function undo(){
+  if (!state.undoStack.length) return;
+  state.redoStack.push(snapshot());
+  applySnap(state.undoStack.pop());
+}
+function redo(){
+  if (!state.redoStack.length) return;
+  state.undoStack.push(snapshot());
+  applySnap(state.redoStack.pop());
+}
+
+/* =========================================================
+   PDF loading, pages, thumbnails
+   ========================================================= */
+async function openPdf(file){
+  const buf = await file.arrayBuffer();
+  const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+  state.pdfDoc = doc; state.pdfName = file.name;
+  state.pageCount = doc.numPages;
+  $("fileName").textContent = file.name;
+  $("dropHint").style.display = "none";
+  await gotoPage(1, true);
+  buildThumbnails();
+  setMsg("Loaded " + file.name + " — calibrate the scale before measuring.");
+}
+async function gotoPage(n, fit){
+  if (!state.pdfDoc) return;
+  n = Math.max(1, Math.min(state.pageCount, n));
+  state.pageNum = n;
+  state.page = await state.pdfDoc.getPage(n);
+  if (fit || fitOnPageChange) fitPage(); else { makeViewport(); requestDraw(); scheduleRender(0); }
+  document.querySelectorAll(".thumb").forEach(t =>
+    t.classList.toggle("cur", +t.dataset.p === n));
+  refreshTally();
+}
+const fitOnPageChange = true;
+function fitPage(){
+  if (!state.page) return;
+  const { w, h } = cssSize();
+  const vp1 = state.page.getViewport({ scale: 1, rotation: (state.page.rotate + state.userRot) % 360 });
+  state.zoom = Math.min(w / vp1.width, h / vp1.height) * 0.95;
+  makeViewport();
+  state.panX = (w - state.viewport.width) / 2;
+  state.panY = (h - state.viewport.height) / 2;
+  requestDraw(); scheduleRender(0);
+}
+async function buildThumbnails(){
+  const holder = $("pages"); holder.innerHTML = "";
+  const max = Math.min(state.pageCount, 40);
+  for (let i=1; i<=max; i++){
+    const div = document.createElement("div");
+    div.className = "thumb" + (i===state.pageNum ? " cur" : "");
+    div.dataset.p = i;
+    const c = document.createElement("canvas");
+    const pn = document.createElement("div");
+    pn.className = "pn"; pn.textContent = "p." + i;
+    const pc = document.createElement("div");
+    pc.className = "pn pc"; pc.dataset.p = i;
+    div.appendChild(c); div.appendChild(pn); div.appendChild(pc); holder.appendChild(div);
+    div.addEventListener("click", () => gotoPage(i, true));
+    const page = await state.pdfDoc.getPage(i);
+    const vp = page.getViewport({ scale: 1 });
+    const scale = 132 / vp.width;
+    const tvp = page.getViewport({ scale });
+    c.width = tvp.width; c.height = tvp.height;
+    await page.render({ canvasContext: c.getContext("2d"), viewport: tvp }).promise;
+  }
+  updateThumbCounts();
+}
+
+/* =========================================================
+   Tools & pointer interaction
+   ========================================================= */
+function setTool(tool, placeType){
+  state.tool = tool;
+  state.placeType = placeType || null;
+  state.measurePts = []; state.calPts = [];
+  for (const [id, t] of [["toolSelect","select"],["toolPan","pan"],["toolMeasure","measure"],["btnCalib","calibrate"],["toolRoom","room"],["toolDelete","delete"]])
+    $(id).classList.toggle("active", tool === t);
+  document.querySelectorAll(".sym").forEach(b =>
+    b.classList.toggle("active", tool === "place" && b.dataset.type === placeType));
+  markCanvas.style.cursor =
+    tool === "pan" ? "grab" : tool === "select" ? "default" : "crosshair";
+  updateVariantBar();
+  requestDraw();
+}
+
+function hitSymbol(sx, sy){
+  // nearest first, generous radius so small glyphs are grabbable
+  let best = null, bestD = Infinity;
+  for (const s of state.symbols){
+    if (s.page !== state.pageNum) continue;
+    const p = pdfToScreen(s.x, s.y);
+    const d = Math.hypot(p.x - sx, p.y - sy);
+    const r = Math.max(14, 14 * state.zoom);
+    if (d <= r && d < bestD){ best = s; bestD = d; }
+  }
+  return best;
+}
+
+function evPos(e){
+  const r = markCanvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+let spaceHeld = false;
+
+markCanvas.addEventListener("pointerdown", e => {
+  if (!state.pdfDoc) return;
+  markCanvas.setPointerCapture(e.pointerId);
+  const p = evPos(e);
+  const panMode = state.tool === "pan" || spaceHeld || e.button === 1;
+
+  if (panMode){
+    state.drag = { kind:"pan", sx:p.x, sy:p.y, panX:state.panX, panY:state.panY };
+    markCanvas.style.cursor = "grabbing";
+    return;
+  }
+  if (e.button !== 0) return;
+
+  if (state.tool === "place" && state.placeType){
+    const grab = hitSymbol(p.x, p.y);
+    if (grab){
+      // clicking an existing symbol in place mode drags it instead of stamping a copy
+      state.selRoomId = null;
+      if (!state.selection.has(grab.id)){ state.selection.clear(); state.selection.add(grab.id); }
+      state.drag = {
+        kind:"move", start:p, moved:false, before:snapshot(),
+        orig: [...state.selection].map(id => {
+          const s = state.symbols.find(t => t.id === id);
+          return { id, x:s.x, y:s.y };
+        }),
+      };
+      refreshSel(); requestDraw();
+      return;
+    }
+    pushUndo();
+    const pt = screenToPdf(p.x, p.y);
+    placeSymbolAt(state.placeType, pt.x, pt.y);
+    return;
+  }
+  if (state.tool === "room"){
+    const pt = screenToPdf(p.x, p.y);
+    state.roomDraft = { a: pt, b: pt };
+    state.drag = { kind:"roomDraw" };
+    return;
+  }
+  if (state.tool === "delete"){
+    const hit = hitSymbol(p.x, p.y);
+    if (hit){
+      pushUndo();
+      state.symbols = state.symbols.filter(t => t.id !== hit.id);
+      state.selection.delete(hit.id);
+      assignRooms();
+      refreshAll();
+    } else {
+      // drag a box to batch-delete everything inside it
+      state.rubber = { x0:p.x, y0:p.y, x1:p.x, y1:p.y, del:true };
+    }
+    return;
+  }
+  if (state.tool === "measure"){
+    state.measurePts.push(screenToPdf(p.x, p.y));
+    requestDraw();
+    return;
+  }
+  if (state.tool === "calibrate"){
+    state.calPts.push(screenToPdf(p.x, p.y));
+    if (state.calPts.length === 2) openCalModal();
+    requestDraw();
+    return;
+  }
+  // select tool
+  const hit = hitSymbol(p.x, p.y);
+  if (hit){
+    state.selRoomId = null;
+    if (e.shiftKey){
+      state.selection.has(hit.id) ? state.selection.delete(hit.id) : state.selection.add(hit.id);
+    } else if (!state.selection.has(hit.id)){
+      state.selection.clear(); state.selection.add(hit.id);
+    }
+    // begin move drag
+    state.drag = {
+      kind:"move", start:p, moved:false, before:snapshot(),
+      orig: [...state.selection].map(id => {
+        const s = state.symbols.find(t => t.id === id);
+        return { id, x:s.x, y:s.y };
+      }),
+    };
+  } else {
+    const hh = state.roomsVisible ? hitRoomHandle(p.x, p.y) : null;
+    const edgeRoom = (!hh && state.roomsVisible) ? hitRoomForSelect(p.x, p.y) : null;
+    if (hh){
+      const opp = roomHandles(hh.sr)[3 - hh.corner];
+      state.drag = { kind:"roomResize", room: hh.room,
+        anchor: screenToPdf(opp[0], opp[1]), before: snapshot(), moved:false };
+    } else if (edgeRoom){
+      state.selRoomId = edgeRoom.id;
+      state.selection.clear();
+      state.drag = { kind:"roomMove", room: edgeRoom, start: screenToPdf(p.x, p.y),
+        ox: edgeRoom.x, oy: edgeRoom.y, before: snapshot(), moved:false };
+    } else {
+      state.selRoomId = null;
+      if (!e.shiftKey) state.selection.clear();
+      state.rubber = { x0:p.x, y0:p.y, x1:p.x, y1:p.y };
+    }
+  }
+  refreshSel(); requestDraw();
+});
+
+markCanvas.addEventListener("pointermove", e => {
+  const p = evPos(e);
+  state.mouse = p;
+  if (state.drag){
+    if (state.drag.kind === "pan"){
+      state.panX = state.drag.panX + (p.x - state.drag.sx);
+      state.panY = state.drag.panY + (p.y - state.drag.sy);
+      requestDraw(); scheduleRender();
+      return;
+    }
+    if (state.drag.kind === "move"){
+      const a = screenToPdf(state.drag.start.x, state.drag.start.y);
+      const b = screenToPdf(p.x, p.y);
+      const dx = b.x - a.x, dy = b.y - a.y;
+      if (Math.hypot(p.x-state.drag.start.x, p.y-state.drag.start.y) > 3) state.drag.moved = true;
+      for (const o of state.drag.orig){
+        const s = state.symbols.find(t => t.id === o.id);
+        if (s){ s.x = o.x + dx; s.y = o.y + dy; }
+      }
+      requestDraw();
+      return;
+    }
+    if (state.drag.kind === "roomMove"){
+      const cur = screenToPdf(p.x, p.y);
+      state.drag.room.x = state.drag.ox + (cur.x - state.drag.start.x);
+      state.drag.room.y = state.drag.oy + (cur.y - state.drag.start.y);
+      state.drag.moved = true;
+      requestDraw();
+      return;
+    }
+    if (state.drag.kind === "roomResize"){
+      const cur = screenToPdf(p.x, p.y);
+      const a = state.drag.anchor, r = state.drag.room;
+      r.x = Math.min(a.x, cur.x); r.y = Math.min(a.y, cur.y);
+      r.w = Math.abs(cur.x - a.x); r.h = Math.abs(cur.y - a.y);
+      state.drag.moved = true;
+      requestDraw();
+      return;
+    }
+    if (state.drag.kind === "roomDraw"){
+      state.roomDraft.b = screenToPdf(p.x, p.y);
+      requestDraw();
+      return;
+    }
+  }
+  if (state.rubber){
+    state.rubber.x1 = p.x; state.rubber.y1 = p.y;
+    requestDraw();
+    return;
+  }
+  if (state.tool === "measure" || state.tool === "calibrate" || state.tool === "place")
+    requestDraw();
+});
+
+markCanvas.addEventListener("pointerup", e => {
+  if (state.drag){
+    const d = state.drag;
+    if (d.kind === "move" && d.moved){
+      state.undoStack.push(d.before);
+      if (state.undoStack.length > 100) state.undoStack.shift();
+      state.redoStack.length = 0;
+      assignRooms();
+      refreshTally();
+    }
+    if ((d.kind === "roomMove" || d.kind === "roomResize") && d.moved){
+      state.undoStack.push(d.before);
+      if (state.undoStack.length > 100) state.undoStack.shift();
+      state.redoStack.length = 0;
+      d.room.confirmed = true;
+      assignRooms();
+      refreshSel(); refreshTally();
+    }
+    if (d.kind === "roomDraw"){
+      state.drag = null;
+      finishRoomDraw();
+    }
+    if (d.kind === "pan") markCanvas.style.cursor = state.tool === "pan" ? "grab" : "default";
+    state.drag = null;
+  }
+  if (state.rubber){
+    const r = state.rubber;
+    const x0 = Math.min(r.x0,r.x1), x1 = Math.max(r.x0,r.x1);
+    const y0 = Math.min(r.y0,r.y1), y1 = Math.max(r.y0,r.y1);
+    if (x1-x0 > 4 || y1-y0 > 4){
+      if (r.del){
+        const doomed = new Set();
+        for (const s of state.symbols){
+          if (s.page !== state.pageNum) continue;
+          const p = pdfToScreen(s.x, s.y);
+          if (p.x>=x0 && p.x<=x1 && p.y>=y0 && p.y<=y1) doomed.add(s.id);
+        }
+        if (doomed.size){
+          pushUndo();
+          state.symbols = state.symbols.filter(s => !doomed.has(s.id));
+          for (const id of doomed) state.selection.delete(id);
+          assignRooms();
+          setMsg("Deleted " + doomed.size + " symbol(s).");
+        }
+        state.rubber = null;
+        refreshAll();
+        return;
+      }
+      for (const s of state.symbols){
+        if (s.page !== state.pageNum) continue;
+        const p = pdfToScreen(s.x, s.y);
+        if (p.x>=x0 && p.x<=x1 && p.y>=y0 && p.y<=y1) state.selection.add(s.id);
+      }
+    }
+    state.rubber = null;
+    refreshSel();
+  }
+  requestDraw();
+});
+
+markCanvas.addEventListener("dblclick", e => {
+  const dp = evPos(e);
+  if (state.tool === "select" && state.roomsVisible && !hitSymbol(dp.x, dp.y)){
+    const room = hitRoom(dp.x, dp.y);
+    if (room){
+      const nm = prompt("Room name:", room.name);
+      if (nm && nm.trim()){
+        pushUndo();
+        room.name = titleCase(nm.trim());
+        room.roomType = inferRoomType(nm) || room.roomType;
+        room.confirmed = true;
+        assignRooms();
+        refreshAll();
+      }
+      return;
+    }
+  }
+  if (state.tool === "measure" && state.measurePts.length >= 2){
+    state.measurePts.pop(); // dblclick fired an extra click point
+    pushUndo();
+    state.measurements.push({ page: state.pageNum, pts: state.measurePts });
+    state.measurePts = [];
+    requestDraw();
+  }
+});
+
+markCanvas.addEventListener("wheel", e => {
+  if (!state.pdfDoc) return;
+  e.preventDefault();
+  const p = evPos(e);
+  const factor = Math.exp(-e.deltaY * 0.0015);
+  zoomAt(p.x, p.y, state.zoom * factor);
+}, { passive:false });
+
+function zoomAt(sx, sy, newZoom){
+  newZoom = Math.max(0.05, Math.min(24, newZoom));
+  const k = newZoom / state.zoom;
+  state.panX = sx - (sx - state.panX) * k;
+  state.panY = sy - (sy - state.panY) * k;
+  state.zoom = newZoom;
+  makeViewport();
+  requestDraw(); scheduleRender();
+}
+
+markCanvas.addEventListener("contextmenu", e => e.preventDefault());
+
+/* ---------- drag & drop PDF ---------- */
+center.addEventListener("dragover", e => e.preventDefault());
+center.addEventListener("drop", e => {
+  e.preventDefault();
+  const symType = e.dataTransfer.getData("text/vde-symbol");
+  if (symType && state.pdfDoc){
+    const rect = markCanvas.getBoundingClientRect();
+    const pt = screenToPdf(e.clientX - rect.left, e.clientY - rect.top);
+    pushUndo();
+    placeSymbolAt(symType, pt.x, pt.y);
+    return;
+  }
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (!f) return;
+  if (/\.pdf$/i.test(f.name)) openPdf(f);
+  else if (/\.json$/i.test(f.name)) loadProjectFile(f);
+});
+
+/* =========================================================
+   Calibration
+   ========================================================= */
+function openCalModal(){
+  $("calInput").value = "";
+  $("calModal").classList.add("open");
+  setTimeout(() => $("calInput").focus(), 50);
+}
+function closeCalModal(){
+  $("calModal").classList.remove("open");
+  state.calPts = [];
+  setTool("select");
+}
+$("calCancel").addEventListener("click", closeCalModal);
+$("calOk").addEventListener("click", applyCalibration);
+$("calInput").addEventListener("keydown", e => { if (e.key === "Enter") applyCalibration(); });
+$("variantSel").addEventListener("change", e => applyOption("variant", e.target.value));
+$("finishSel").addEventListener("change", e => applyOption("finish", e.target.value));
+function applyCalibration(){
+  const ft = parseDistance($("calInput").value);
+  if (!ft){ setMsg("Couldn't parse that distance — try 12'6\""); return; }
+  const [a,b] = state.calPts;
+  const dPt = Math.hypot(b.x-a.x, b.y-a.y);
+  if (dPt < 1){ setMsg("Points are too close together."); closeCalModal(); return; }
+  const ftPerPt = ft / dPt;
+  if ($("calAllPages").checked){
+    for (let i=1;i<=state.pageCount;i++) state.calib[i] = ftPerPt;
+  } else {
+    state.calib[state.pageNum] = ftPerPt;
+  }
+  setMsg("Scale set: " + formatFeet(ft) + " over " + dPt.toFixed(1) + " pt.");
+  closeCalModal();
+}
+$("scalePreset").addEventListener("change", e => {
+  const ftPerPaperInch = parseFloat(e.target.value);
+  if (!ftPerPaperInch) return;
+  const ftPerPt = ftPerPaperInch / 72;
+  if (confirm("Apply this scale to ALL pages? (Cancel = this page only)")){
+    for (let i=1;i<=state.pageCount;i++) state.calib[i] = ftPerPt;
+  } else {
+    state.calib[state.pageNum] = ftPerPt;
+  }
+  e.target.value = "";
+  setMsg("Preset scale applied. Assumes the PDF is at true print size — verify with a two-point calibration on a known dimension.");
+  updateStatus();
+});
+
+/* =========================================================
+   Palette, tally, selection info
+   ========================================================= */
+function buildPalette(){
+  const pal = $("palette");
+  for (const s of SYMBOLS){
+    const b = document.createElement("button");
+    b.className = "sym"; b.dataset.type = s.type;
+    const c = document.createElement("canvas");
+    c.width = 30; c.height = 30;
+    const ctx = c.getContext("2d");
+    ctx.translate(15,15); ctx.scale(0.85,0.85);
+    ctx.strokeStyle = ctx.fillStyle = "#e8eaed";
+    drawGlyph(ctx, s.type);
+    const nm = document.createElement("span"); nm.textContent = s.name;
+    const k = document.createElement("span"); k.className = "k"; k.textContent = s.key.toUpperCase();
+    b.appendChild(c); b.appendChild(nm); b.appendChild(k);
+    b.addEventListener("click", () => setTool("place", s.type));
+    b.draggable = true;
+    b.addEventListener("dragstart", ev => {
+      ev.dataTransfer.setData("text/vde-symbol", s.type);
+      ev.dataTransfer.effectAllowed = "copy";
+      setTool("place", s.type);
+    });
+    pal.appendChild(b);
+  }
+  buildSiteItems();
+}
+
+/* Counted site scope — assemblies with no plan position (ids match the
+   SITE: assemblies in assemblies.json; the brain explodes data.site_items). */
+const SITE_ITEMS = [
+  ["temp_power",      "Temp power"],
+  ["furnace_conn",    "Furnace connection"],
+  ["step_light",      "Step light"],
+  ["gdo_lv",          "Garage door LV"],
+  ["av_chase",        "A/V chase"],
+  ["fiber_conduit",   "Fiber/comm conduit"],
+  ["conduit_opening", "Conduit opening"],
+  ["concrete_cut",    "Concrete cut / UG conduit"],
+];
+function buildSiteItems(){
+  const box = $("siteRows");
+  box.innerHTML = "";
+  for (const [id, name] of SITE_ITEMS){
+    const row = document.createElement("div"); row.className = "srow";
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = name;
+    const minus = document.createElement("button"); minus.textContent = "−";
+    const cnt = document.createElement("span"); cnt.className = "cnt";
+    const plus = document.createElement("button"); plus.textContent = "+";
+    const paint = () => {
+      const n = state.siteItems[id] || 0;
+      cnt.textContent = n; cnt.classList.toggle("zero", !n);
+    };
+    const bump = d => {
+      const n = Math.max(0, (state.siteItems[id] || 0) + d);
+      if (n) state.siteItems[id] = n; else delete state.siteItems[id];
+      paint();
+    };
+    minus.addEventListener("click", () => bump(-1));
+    plus.addEventListener("click", () => bump(+1));
+    row.append(nm, minus, cnt, plus);
+    box.appendChild(row);
+    paint();
+  }
+}
+function refreshSiteItems(){ buildSiteItems(); }
+function refreshTally(){
+  const t = $("tallyTable");
+  const pageCnt = {}, projCnt = {};
+  for (const s of state.symbols){
+    projCnt[s.symbolType] = (projCnt[s.symbolType]||0) + 1;
+    if (s.page === state.pageNum) pageCnt[s.symbolType] = (pageCnt[s.symbolType]||0) + 1;
+  }
+  let html = "<tr><td></td><td class='n'><b>Pg</b></td><td class='n tot'><b>All</b></td></tr>";
+  let any = false;
+  for (const s of SYMBOLS){
+    const pj = projCnt[s.type]||0;
+    if (!pj) continue;
+    any = true;
+    html += "<tr><td>" + s.name + "</td><td class='n'>" + (pageCnt[s.type]||0) +
+            "</td><td class='n tot'>" + pj + "</td></tr>";
+  }
+  const tot = state.symbols.length;
+  html += "<tr><td><b>Total devices</b></td><td class='n'><b>" +
+          Object.values(pageCnt).reduce((a,b)=>a+b,0) + "</b></td><td class='n tot'><b>" + tot + "</b></td></tr>";
+  t.innerHTML = any || tot ? html : "<tr><td class='tot'>Drop symbols to start the count.</td></tr>";
+}
+function refreshSel(){
+  const el = $("selBody"), n = state.selection.size;
+  if (!n && state.selRoomId){
+    const r = state.rooms.find(t => t.id === state.selRoomId);
+    if (r){
+      const cnt = state.symbols.filter(s => s.page === r.page && s.room === r.name).length;
+      const fpp = state.calib[r.page];
+      const dims = fpp ? "<br>" + formatFeet(r.w * fpp) + " × " + formatFeet(r.h * fpp) : "";
+      el.innerHTML = "<b style='color:var(--text)'>" + r.name + "</b> (" + r.roomType + ")" +
+        (r.confirmed ? "" : " · <span style='color:#f59f00'>suggested</span>") +
+        "<br>" + cnt + " symbol(s) inside" + dims +
+        "<br>drag = move · corners = resize<br>dbl-click = rename · Del = delete";
+      return;
+    }
+  }
+  if (!n){ el.textContent = "Nothing selected."; return; }
+  if (n === 1){
+    const s = state.symbols.find(t => state.selection.has(t.id));
+    el.innerHTML = "<b style='color:var(--text)'>" + (SYM_BY_TYPE[s.symbolType]?SYM_BY_TYPE[s.symbolType].name:s.symbolType) +
+      "</b><br>page " + s.page + " · rot " + (s.rotation||0) + "°<br>layer: " + s.layer +
+      "<br>room: " + (s.room || "—") +
+      "<br>x " + s.x.toFixed(1) + ", y " + s.y.toFixed(1) + " pt";
+  } else {
+    el.innerHTML = "<b style='color:var(--text)'>" + n + " symbols</b><br>Tab/Q/E rotate · arrows nudge · Del removes";
+  }
+}
+function updateThumbCounts(){
+  const perPage = {};
+  for (const s of state.symbols) perPage[s.page] = (perPage[s.page] || 0) + 1;
+  document.querySelectorAll(".thumb .pc").forEach(el => {
+    const n = perPage[el.dataset.p] || 0;
+    el.textContent = n ? n + " symbol" + (n === 1 ? "" : "s") : "";
+  });
+}
+
+function refreshAll(){ refreshTally(); refreshSel(); updateVariantBar(); updateThumbCounts(); renderLegend(); requestDraw(); }
+
+/* =========================================================
+   Save / load project JSON
+   ========================================================= */
+function projectData(){
+  return {
+    app: "vde-takeoff", version: 2,
+    savedAt: new Date().toISOString(),
+    pdfName: state.pdfName,
+    calibration: state.calib,
+    rooms: state.rooms,
+    symbols: state.symbols,
+    measurements: state.measurements,
+    site_items: state.siteItems,
+  };
+}
+
+function saveProject(){
+  if (jobCtx){ saveToJob(); return; }
+  const data = projectData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (state.pdfName ? state.pdfName.replace(/\.pdf$/i,"") : "project") + ".takeoff.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  setMsg("Project saved.");
+}
+
+/* ---------- job context (opened from the dashboard: /?job=<id>) ---------- */
+let jobCtx = null;
+
+function jobBadgeUpdate(){
+  const el = $("jobBadge");
+  if (!jobCtx){ el.style.display = "none"; return; }
+  el.style.display = "";
+  el.textContent = (jobCtx.job_name || "job") + " #" + (jobCtx.job_number || "—") +
+                   " · " + (jobCtx.status === "completed" ? "COMPLETED — saves become change orders" : "DRAFT");
+  el.style.color = jobCtx.status === "completed" ? "var(--green, #37b24d)" : "#f59f00";
+}
+
+async function loadJobContext(){
+  const id = new URLSearchParams(location.search).get("job");
+  if (!id) return;
+  try {
+    const r = await fetch("/api/jobs/" + id);
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    jobCtx = { id: j.job.id, job_name: j.job.job_name, job_number: j.job.job_number,
+               status: j.job.status };
+    if (j.job.takeoff && j.job.takeoff.symbols){
+      const d = j.job.takeoff;
+      state.symbols = d.symbols || [];
+      state.measurements = d.measurements || [];
+      state.rooms = d.rooms || [];
+      state.calib = d.calibration || {};
+      state.siteItems = d.site_items || {};
+      refreshSiteItems();
+      assignRooms();
+      refreshAll();
+      if (d.pdfName) setMsg("Job \"" + jobCtx.job_name + "\" loaded — open \"" + d.pdfName + "\" to see the markup on the plan.");
+    } else {
+      setMsg("Job \"" + jobCtx.job_name + "\" loaded — empty takeoff. Open the plan PDF and start dropping symbols.");
+    }
+    jobBadgeUpdate();
+  } catch(e){
+    setMsg("Couldn't load job: " + e.message);
+  }
+}
+
+async function saveToJob(){
+  const data = projectData();
+  try {
+    if (jobCtx.status === "completed"){
+      const name = prompt("Job is completed — save as change order.\nChange order description:", "");
+      if (name === null) return;
+      const r = await fetch("/api/jobs/" + jobCtx.id + "/change-order",
+        { method:"POST", body: JSON.stringify({ name: name, takeoff: data }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      const co = j.change_order;
+      const sign = co.price_delta >= 0 ? "+" : "−";
+      setMsg(co.id + " saved: " + sign + "$" + Math.abs(co.price_delta).toLocaleString() +
+             " (" + co.bom_delta.length + " BOM lines) · new total $" + j.new_total.toLocaleString());
+    } else {
+      const r = await fetch("/api/jobs/" + jobCtx.id + "/takeoff",
+        { method:"POST", body: JSON.stringify(data) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      const v = j.job.estimate && j.job.estimate.selling_price;
+      setMsg("Saved to job" + (v != null ? " — estimate $" + v.toLocaleString() : "") + ".");
+    }
+  } catch(e){
+    setMsg("Save failed: " + e.message);
+  }
+}
+async function loadProjectFile(file){
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.app !== "vde-takeoff") throw new Error("not a takeoff file");
+    pushUndo();
+    state.symbols = data.symbols || [];
+    state.measurements = data.measurements || [];
+    state.rooms = data.rooms || [];
+    state.calib = data.calibration || {};
+    state.siteItems = data.site_items || {};
+    refreshSiteItems();
+    state.selection.clear(); state.selRoomId = null;
+    assignRooms();
+    if (data.pdfName && state.pdfName && data.pdfName !== state.pdfName)
+      setMsg("Note: this markup was saved against \"" + data.pdfName + "\" — open that PDF for correct positions.");
+    else if (data.pdfName && !state.pdfName)
+      setMsg("Markup loaded. Now open \"" + data.pdfName + "\" to see it on the plan.");
+    else setMsg("Project loaded.");
+    refreshAll();
+  } catch(err){
+    setMsg("Couldn't load that file: " + err.message);
+  }
+}
+
+/* =========================================================
+   Keyboard
+   ========================================================= */
+document.addEventListener("keydown", e => {
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+  if (e.key === " " && !e.repeat){ spaceHeld = true; markCanvas.style.cursor = "grab"; e.preventDefault(); return; }
+
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod){
+    const k = e.key.toLowerCase();
+    if (k === "z"){ e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+    if (k === "y"){ e.preventDefault(); redo(); return; }
+    if (k === "s"){ e.preventDefault(); saveProject(); return; }
+    if (k === "c"){ copySel(); return; }
+    if (k === "v"){ pasteClip(); return; }
+    return;
+  }
+
+  switch(e.key){
+    case "Escape":
+      if (state.tool === "measure" && state.measurePts.length){ state.measurePts = []; requestDraw(); return; }
+      if (state.tool === "calibrate"){ closeCalModal(); return; }
+      setTool("select"); state.selection.clear(); state.selRoomId = null; refreshSel(); requestDraw();
+      return;
+    case "Enter":
+      if (state.tool === "measure" && state.measurePts.length >= 2){
+        pushUndo();
+        state.measurements.push({ page: state.pageNum, pts: state.measurePts });
+        state.measurePts = []; requestDraw();
+      }
+      return;
+    case "Delete": case "Backspace":
+      if (state.selection.size){
+        pushUndo();
+        state.symbols = state.symbols.filter(s => !state.selection.has(s.id));
+        state.selection.clear();
+        refreshAll();
+      } else if (state.selRoomId){
+        pushUndo();
+        state.rooms = state.rooms.filter(r => r.id !== state.selRoomId);
+        state.selRoomId = null;
+        assignRooms();
+        refreshAll();
+      }
+      return;
+    case "Tab":
+      e.preventDefault(); rotateSel(e.shiftKey ? -90 : 90); return;
+    case "ArrowUp": case "ArrowDown": case "ArrowLeft": case "ArrowRight": {
+      if (!state.selection.size) return;
+      e.preventDefault();
+      const step = (e.shiftKey ? 10 : 2);
+      const dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
+      const dyScreen = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
+      pushUndo();
+      for (const s of state.symbols){
+        if (!state.selection.has(s.id)) continue;
+        // move in screen direction so arrows feel natural at any rotation
+        const p = pdfToScreen(s.x, s.y);
+        const np = screenToPdf(p.x + dx, p.y + dyScreen);
+        s.x = np.x; s.y = np.y;
+      }
+      requestDraw();
+      return;
+    }
+    case "+": case "=": zoomCenter(1.25); return;
+    case "-": zoomCenter(0.8); return;
+    case "0": fitPage(); return;
+    case "PageUp": gotoPage(state.pageNum - 1, true); return;
+    case "PageDown": gotoPage(state.pageNum + 1, true); return;
+    case "q": case "Q": rotateSel(-45); return;
+    case "e": case "E": rotateSel(45); return;
+    case "v": case "V": setTool("select"); return;
+    case "h": case "H": setTool("pan"); return;
+    case "m": case "M": setTool("measure"); return;
+    case "b": case "B": setTool("room"); return;
+    case "z": case "Z": setTool("delete"); return;
+  }
+  const t = SYM_BY_KEY[e.key.toLowerCase()];
+  if (t && !["q","e","v","h","m"].includes(e.key.toLowerCase())) setTool("place", t);
+});
+document.addEventListener("keyup", e => {
+  if (e.key === " "){
+    spaceHeld = false;
+    markCanvas.style.cursor = state.tool === "pan" ? "grab" : state.tool === "select" ? "default" : "crosshair";
+  }
+});
+
+function rotateSel(deg){
+  if (!state.selection.size) return;
+  pushUndo();
+  for (const s of state.symbols)
+    if (state.selection.has(s.id)) s.rotation = ((s.rotation||0) + deg + 360) % 360;
+  requestDraw(); refreshSel();
+}
+function zoomCenter(f){
+  const { w, h } = cssSize();
+  zoomAt(w/2, h/2, state.zoom * f);
+}
+function copySel(){
+  state.clipboard = state.symbols
+    .filter(s => state.selection.has(s.id))
+    .map(s => JSON.parse(JSON.stringify(s)));
+  if (state.clipboard.length) setMsg("Copied " + state.clipboard.length + " symbol(s).");
+}
+function pasteClip(){
+  if (!state.clipboard.length) return;
+  pushUndo();
+  state.selection.clear();
+  for (const c of state.clipboard){
+    const s = JSON.parse(JSON.stringify(c));
+    s.id = uuid(); s.page = state.pageNum;
+    s.x += 20; s.y -= 20;
+    s.createdAt = new Date().toISOString();
+    state.symbols.push(s);
+    state.selection.add(s.id);
+  }
+  assignRooms();
+  refreshAll();
+}
+
+/* =========================================================
+   Toolbar wiring, status, boot
+   ========================================================= */
+$("btnOpenPdf").addEventListener("click", () => $("pdfFile").click());
+$("pdfFile").addEventListener("change", e => { if (e.target.files[0]) openPdf(e.target.files[0]); e.target.value = ""; });
+$("btnSave").addEventListener("click", saveProject);
+$("btnEstimate").addEventListener("click", runEstimate);
+$("estClose").addEventListener("click", () => $("estModal").classList.remove("open"));
+$("btnLoad").addEventListener("click", () => $("jsonFile").click());
+$("jsonFile").addEventListener("change", e => { if (e.target.files[0]) loadProjectFile(e.target.files[0]); e.target.value = ""; });
+$("toolSelect").addEventListener("click", () => setTool("select"));
+$("toolDelete").addEventListener("click", () => setTool("delete"));
+$("toolPan").addEventListener("click", () => setTool("pan"));
+$("toolMeasure").addEventListener("click", () => setTool("measure"));
+$("btnDetect").addEventListener("click", detectRooms);
+$("toolRoom").addEventListener("click", () => setTool("room"));
+$("btnRoomsVis").addEventListener("click", e => {
+  state.roomsVisible = !state.roomsVisible;
+  e.currentTarget.classList.toggle("active", state.roomsVisible);
+  if (!state.roomsVisible) state.selRoomId = null;
+  requestDraw(); refreshSel();
+});
+$("btnLegend").addEventListener("click", e => {
+  state.legendVisible = !state.legendVisible;
+  e.currentTarget.classList.toggle("active", state.legendVisible);
+  renderLegend();
+});
+$("btnCalib").addEventListener("click", () => { setTool("calibrate"); setMsg("Click both ends of a known dimension (a dimension string on the plan works best)."); });
+$("btnClearMeas").addEventListener("click", () => {
+  if (!state.measurements.some(m => m.page === state.pageNum)) return;
+  pushUndo();
+  state.measurements = state.measurements.filter(m => m.page !== state.pageNum);
+  requestDraw();
+});
+$("btnZoomIn").addEventListener("click", () => zoomCenter(1.25));
+$("btnZoomOut").addEventListener("click", () => zoomCenter(0.8));
+$("btnFit").addEventListener("click", fitPage);
+$("btnRotate").addEventListener("click", () => {
+  state.userRot = (state.userRot + 90) % 360;
+  lastRender = null;
+  fitPage();
+});
+$("btnUndo").addEventListener("click", undo);
+$("btnRedo").addEventListener("click", redo);
+$("btnHelp").addEventListener("click", () => $("helpModal").classList.add("open"));
+$("helpClose").addEventListener("click", () => $("helpModal").classList.remove("open"));
+
+function setMsg(m){ $("stMsg").textContent = m; }
+
+/* =========================================================
+   Assemblies editor — spreadsheet over assemblies.json
+   (GET/POST /api/assemblies on the Python bridge)
+   ========================================================= */
+let asmData = null, curAsm = null;
+const apiBase = () => location.origin.startsWith("http") ? "" : "http://localhost:8787";
+function escq(t){ return esc(t).replace(/"/g, "&quot;"); }
+
+async function openAsmEditor(){
+  try {
+    const r = await fetch(apiBase() + "/api/assemblies");
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error);
+    asmData = d.data;
+    buildMatPane(); buildAsmPane();
+    $("asmStatus").textContent = "";
+    $("asmModal").classList.add("open");
+  } catch(err){
+    setMsg("Can't load assemblies — is the brain running? (python3 serve.py)  " + err.message);
+  }
+}
+
+function buildMatPane(){
+  let h = "<table class='grid'><tr><th style='width:120px'>Item</th><th>Description</th>" +
+          "<th style='width:56px'>UOM</th><th style='width:80px'>Unit cost $</th>" +
+          "<th style='width:70px'>Pkg qty</th><th style='width:110px'>Category</th></tr>";
+  for (const [id, m] of Object.entries(asmData.materials)){
+    h += "<tr><td><b>" + esc(id) + "</b></td>" +
+      "<td><input data-id=\"" + escq(id) + "\" data-f='desc' value=\"" + escq(m.desc) + "\"></td>" +
+      "<td><input data-id=\"" + escq(id) + "\" data-f='uom' value=\"" + escq(m.uom) + "\"></td>" +
+      "<td><input class='num' data-num='1' data-id=\"" + escq(id) + "\" data-f='unit_cost' value=\"" + m.unit_cost + "\"></td>" +
+      "<td><input class='num' data-num='1' data-id=\"" + escq(id) + "\" data-f='package_qty' value=\"" + m.package_qty + "\"></td>" +
+      "<td><input data-id=\"" + escq(id) + "\" data-f='category' value=\"" + escq(m.category) + "\"></td></tr>";
+  }
+  h += "</table>";
+  $("matPane").innerHTML = h;
+  $("matPane").querySelectorAll("input").forEach(el => {
+    el.addEventListener("input", () => {
+      const m = asmData.materials[el.dataset.id];
+      if (!m) return;
+      m[el.dataset.f] = el.dataset.num ? (parseFloat(el.value) || 0) : el.value;
+    });
+  });
+}
+
+function buildAsmPane(){
+  const ids = Object.keys(asmData.assemblies);
+  if (!curAsm || !asmData.assemblies[curAsm]) curAsm = ids[0];
+  const a = asmData.assemblies[curAsm];
+  const matOpts = sel => Object.keys(asmData.materials).map(k =>
+    "<option value=\"" + escq(k) + "\"" + (k === sel ? " selected" : "") + ">" + esc(k) + "</option>").join("");
+  const phOpts = sel => ["rough","trim","service"].map(p =>
+    "<option value='" + p + "'" + (p === sel ? " selected" : "") + ">" + p + "</option>").join("");
+  const num = "style='width:64px;text-align:right;background:var(--panel2);border:1px solid var(--line);border-radius:4px;color:var(--text);padding:3px;font:inherit'";
+
+  let h = "<div style='display:flex;gap:8px;align-items:center;margin-bottom:8px'>" +
+    "<select id='asmPick'>" + ids.map(i =>
+      "<option value=\"" + escq(i) + "\"" + (i === curAsm ? " selected" : "") + ">" + esc(i) + "</option>").join("") + "</select>" +
+    "<input id='asmDesc' style='flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:4px;color:var(--text);padding:4px 6px;font:inherit' value=\"" + escq(a.desc || "") + "\"></div>";
+  h += "<div style='margin:8px 0'><b>Labor hours per device</b> &nbsp; ";
+  for (const ph of ["rough","trim","service"])
+    h += ph + " <input class='lab' data-ph='" + ph + "' " + num + " value='" + ((a.labor_hours && a.labor_hours[ph]) || 0) + "'> &nbsp;&nbsp;";
+  h += "</div>";
+  h += "<table class='grid'><tr><th>Component</th><th style='width:90px'>Qty (FT items = feet/drop)</th><th style='width:100px'>Phase</th><th style='width:36px'></th></tr>";
+  (a.materials || []).forEach((c, i) => {
+    h += "<tr><td><select class='cItem' data-i='" + i + "'>" + matOpts(c.item) + "</select></td>" +
+      "<td><input class='num cQty' data-i='" + i + "' value='" + c.qty + "'></td>" +
+      "<td><select class='cPh' data-i='" + i + "'>" + phOpts(c.phase) + "</select></td>" +
+      "<td><button class='cDel' data-i='" + i + "' title='remove component'>✕</button></td></tr>";
+  });
+  h += "</table><button id='cAdd' style='margin-top:8px'>+ Add component</button>";
+  $("asmPane").innerHTML = h;
+
+  $("asmPick").addEventListener("change", e => { curAsm = e.target.value; buildAsmPane(); });
+  $("asmDesc").addEventListener("input", e => { a.desc = e.target.value; });
+  $("asmPane").querySelectorAll(".lab").forEach(el => el.addEventListener("input", () => {
+    a.labor_hours = a.labor_hours || {};
+    const v = parseFloat(el.value) || 0;
+    if (v > 0) a.labor_hours[el.dataset.ph] = v; else delete a.labor_hours[el.dataset.ph];
+  }));
+  $("asmPane").querySelectorAll(".cItem").forEach(el => el.addEventListener("change", () => { a.materials[+el.dataset.i].item = el.value; }));
+  $("asmPane").querySelectorAll(".cQty").forEach(el => el.addEventListener("input", () => { a.materials[+el.dataset.i].qty = parseFloat(el.value) || 0; }));
+  $("asmPane").querySelectorAll(".cPh").forEach(el => el.addEventListener("change", () => { a.materials[+el.dataset.i].phase = el.value; }));
+  $("asmPane").querySelectorAll(".cDel").forEach(el => el.addEventListener("click", () => { a.materials.splice(+el.dataset.i, 1); buildAsmPane(); }));
+  $("cAdd").addEventListener("click", () => {
+    a.materials.push({ item: Object.keys(asmData.materials)[0], qty: 1, phase: "rough" });
+    buildAsmPane();
+  });
+}
+
+async function saveAsm(){
+  try {
+    const r = await fetch(apiBase() + "/api/assemblies", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(asmData),
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error);
+    $("asmStatus").textContent = "— saved ✓ (backup kept)";
+    setMsg("Assemblies saved — the next Estimate uses the new numbers.");
+  } catch(err){
+    $("asmStatus").textContent = "— save failed: " + err.message;
+  }
+}
+
+$("btnAsm").addEventListener("click", openAsmEditor);
+$("asmCancel").addEventListener("click", () => $("asmModal").classList.remove("open"));
+$("asmSave").addEventListener("click", saveAsm);
+$("tabMat").addEventListener("click", () => {
+  $("tabMat").classList.add("active"); $("tabAsm").classList.remove("active");
+  $("matPane").style.display = ""; $("asmPane").style.display = "none";
+});
+$("tabAsm").addEventListener("click", () => {
+  $("tabAsm").classList.add("active"); $("tabMat").classList.remove("active");
+  $("asmPane").style.display = ""; $("matPane").style.display = "none";
+});
+
+/* =========================================================
+   Estimate — hand the takeoff to the Python brain
+   ========================================================= */
+async function runEstimate(){
+  if (!state.symbols.length){ setMsg("Nothing to estimate — place some symbols first."); return; }
+  const payload = {
+    app: "vde-takeoff", version: 2, savedAt: new Date().toISOString(),
+    pdfName: state.pdfName, calibration: state.calib,
+    rooms: state.rooms, symbols: state.symbols, measurements: state.measurements,
+  };
+  // same-origin when served by serve.py; localhost fallback when opened as a file
+  const base = location.origin.startsWith("http") ? "" : "http://localhost:8787";
+  setMsg("Sending takeoff to the brain…");
+  try {
+    const r = await fetch(base + "/api/estimate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || r.statusText);
+    showEstimate(data, base);
+    setMsg("Estimate complete — " + (data.findings ? data.findings.length : 0) + " NEC finding(s).");
+  } catch(err){
+    setMsg("Brain not reachable (" + err.message + "). Start it with:  python3 serve.py  — then try again.");
+  }
+}
+function esc(t){ return String(t).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function showEstimate(d, base){
+  const s = d.summary || {};
+  const money = v => "$" + Number(v || 0).toLocaleString(undefined,
+    { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const row = (k, v) => "<tr><td style='color:var(--dim);padding:2px 10px 2px 0'>" + k +
+    "</td><td style='text-align:right'>" + v + "</td></tr>";
+  let h = "<table style='width:100%;font-size:13px;border-collapse:collapse'>";
+  h += row("Devices", s.device_count) + row("Rooms", s.rooms);
+  h += row("Approx. area", (s.approx_sqft || 0) + " sq ft");
+  h += row("Material (cost / sell)", money(s.material_cost) + " / " + money(s.material_sell));
+  h += row("Labor hours", s.labor_hours_total);
+  h += row("Labor (sell)", money(s.labor_sell));
+  h += row("Permit allowance", money(s.permit_allowance));
+  h += row("Overhead", money(s.overhead));
+  h += row("<b style='color:var(--text)'>Selling price</b>", "<b style='color:var(--text)'>" + money(s.selling_price) + "</b>");
+  if (s.load_calc)
+    h += row("Load calc [" + s.load_calc.citation + "]", s.load_calc.amps + " A → " + esc(s.load_calc.service_suggestion));
+  h += "</table>";
+  if (s.labor_hours_by_phase){
+    h += "<div style='font-size:12px;color:var(--dim);margin-top:6px'>Hours: " +
+      Object.entries(s.labor_hours_by_phase).map(([k,v]) => k + " " + v).join(" · ") + "</div>";
+  }
+  if (d.findings && d.findings.length){
+    h += "<h3 style='margin:12px 0 4px;font-size:11px;letter-spacing:.06em;color:var(--dim)'>NEC FINDINGS (" + d.findings.length + ")</h3>";
+    for (const f of d.findings)
+      h += "<div style='font-size:12px;margin:2px 0'><span style='color:#f59f00'>[" + esc(f.severity) + "]</span> p" +
+        f.page + " " + esc(f.room) + ": " + esc(f.message) +
+        " <span style='color:var(--dim)'>[" + esc(f.citation) + "]</span></div>";
+  }
+  if (d.files){
+    h += "<h3 style='margin:12px 0 4px;font-size:11px;letter-spacing:.06em;color:var(--dim)'>ORDERS &amp; REPORTS</h3><div style='font-size:12px;line-height:1.9'>";
+    for (const [name, url] of Object.entries(d.files))
+      h += "<a style='color:var(--accent);margin-right:14px' href='" + base + url + "' target='_blank'>" + esc(name) + "</a>";
+    h += "</div><div style='font-size:11px;color:var(--dim);margin-top:6px'>Files are also written to brain/out/ next to serve.py.</div>";
+  }
+  $("estBody").innerHTML = h;
+  $("estModal").classList.add("open");
+}
+function updateStatus(){
+  $("stPage").textContent = "Page " + state.pageNum + "/" + (state.pageCount || "–");
+  $("stZoom").textContent = "Zoom " + Math.round(state.zoom * 100) + "%";
+  const cal = state.calib[state.pageNum];
+  const el = $("stCal");
+  if (cal){
+    el.textContent = "Calibrated · 1″ paper ≈ " + (cal * 72).toFixed(2) + " ft";
+    el.className = "calOk";
+  } else {
+    el.textContent = "Not calibrated";
+    el.className = "calNo";
+  }
+}
+
+new ResizeObserver(() => {
+  resizeCanvases();
+  requestDraw();
+  scheduleRender();
+}).observe(center);
+
+resizeCanvases();
+buildPalette();
+refreshTally();
+updateStatus();
+loadJobContext();
+</script>
+</body>
+</html>

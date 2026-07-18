@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: vde-takeoff
+    runtime: python
+    plan: starter          # persistent disks require a paid instance; free tier has no disk
+    buildCommand: "echo 'stdlib only — nothing to install'"
+    startCommand: "python serve.py"
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /var/data
+      # PORT is injected by Render automatically
+    disk:
+      name: vde-jobs
+      mountPath: /var/data
+      sizeGB: 1

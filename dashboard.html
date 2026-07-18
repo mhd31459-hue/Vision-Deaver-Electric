@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VDE — Customer Dashboard</title>
+<style>
+  :root{
+    --bg:#26282d; --panel:#2f3136; --panel2:#3a3d44; --line:#4a4d55;
+    --text:#e8eaed; --dim:#9aa0a8; --accent:#4c9aff;
+    --amber:#f59f00; --green:#37b24d; --red:#fa5252;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font:14px system-ui, sans-serif; min-height:100vh;}
+  header{display:flex; align-items:center; gap:12px; padding:12px 18px; background:var(--panel); border-bottom:1px solid var(--line);}
+  header h1{font-size:16px; font-weight:700;}
+  header .sp{flex:1;}
+  button, select, input, textarea{background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:5px; padding:6px 10px; font:inherit;}
+  button{cursor:pointer;}
+  button:hover{border-color:var(--accent);}
+  button.primary{background:var(--accent); border-color:var(--accent); color:#0b1524; font-weight:600;}
+  button.danger:hover{border-color:var(--red); color:var(--red);}
+  a.btn{text-decoration:none; display:inline-block; background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:5px; padding:6px 10px;}
+  a.btn:hover{border-color:var(--accent);}
+  #tabs{display:flex; gap:6px; padding:12px 18px 0;}
+  #tabs button.active{border-color:var(--accent); color:var(--accent);}
+  #grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:14px; padding:14px 18px;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px;}
+  .card .top{display:flex; align-items:baseline; gap:8px;}
+  .card h2{font-size:15px;}
+  .card .num{color:var(--dim); font-size:12px;}
+  .pill{margin-left:auto; font-size:11px; font-weight:700; padding:2px 8px; border-radius:10px;}
+  .pill.draft{background:#4d3d10; color:var(--amber);}
+  .pill.completed{background:#173b1f; color:var(--green);}
+  .cust{color:var(--dim); font-size:12px; margin-top:2px; min-height:15px;}
+  .value{font-size:26px; font-weight:700; margin:10px 0 2px;}
+  .value .lbl{font-size:11px; font-weight:500; color:var(--dim); display:block;}
+  .co-line{font-size:12px; color:var(--dim); margin-bottom:8px;}
+  .co-line b{color:var(--text);}
+  .meta{font-size:11px; color:var(--dim); margin-bottom:10px;}
+  .row{display:flex; gap:6px; flex-wrap:wrap;}
+  .cos{margin-top:10px; border-top:1px solid var(--line); padding-top:8px; display:none;}
+  .cos.open{display:block;}
+  .co{margin-bottom:8px;}
+  .co .co-head{display:flex; gap:8px; align-items:baseline; cursor:pointer; padding:4px 6px; background:var(--panel2); border-radius:4px;}
+  .co .co-head .d{color:var(--dim); font-size:11px;}
+  .co .co-head .amt{margin-left:auto; font-weight:700;}
+  .amt.pos{color:var(--green);} .amt.neg{color:var(--red);}
+  table.bom{width:100%; border-collapse:collapse; font-size:11px; margin:6px 0; display:none;}
+  table.bom.open{display:table;}
+  table.bom th, table.bom td{text-align:left; padding:3px 6px; border-bottom:1px solid var(--line);}
+  table.bom td.n, table.bom th.n{text-align:right; font-variant-numeric:tabular-nums;}
+  #empty{padding:40px; text-align:center; color:var(--dim);}
+  /* modal */
+  #modal{position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center;}
+  #modal.open{display:flex;}
+  #modalBox{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; width:420px; max-width:92vw;}
+  #modalBox h2{margin-bottom:12px; font-size:15px;}
+  #modalBox label{display:block; font-size:11px; color:var(--dim); margin:8px 0 3px;}
+  #modalBox input, #modalBox textarea{width:100%;}
+  #modalBox .row{margin-top:14px; justify-content:flex-end;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Deaver Electric — Customer Dashboard</h1>
+  <span class="sp"></span>
+  <a class="btn" href="/">Takeoff canvas</a>
+  <button class="primary" id="btnNew">+ New job</button>
+</header>
+<div id="tabs">
+  <button data-f="all" class="active">All</button>
+  <button data-f="draft">Draft</button>
+  <button data-f="completed">Completed</button>
+</div>
+<div id="grid"></div>
+<div id="empty" style="display:none">No jobs yet — click <b>+ New job</b>, then open it in the takeoff canvas.</div>
+
+<div id="modal">
+  <div id="modalBox">
+    <h2 id="modalTitle">New job</h2>
+    <input type="hidden" id="fId">
+    <label>Job name</label><input id="fName" placeholder="Smith residence remodel">
+    <label>Job number</label><input id="fNumber" placeholder="26-104">
+    <label>Customer name</label><input id="fCust">
+    <label>Phone</label><input id="fPhone">
+    <label>Email</label><input id="fEmail">
+    <label>Job address</label><input id="fAddr">
+    <label>Notes</label><textarea id="fNotes" rows="2"></textarea>
+    <div class="row">
+      <button id="btnCancel">Cancel</button>
+      <button class="primary" id="btnSaveJob">Save job</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let jobs = [], filter = "all", openCOs = new Set();
+const fmt = v => v == null ? "—" : "$" + Number(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+const fmtD = v => (v >= 0 ? "+" : "−") + fmt(Math.abs(v)).slice(0);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function api(path, opts){
+  const r = await fetch(path, opts);
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || "request failed");
+  return j;
+}
+
+async function refresh(){
+  jobs = (await api("/api/jobs")).jobs;
+  render();
+}
+
+function render(){
+  const list = jobs.filter(j => filter === "all" || j.status === filter);
+  $("grid").innerHTML = "";
+  $("empty").style.display = list.length ? "none" : "";
+  for (const j of list) $("grid").appendChild(card(j));
+}
+
+function card(j){
+  const d = document.createElement("div");
+  d.className = "card";
+  const coLine = j.co_count
+    ? `<div class="co-line"><b>${j.co_count}</b> change order${j.co_count>1?"s":""} ·
+       <span class="amt ${j.co_value>=0?"pos":"neg"}">${fmtD(j.co_value)}</span>
+       · total <b>${fmt((j.estimate_value||0))}</b></div>`
+    : "";
+  d.innerHTML = `
+    <div class="top">
+      <h2>${esc(j.job_name) || "(unnamed job)"}</h2>
+      <span class="num">#${esc(j.job_number) || "—"}</span>
+      <span class="pill ${j.status}">${j.status === "completed" ? "COMPLETED" : "DRAFT"}</span>
+    </div>
+    <div class="cust">${esc(j.customer?.name || "")}${j.customer?.address ? " · " + esc(j.customer.address) : ""}</div>
+    <div class="value"><span class="lbl">estimated value</span>${fmt(j.estimate_value)}</div>
+    ${coLine}
+    <div class="meta">${j.symbol_count} symbols · updated ${(j.updated_at||"").replace("T"," ").slice(0,16)}</div>
+    <div class="row">
+      <a class="btn" href="/?job=${j.id}">Open takeoff</a>
+      <button data-a="toggle">${j.status === "draft" ? "Mark completed" : "Reopen as draft"}</button>
+      ${j.co_count ? `<button data-a="cos">Change orders</button>` : ""}
+      <button data-a="edit">Edit</button>
+      <button data-a="del" class="danger">Delete</button>
+    </div>
+    <div class="cos ${openCOs.has(j.id) ? "open" : ""}" id="cos-${j.id}"></div>`;
+  d.querySelector('[data-a="toggle"]').onclick = () => toggleStatus(j);
+  d.querySelector('[data-a="edit"]').onclick = () => openModal(j);
+  d.querySelector('[data-a="del"]').onclick = () => delJob(j);
+  const cbtn = d.querySelector('[data-a="cos"]');
+  if (cbtn) cbtn.onclick = () => toggleCOs(j, d);
+  if (openCOs.has(j.id)) loadCOs(j, d);
+  return d;
+}
+
+async function toggleStatus(j){
+  const to = j.status === "draft" ? "completed" : "draft";
+  if (to === "completed" && !confirm("Mark completed?\nThis freezes the current takeoff + BOM as the baseline. Further edits become change orders.")) return;
+  if (to === "draft" && j.co_count && !confirm("Reopen as draft? Existing change orders stay on record, but new saves will overwrite the working takeoff directly.")) return;
+  try { await api(`/api/jobs/${j.id}/status`, {method:"POST", body:JSON.stringify({status:to})}); }
+  catch(e){ alert(e.message); }
+  refresh();
+}
+
+async function delJob(j){
+  if (!confirm(`Delete "${j.job_name}" and its takeoff + change orders? This cannot be undone.`)) return;
+  await api(`/api/jobs/${j.id}`, {method:"DELETE"});
+  refresh();
+}
+
+async function toggleCOs(j, cardEl){
+  if (openCOs.has(j.id)){ openCOs.delete(j.id); cardEl.querySelector(".cos").classList.remove("open"); return; }
+  openCOs.add(j.id);
+  cardEl.querySelector(".cos").classList.add("open");
+  loadCOs(j, cardEl);
+}
+
+async function loadCOs(j, cardEl){
+  const holder = cardEl.querySelector(".cos");
+  holder.textContent = "Loading…";
+  const full = (await api(`/api/jobs/${j.id}`)).job;
+  holder.innerHTML = "";
+  for (const co of (full.change_orders || [])){
+    const div = document.createElement("div");
+    div.className = "co";
+    div.innerHTML = `
+      <div class="co-head">
+        <b>${esc(co.id)}</b> ${esc(co.name)}
+        <span class="d">${(co.created_at||"").replace("T"," ").slice(0,16)}</span>
+        <span class="amt ${co.price_delta>=0?"pos":"neg"}">${fmtD(co.price_delta)}</span>
+      </div>`;
+    const tbl = document.createElement("table");
+    tbl.className = "bom";
+    tbl.innerHTML = `<tr><th>item</th><th>phase</th><th class="n">Δ qty</th><th class="n">unit</th><th class="n">Δ cost</th></tr>` +
+      (co.bom_delta || []).map(l => `
+        <tr><td title="${esc(l.item)}">${esc(l.desc)}</td><td>${esc(l.phase)}</td>
+        <td class="n">${l.qty_delta > 0 ? "+" : ""}${l.qty_delta} ${esc(l.uom)}</td>
+        <td class="n">${fmt(l.unit_cost)}</td>
+        <td class="n">${l.ext_delta > 0 ? "+" : ""}${fmt(l.ext_delta)}</td></tr>`).join("");
+    div.querySelector(".co-head").onclick = () => tbl.classList.toggle("open");
+    div.appendChild(tbl);
+    holder.appendChild(div);
+  }
+  if (!holder.children.length) holder.textContent = "No change orders.";
+}
+
+/* ---------- new / edit job modal ---------- */
+function openModal(j){
+  $("modalTitle").textContent = j ? "Edit job" : "New job";
+  $("fId").value = j?.id || "";
+  $("fName").value = j?.job_name || "";
+  $("fNumber").value = j?.job_number || "";
+  $("fCust").value = j?.customer?.name || "";
+  $("fPhone").value = j?.customer?.phone || "";
+  $("fEmail").value = j?.customer?.email || "";
+  $("fAddr").value = j?.customer?.address || "";
+  $("fNotes").value = j?.notes || "";
+  $("modal").classList.add("open");
+  $("fName").focus();
+}
+$("btnNew").onclick = () => openModal(null);
+$("btnCancel").onclick = () => $("modal").classList.remove("open");
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) $("modal").classList.remove("open"); });
+$("btnSaveJob").onclick = async () => {
+  const body = {
+    id: $("fId").value || undefined,
+    job_name: $("fName").value.trim(),
+    job_number: $("fNumber").value.trim(),
+    notes: $("fNotes").value.trim(),
+    customer: { name: $("fCust").value.trim(), phone: $("fPhone").value.trim(),
+                email: $("fEmail").value.trim(), address: $("fAddr").value.trim() },
+  };
+  try {
+    await api("/api/jobs", {method:"POST", body:JSON.stringify(body)});
+    $("modal").classList.remove("open");
+    refresh();
+  } catch(e){ alert(e.message); }
+};
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(t => t.classList.toggle("active", t === b));
+  filter = b.dataset.f;
+  render();
+});
+
+refresh();
+</script>
+</body>
+</html>

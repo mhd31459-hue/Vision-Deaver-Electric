@@ -1,0 +1,6201 @@
+{
+  "_comment": "Material catalog + assemblies. Full import of Pricing_Deaver_Electric - 80401 supplier file (2026-07): named keys (BOX_1G_NM etc.) are the parts wired into assemblies; all remaining catalog parts are keyed by their supplier product code so variations (colors, sizes) are available. unit_cost is per uom after conversion (C-priced /100, M-priced /1000; wire/conduit/strut carried per FT). Items marked PLACEHOLDER were not in the price file. qty for cable items is feet per device drop. phase drives the rough-in vs trim order split.",
+  "materials": {
+    "BOX_1G_NM": {
+      "part": "ALM 1096-N",
+      "desc": "1G nail-on box 18cu (ALM 1096-N)",
+      "uom": "EA",
+      "unit_cost": 0.6914,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "BOX_CEIL_NM": {
+      "part": "PVC EZ20CN",
+      "desc": "4in rnd nail-on ceiling box (PVC EZ20CN)",
+      "uom": "EA",
+      "unit_cost": 2.5447,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "BOX_FAN_NM": {
+      "part": "ARL FB442",
+      "desc": "Fan-rated box 13.4cu (ARL FB442)",
+      "uom": "EA",
+      "unit_cost": 6.8246,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "FLOOR_BOX": {
+      "part": "PNS TM1542BOX",
+      "desc": "Floor box 38cu gray (PNS TM1542BOX)",
+      "uom": "EA",
+      "unit_cost": 17.27,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "FLOOR_COVER": {
+      "part": "PNS TM1542TRW",
+      "desc": "Floor box recept cover white (PNS TM1542TRW)",
+      "uom": "EA",
+      "unit_cost": 68.39,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "FLOOR_RECEP": {
+      "part": "PNS 1542TRDR",
+      "desc": "Floor box 15A TR display recept (PNS 1542TRDR)",
+      "uom": "EA",
+      "unit_cost": 73.43,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "REC_15_TR": {
+      "part": "PNS 3232TRW",
+      "desc": "Duplex receptacle 15A TR white (PNS 3232TRW)",
+      "uom": "EA",
+      "unit_cost": 1.61616,
+      "category": "devices",
+      "package_qty": 10
+    },
+    "REC_20_TR": {
+      "part": "PNS CR20W",
+      "desc": "Duplex receptacle 20A white (PNS CR20W)",
+      "uom": "EA",
+      "unit_cost": 2.09091,
+      "category": "devices",
+      "package_qty": 10
+    },
+    "REC_USB": {
+      "part": "PNS TM826USBW",
+      "desc": "15A duplex + 3.1A USB white (PNS TM826USBW)",
+      "uom": "EA",
+      "unit_cost": 35.92929,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "REC_GFCI_15": {
+      "part": "PNS 1597TRW",
+      "desc": "GFCI receptacle 15A TR self-test (PNS 1597TRW)",
+      "uom": "EA",
+      "unit_cost": 18.74747,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "REC_GFCI_WR": {
+      "part": "PNS 1597TRWRW",
+      "desc": "GFCI receptacle 15A TR/WR (PNS 1597TRWRW)",
+      "uom": "EA",
+      "unit_cost": 21.33333,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "COVER_INUSE": {
+      "part": "RAC ML500G",
+      "desc": "1G WP extra-duty in-use cover (RAC ML500G)",
+      "uom": "EA",
+      "unit_cost": 16.4374,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "SW_SP_15": {
+      "part": "PNS TM870W",
+      "desc": "Decora switch 1P 15A white (PNS TM870W)",
+      "uom": "EA",
+      "unit_cost": 2.11111,
+      "category": "devices",
+      "package_qty": 10
+    },
+    "SW_3W_15": {
+      "part": "PNS TM873W",
+      "desc": "Decora switch 3-way 15A white (PNS TM873W)",
+      "uom": "EA",
+      "unit_cost": 2.90909,
+      "category": "devices",
+      "package_qty": 10
+    },
+    "SW_4W_15": {
+      "part": "PNS TM874W",
+      "desc": "Decora switch 4-way 15A white (PNS TM874W)",
+      "uom": "EA",
+      "unit_cost": 9.88889,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "SW_OCC": {
+      "part": "LUT MS-OPS2-WH",
+      "desc": "PIR occupancy switch 2A 1P (LUT MS-OPS2-WH)",
+      "uom": "EA",
+      "unit_cost": 22.16,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "SW_FAN_CTRL": {
+      "part": "LUT AYFSQ-F-WH",
+      "desc": "Ariadni quiet 3-spd fan control (LUT AYFSQ-F-WH)",
+      "uom": "EA",
+      "unit_cost": 25.09,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "DIMMER_LED": {
+      "part": "LUT DVCL-153P-WH",
+      "desc": "Diva CL dimmer 150W LED (LUT DVCL-153P-WH)",
+      "uom": "EA",
+      "unit_cost": 27.71,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PLATE_1G": {
+      "part": "PNS TP8W",
+      "desc": "1G duplex plate white (PNS TP8W)",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 10
+    },
+    "PLATE_1G_DEC": {
+      "part": "PNS TP26W",
+      "desc": "1G decora/GFCI plate white (PNS TP26W)",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 10
+    },
+    "PLATE_KEYSTONE": {
+      "part": "PNS WP3401WH",
+      "desc": "1-port keystone faceplate white (PNS WP3401WH)",
+      "uom": "EA",
+      "unit_cost": 1.16,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "LV_RING": {
+      "part": "ARL LVN1",
+      "desc": "Nail-on LV mounting bracket (ARL LVN1)",
+      "uom": "EA",
+      "unit_cost": 1.1841,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "CAT6_JACK": {
+      "part": "PNS WP3476WH",
+      "desc": "Cat6 keystone jack white (PNS WP3476WH)",
+      "uom": "EA",
+      "unit_cost": 5.27,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "COAX_F_JACK": {
+      "part": "PNS WP3479WH",
+      "desc": "F-connector keystone white (PNS WP3479WH)",
+      "uom": "EA",
+      "unit_cost": 1.36,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "CAN_HOUSING_6": {
+      "part": "ETE EZ6IC-AT",
+      "desc": "6in universal IC airtight housing (ETE EZ6IC-AT); remodel alt: ETE B6RIC-ATW @11.71",
+      "uom": "EA",
+      "unit_cost": 8.11,
+      "category": "lighting",
+      "package_qty": 6
+    },
+    "CAN_TRIM_LED": {
+      "part": "ETE RL675-1100L (CCT)",
+      "desc": "6in LED retrofit trim 1100lm CCT (ETE RL675-1100L)",
+      "uom": "EA",
+      "unit_cost": 17.04,
+      "category": "lighting",
+      "package_qty": 6
+    },
+    "WAFER_LED": {
+      "part": "LTH WF6 SWW5 90CRI MW M6",
+      "desc": "6in wafer-thin LED canless (LTH WF6)",
+      "uom": "EA",
+      "unit_cost": 17.95,
+      "category": "lighting",
+      "package_qty": 6
+    },
+    "KEYLESS": {
+      "part": "ALM LH-11P",
+      "desc": "Keyless lampholder 4-term (ALM LH-11P)",
+      "uom": "EA",
+      "unit_cost": 2.7047,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "LAMP_A19": {
+      "part": "TCP L15A19D2541K",
+      "desc": "LED A19 100W-eq 4100K (TCP L15A19D2541K)",
+      "uom": "EA",
+      "unit_cost": 3.97,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "FIXTURE_ALLOW": {
+      "part": "",
+      "desc": "Decorative fixture allowance \u2014 $0 per 25-138: fixtures are OWNER FURNISHED standard practice (labor stays in the fixture/ceiling_fan assemblies). Set a per-job cost here only when VDE furnishes fixtures. Site scope formerly hidden by this number now has its own SITE: assemblies.",
+      "uom": "EA",
+      "unit_cost": 0.0,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "BATH_FAN": {
+      "part": "NUT AE80B",
+      "desc": "Bath exhaust fan 80CFM 1.5 sones (NUT AE80B); LED light alt: NUT AE80BL @103.10",
+      "uom": "EA",
+      "unit_cost": 61.94,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "LED_TAPE": {
+      "part": "DIO DI-12V-BLBSC1-30-016",
+      "desc": "12V LED tape (DIO DI-12V-BLBSC1-30-016) \u2014 supplier lists EA @59.22, desc says per-ft; VERIFY",
+      "uom": "EA",
+      "unit_cost": 59.22,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "LED_DRIVER": {
+      "part": "DIO DI-12V-SE-60W",
+      "desc": "Switchex 12V 60W driver+dimmer (DIO DI-12V-SE-60W)",
+      "uom": "EA",
+      "unit_cost": 161.25,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "TAPE_CONN": {
+      "part": "DIO DI-TB8-CONN-TTW-1",
+      "desc": "8mm tape light terminal (DIO DI-TB8-CONN-TTW-1)",
+      "uom": "EA",
+      "unit_cost": 2.79,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "SMOKE_COMBO": {
+      "part": "BRK 1046871",
+      "desc": "Smoke/CO combo 120V (BRK 1046871)",
+      "uom": "EA",
+      "unit_cost": 56.64,
+      "category": "safety",
+      "package_qty": 1
+    },
+    "CHIME_KIT": {
+      "part": "NUT BK125LWH",
+      "desc": "Chime kit 2-PB 1-tfmr (NUT BK125LWH)",
+      "uom": "EA",
+      "unit_cost": 25.67,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "CHIME_TFMR": {
+      "part": "NUT C909",
+      "desc": "8/16/24V 20VA tfmr, spare (NUT C909)",
+      "uom": "EA",
+      "unit_cost": 34.46,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "TSTAT_18_2": {
+      "part": "CORD 182",
+      "desc": "18/2 t-stat wire white (CORD 182)",
+      "uom": "FT",
+      "unit_cost": 0.13603,
+      "category": "low_voltage",
+      "package_qty": 250
+    },
+    "DISC_60_NF": {
+      "part": "MMC U3802",
+      "desc": "60A 240V non-fused pullout disconnect (MMC U3802)",
+      "uom": "EA",
+      "unit_cost": 21.99,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "FLEX_WHIP": {
+      "part": "FLEX AFC 8014",
+      "desc": "1/2in x 4ft A/C whip (FLEX AFC 8014)",
+      "uom": "EA",
+      "unit_cost": 14.2,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "DUCT_SEAL": {
+      "part": "DOT LHD1",
+      "desc": "1lb duct seal (DOT LHD1)",
+      "uom": "EA",
+      "unit_cost": 3.58,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "NM_14_2": {
+      "part": "WIRE NM 14/2 WG 250",
+      "desc": "NM-B 14/2 w/g",
+      "uom": "FT",
+      "unit_cost": 0.41259,
+      "category": "wire",
+      "package_qty": 250
+    },
+    "NM_14_3": {
+      "part": "WIRE NM 14/3 WG 250",
+      "desc": "NM-B 14/3 w/g",
+      "uom": "FT",
+      "unit_cost": 0.54942,
+      "category": "wire",
+      "package_qty": 250
+    },
+    "NM_12_2": {
+      "part": "WIRE NM 12/2 WG 250",
+      "desc": "NM-B 12/2 w/g",
+      "uom": "FT",
+      "unit_cost": 0.61112,
+      "category": "wire",
+      "package_qty": 250
+    },
+    "NM_12_3": {
+      "part": "WIRE NM 12/3 WG 250",
+      "desc": "NM-B 12/3 w/g",
+      "uom": "FT",
+      "unit_cost": 0.83841,
+      "category": "wire",
+      "package_qty": 250
+    },
+    "NM_6_3": {
+      "part": "WIRE NM 6/3 WG 125",
+      "desc": "NM-B 6/3 w/g",
+      "uom": "FT",
+      "unit_cost": 3.81403,
+      "category": "wire",
+      "package_qty": 125
+    },
+    "SER_6_3_AL": {
+      "part": "ALUM SER 6-3 1000",
+      "desc": "SER 6/3 w/g aluminum (subpanel/feeder option)",
+      "uom": "FT",
+      "unit_cost": 1.31189,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "CAT6": {
+      "part": "",
+      "desc": "Cat6 UTP (PLACEHOLDER \u2014 no bulk Cat6 in price file)",
+      "uom": "FT",
+      "unit_cost": 0.18,
+      "category": "low_voltage",
+      "package_qty": 1000
+    },
+    "RG6": {
+      "part": "SYS 2002-PB-BK-1000",
+      "desc": "RG6 18AWG coax (SYS 2002-PB-BK-1000)",
+      "uom": "FT",
+      "unit_cost": 0.12923,
+      "category": "low_voltage",
+      "package_qty": 1000
+    },
+    "STAPLE": {
+      "part": "MIN I12C",
+      "desc": "Insulated NM staple 1-1/4x9/16 (MIN I12C)",
+      "uom": "EA",
+      "unit_cost": 0.03693,
+      "category": "fittings",
+      "package_qty": 100
+    },
+    "WIRENUT": {
+      "part": "IDL 30-641",
+      "desc": "Wire connector tan 341 (IDL 30-641)",
+      "uom": "EA",
+      "unit_cost": 0.13146,
+      "category": "fittings",
+      "package_qty": 100
+    },
+    "GND_PIGTAIL": {
+      "part": "DOT GP650",
+      "desc": "1/2in grounding pigtail (DOT GP650)",
+      "uom": "EA",
+      "unit_cost": 0.6037,
+      "category": "fittings",
+      "package_qty": 50
+    },
+    "PANEL_200": {
+      "part": "SQD HOM4080M200PC",
+      "desc": "Homeline 200A MB 40/80 plug-on-neutral indoor (SQD HOM4080M200PC)",
+      "uom": "EA",
+      "unit_cost": 179.9899,
+      "category": "service",
+      "package_qty": 1
+    },
+    "GND_BAR_KIT": {
+      "part": "SQD PK23GTA",
+      "desc": "Load center ground bar kit (SQD PK23GTA)",
+      "uom": "EA",
+      "unit_cost": 6.9899,
+      "category": "service",
+      "package_qty": 1
+    },
+    "MTR_MAIN_200": {
+      "part": "MMC U5168-XTL-200-KK-ALT",
+      "desc": "200A 4T meter/main combo (MMC U5168-XTL-200-KK-ALT)",
+      "uom": "EA",
+      "unit_cost": 287.19,
+      "category": "service",
+      "package_qty": 1
+    },
+    "GND_ROD": {
+      "part": "CAD 615880",
+      "desc": "5/8in x 8ft copper ground rod (CAD 615880)",
+      "uom": "EA",
+      "unit_cost": 27.19,
+      "category": "service",
+      "package_qty": 1
+    },
+    "GND_ROD_CLAMP": {
+      "part": "CAD CP58",
+      "desc": "5/8in ground rod clamp (CAD CP58)",
+      "uom": "EA",
+      "unit_cost": 2.97,
+      "category": "service",
+      "package_qty": 1
+    },
+    "BARE_CU_4": {
+      "part": "WIRE BARE 4 200",
+      "desc": "#4 solid bare copper GEC",
+      "uom": "FT",
+      "unit_cost": 1.48847,
+      "category": "service",
+      "package_qty": 200
+    },
+    "BARE_CU_6": {
+      "part": "WIRE BARE 6 315",
+      "desc": "#6 solid bare copper",
+      "uom": "FT",
+      "unit_cost": 0.9099,
+      "category": "service",
+      "package_qty": 315
+    },
+    "BKR_15": {
+      "part": "SQD HOM115",
+      "desc": "Homeline 15A 1P breaker (SQD HOM115)",
+      "uom": "EA",
+      "unit_cost": 5.76768,
+      "category": "service",
+      "package_qty": 1
+    },
+    "BKR_20": {
+      "part": "SQD HOM120",
+      "desc": "Homeline 20A 1P breaker (SQD HOM120)",
+      "uom": "EA",
+      "unit_cost": 5.76768,
+      "category": "service",
+      "package_qty": 1
+    },
+    "BKR_15_AFCI": {
+      "part": "SQD HOM115PCAFI",
+      "desc": "Homeline 15A plug-on CAFCI (SQD HOM115PCAFI)",
+      "uom": "EA",
+      "unit_cost": 51.08081,
+      "category": "service",
+      "package_qty": 1
+    },
+    "BKR_20_AFCI": {
+      "part": "SQD HOM120PCAFI",
+      "desc": "Homeline 20A plug-on CAFCI (SQD HOM120PCAFI)",
+      "uom": "EA",
+      "unit_cost": 51.08081,
+      "category": "service",
+      "package_qty": 1
+    },
+    "BKR_15_DF": {
+      "part": "SQD HOM115PDF",
+      "desc": "Homeline 15A plug-on dual-function (SQD HOM115PDF)",
+      "uom": "EA",
+      "unit_cost": 59.43434,
+      "category": "service",
+      "package_qty": 1
+    },
+    "BKR_20_DF": {
+      "part": "SQD HOM120PDF",
+      "desc": "Homeline 20A plug-on dual-function (SQD HOM120PDF)",
+      "uom": "EA",
+      "unit_cost": 58.9697,
+      "category": "service",
+      "package_qty": 1
+    },
+    "BKR_20_GFCI": {
+      "part": "SQD HOM120GFI",
+      "desc": "Homeline 20A GFCI breaker (SQD HOM120GFI)",
+      "uom": "EA",
+      "unit_cost": 50.83838,
+      "category": "service",
+      "package_qty": 1
+    },
+    "BKR_50_2P_GFCI": {
+      "part": "SQD HOM250",
+      "desc": "Homeline 50A 2P breaker (SQD HOM250) \u2014 NO 2P GFCI in price file; 625.54 GFCI protection unresolved, VERIFY",
+      "uom": "EA",
+      "unit_cost": 13.15152,
+      "category": "service",
+      "package_qty": 1
+    },
+    "EVSE_RECEP": {
+      "part": "",
+      "desc": "NEMA 14-50 receptacle + WP box (PLACEHOLDER \u2014 not in price file)",
+      "uom": "EA",
+      "unit_cost": 45.0,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "GEN_INLET_KIT": {
+      "part": "",
+      "desc": "Generator inlet + interlock kit (PLACEHOLDER \u2014 not in price file)",
+      "uom": "EA",
+      "unit_cost": 260.0,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SVC_MISC": {
+      "part": "",
+      "desc": "Service misc: mast, SEU, lugs (PLACEHOLDER \u2014 not in price file)",
+      "uom": "LOT",
+      "unit_cost": 350.0,
+      "category": "service",
+      "package_qty": 1
+    },
+    "REC_GFCI_20": {
+      "part": "PNS 2097TRW",
+      "desc": "GFCI receptacle 20A TR self-test white (PNS 2097TRW)",
+      "uom": "EA",
+      "unit_cost": 23.26263,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "REC_GFCI_20_WR": {
+      "part": "PNS 2097TRWRW",
+      "desc": "GFCI receptacle 20A TR/WR (PNS 2097TRWRW)",
+      "uom": "EA",
+      "unit_cost": 27.38384,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "REC_DRYER_30": {
+      "part": "PNS 3864",
+      "desc": "Flush dryer receptacle 30A 125/250V (PNS 3864)",
+      "uom": "EA",
+      "unit_cost": 7.61616,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "REC_RANGE_50": {
+      "part": "PNS 3894",
+      "desc": "Flush range receptacle 50A 125/250V (PNS 3894)",
+      "uom": "EA",
+      "unit_cost": 7.61616,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "BOX_4SQ_2125": {
+      "part": "RAC 232",
+      "desc": "4in square box 2-1/8 deep (RAC 232)",
+      "uom": "EA",
+      "unit_cost": 1.49576,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "COVER_30_50A": {
+      "part": "RAC 810C",
+      "desc": "4in square 30-50A receptacle cover (RAC 810C)",
+      "uom": "EA",
+      "unit_cost": 2.1856,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "MC_10_3": {
+      "part": "WIRE MCL 10/3 WG 250",
+      "desc": "MC-lite 10/3 w/g (no NM 10/3 in price file)",
+      "uom": "FT",
+      "unit_cost": 2.71368,
+      "category": "wire",
+      "package_qty": 250
+    },
+    "MC_CONN_38": {
+      "part": "BRT 650-DC2",
+      "desc": "3/8in 2-screw MC connector (BRT 650-DC2)",
+      "uom": "EA",
+      "unit_cost": 0.4734,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "MC_STRAP": {
+      "part": "BRT 890-MC",
+      "desc": "14/2-12/2 MC strap (BRT 890-MC)",
+      "uom": "EA",
+      "unit_cost": 0.2357,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "CAN_HOUSING_4": {
+      "part": "ETE B4IC-AT-W",
+      "desc": "4in mini IC airtight housing (ETE B4IC-AT-W)",
+      "uom": "EA",
+      "unit_cost": 14.65,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "CAN_TRIM_4_LED": {
+      "part": "ETE REL437-700L-DIMTR-",
+      "desc": "4in LED retrofit trim 700lm CCT (ETE REL437)",
+      "uom": "EA",
+      "unit_cost": 18.33,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "CAN_HOUSING_SLOPE": {
+      "part": "ETE B36IC-AT-W",
+      "desc": "6in sloped-ceiling IC housing (ETE B36IC-AT-W)",
+      "uom": "EA",
+      "unit_cost": 30.58,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "PANEL_100": {
+      "part": "SQD HOM3060M100PC",
+      "desc": "Homeline 100A MB 30/60 indoor (SQD HOM3060M100PC)",
+      "uom": "EA",
+      "unit_cost": 133.77778,
+      "category": "service",
+      "package_qty": 1
+    },
+    "PANEL_SUB_225": {
+      "part": "SQD HOM4080L225PC",
+      "desc": "Homeline 225A MLO 40/80 indoor subpanel (SQD HOM4080L225PC)",
+      "uom": "EA",
+      "unit_cost": 119.24242,
+      "category": "service",
+      "package_qty": 1
+    },
+    "MTR_MAIN_100": {
+      "part": "MMC U5168-XTL-100-KK-ALT",
+      "desc": "100A 4T meter/main combo (MMC U5168-XTL-100-KK-ALT)",
+      "uom": "EA",
+      "unit_cost": 269.8,
+      "category": "service",
+      "package_qty": 1
+    },
+    "AFT STR10090B": {
+      "part": "AFT STR10090B",
+      "desc": "1IN 90D L/T CONNECTOR",
+      "uom": "EA",
+      "unit_cost": 14.5564,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "AFT STR100B": {
+      "part": "AFT STR100B",
+      "desc": "1 IN STRAIGHTL/T",
+      "uom": "EA",
+      "unit_cost": 7.6175,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "AFT STR5090B": {
+      "part": "AFT STR5090B",
+      "desc": "1/2 IN 90D L/T CONNECTOR",
+      "uom": "EA",
+      "unit_cost": 5.0159,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "AFT STR50B": {
+      "part": "AFT STR50B",
+      "desc": "1/2 IN STRAIGHT L/T",
+      "uom": "EA",
+      "unit_cost": 3.45615,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "AFT STR7590B": {
+      "part": "AFT STR7590B",
+      "desc": "3/4 IN 90D L/T CONNECTOR",
+      "uom": "EA",
+      "unit_cost": 7.6986,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "AFT STR75B": {
+      "part": "AFT STR75B",
+      "desc": "3/4 IN STRAIGHT L/T",
+      "uom": "EA",
+      "unit_cost": 5.0043,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ALM 1098-Z2": {
+      "part": "ALM 1098-Z2",
+      "desc": "1G 3-1/4D SW BOX",
+      "uom": "EA",
+      "unit_cost": 2.3212,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ALM 2300-NK": {
+      "part": "ALM 2300-NK",
+      "desc": "2G 3 IN DP 32.5 CU IN SW",
+      "uom": "EA",
+      "unit_cost": 2.9563,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ALM 3300-N": {
+      "part": "ALM 3300-N",
+      "desc": "3G 3 IN DP 46 CU IN",
+      "uom": "EA",
+      "unit_cost": 4.4116,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ALM 4300-NBK": {
+      "part": "ALM 4300-NBK",
+      "desc": "FBRGLS 4G SW BOX 60.0 CU",
+      "uom": "EA",
+      "unit_cost": 6.321,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ALM 5305-NK": {
+      "part": "ALM 5305-NK",
+      "desc": "FBRGLS 5G WALL BOX",
+      "uom": "EA",
+      "unit_cost": 17.5319,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ALM 9338-ESK": {
+      "part": "ALM 9338-ESK",
+      "desc": "2 X 3-1/2 RND BOX W/EARS",
+      "uom": "EA",
+      "unit_cost": 3.5494,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ALM 9351-NK": {
+      "part": "ALM 9351-NK",
+      "desc": "2-3/8 X 4 RND OUT BOX",
+      "uom": "EA",
+      "unit_cost": 2.2336,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ALM 9364-BHK": {
+      "part": "ALM 9364-BHK",
+      "desc": "4IN RND OLET BOX",
+      "uom": "EA",
+      "unit_cost": 5.6687,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ALM 9365-NK": {
+      "part": "ALM 9365-NK",
+      "desc": "4-IN RND CEIL BOX",
+      "uom": "EA",
+      "unit_cost": 2.0966,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ALM LH-12P": {
+      "part": "ALM LH-12P",
+      "desc": "2T PULL CORD LMPHLDR",
+      "uom": "EA",
+      "unit_cost": 5.0441,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "ALUM SER 8-3 1000": {
+      "part": "ALUM SER 8-3 1000",
+      "desc": "SER 8/3  W/G AL 1000 FT",
+      "uom": "FT",
+      "unit_cost": 1.08506,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "APP GIB200L4AC": {
+      "part": "APP GIB200L4AC",
+      "desc": "2 IN MALL INS GRD BSH",
+      "uom": "EA",
+      "unit_cost": 12.92929,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL 38AST": {
+      "part": "ARL 38AST",
+      "desc": "3/8 IN SNAP2IT INSULATED",
+      "uom": "EA",
+      "unit_cost": 1.2249,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL 38RAST": {
+      "part": "ARL 38RAST",
+      "desc": "SNAP-IN CONN",
+      "uom": "EA",
+      "unit_cost": 1.4483,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL CP3540": {
+      "part": "ARL CP3540",
+      "desc": "CEILING PLATE COMBO",
+      "uom": "EA",
+      "unit_cost": 2.52,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ARL EMT100": {
+      "part": "ARL EMT100",
+      "desc": "1 IN EMT INSULATING",
+      "uom": "EA",
+      "unit_cost": 0.5214,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL EMT125": {
+      "part": "ARL EMT125",
+      "desc": "1-1/4 IN EMT INSULATING",
+      "uom": "EA",
+      "unit_cost": 0.9158,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL EMT50": {
+      "part": "ARL EMT50",
+      "desc": "1/2 IN INSULATED EMT",
+      "uom": "EA",
+      "unit_cost": 0.0997,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL EMT75": {
+      "part": "ARL EMT75",
+      "desc": "3/4 IN EMT INSULATING",
+      "uom": "EA",
+      "unit_cost": 0.1456,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL FBRS415": {
+      "part": "ARL FBRS415",
+      "desc": "CEILING BOX n BRACE",
+      "uom": "EA",
+      "unit_cost": 20.3769,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ARL GB5": {
+      "part": "ARL GB5",
+      "desc": "GROUNDING BRIDGE",
+      "uom": "EA",
+      "unit_cost": 10.5974,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL LV1": {
+      "part": "ARL LV1",
+      "desc": "LOW VOLTAGE DEVICE",
+      "uom": "EA",
+      "unit_cost": 1.9502,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL LV2": {
+      "part": "ARL LV2",
+      "desc": "2G LOW VOLT PLATE",
+      "uom": "EA",
+      "unit_cost": 3.0924,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ARL LVN2": {
+      "part": "ARL LVN2",
+      "desc": "D/G NAIL ON LV BRACKET",
+      "uom": "EA",
+      "unit_cost": 2.8287,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ARL NM94": {
+      "part": "ARL NM94",
+      "desc": "1/2 IN PLASTIC NM-B",
+      "uom": "EA",
+      "unit_cost": 0.2289,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL NM95": {
+      "part": "ARL NM95",
+      "desc": "3/4 IN PLASTIC NM-B",
+      "uom": "EA",
+      "unit_cost": 0.4565,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ARL TVBU505": {
+      "part": "ARL TVBU505",
+      "desc": "RECESS TV BOX WHITE",
+      "uom": "EA",
+      "unit_cost": 20.7038,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "ATK P1000T 10PG": {
+      "part": "ATK P1000T 10PG",
+      "desc": "1-5/8 IN STEEL CHANNEL",
+      "uom": "FT",
+      "unit_cost": 2.4664,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "ATK P1006TUS1420EG": {
+      "part": "ATK P1006TUS1420EG",
+      "desc": "1/4 IN PLT TOP GRIP NUT",
+      "uom": "EA",
+      "unit_cost": 1.8942,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "ATK P1008TUS EG": {
+      "part": "ATK P1008TUS EG",
+      "desc": "3/8 IN PLT TOP GRIP NUT",
+      "uom": "EA",
+      "unit_cost": 1.9356,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "BRT 101-S": {
+      "part": "BRT 101-S",
+      "desc": "1/2 IN STEEL CONDUIT",
+      "uom": "FT",
+      "unit_cost": 0.142,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "BRT 102-S": {
+      "part": "BRT 102-S",
+      "desc": "3/4 IN STEEL CONDUIT",
+      "uom": "FT",
+      "unit_cost": 0.1823,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "BRT 103-S": {
+      "part": "BRT 103-S",
+      "desc": "1 IN STEEL CONDUIT",
+      "uom": "FT",
+      "unit_cost": 0.3243,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "BRT 104-S": {
+      "part": "BRT 104-S",
+      "desc": "1-1/4 IN STEEL CONDUIT",
+      "uom": "FT",
+      "unit_cost": 0.4737,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "BRT 105-S": {
+      "part": "BRT 105-S",
+      "desc": "1-1/2 IN STEEL CONDUIT",
+      "uom": "FT",
+      "unit_cost": 0.6724,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "BRT 106-S": {
+      "part": "BRT 106-S",
+      "desc": "2 IN STEEL CONDUIT",
+      "uom": "FT",
+      "unit_cost": 0.898,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "BRT 107-S": {
+      "part": "BRT 107-S",
+      "desc": "2-1/2 IN STEEL CONDUIT",
+      "uom": "FT",
+      "unit_cost": 2.3308,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "BRT 1072": {
+      "part": "BRT 1072",
+      "desc": "2X3/4 RED WASH",
+      "uom": "EA",
+      "unit_cost": 1.9951,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 1073": {
+      "part": "BRT 1073",
+      "desc": "2X1 RED WASH",
+      "uom": "EA",
+      "unit_cost": 1.802,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 108-S": {
+      "part": "BRT 108-S",
+      "desc": "3 IN STEEL CONDUIT",
+      "uom": "FT",
+      "unit_cost": 2.5998,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "BRT 1102-DC": {
+      "part": "BRT 1102-DC",
+      "desc": "1/2IN DIE CAST CONDUIT",
+      "uom": "EA",
+      "unit_cost": 0.6126,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 1103-DC": {
+      "part": "BRT 1103-DC",
+      "desc": "3/4IN DIE CAST CONDUIT",
+      "uom": "EA",
+      "unit_cost": 1.0952,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 1104-DC": {
+      "part": "BRT 1104-DC",
+      "desc": "1IN DIE CAST CONDUIT",
+      "uom": "EA",
+      "unit_cost": 2.0171,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 1520-DC": {
+      "part": "BRT 1520-DC",
+      "desc": "1/2 D/C OFFSET NIP",
+      "uom": "EA",
+      "unit_cost": 2.286,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 1521-DC": {
+      "part": "BRT 1521-DC",
+      "desc": "3/4 D/C OFFSET NIP",
+      "uom": "EA",
+      "unit_cost": 2.9434,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 1923": {
+      "part": "BRT 1923",
+      "desc": "1-1/4 2H EMT STRAP",
+      "uom": "EA",
+      "unit_cost": 0.5888,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 1925": {
+      "part": "BRT 1925",
+      "desc": "2-IN 2H EMT STRAP",
+      "uom": "EA",
+      "unit_cost": 0.8933,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 321": {
+      "part": "BRT 321",
+      "desc": "1/2 IN PLSTC THREADED",
+      "uom": "EA",
+      "unit_cost": 0.1073,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 322": {
+      "part": "BRT 322",
+      "desc": "3/4 IN PLSTC THREADED",
+      "uom": "EA",
+      "unit_cost": 0.1279,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 323": {
+      "part": "BRT 323",
+      "desc": "1 IN PLSTC THREADED",
+      "uom": "EA",
+      "unit_cost": 0.2475,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 324": {
+      "part": "BRT 324",
+      "desc": "1-1/4 IN PLSTC THREADED",
+      "uom": "EA",
+      "unit_cost": 0.3107,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 325": {
+      "part": "BRT 325",
+      "desc": "1-1/2 IN PLSTC THREADED",
+      "uom": "EA",
+      "unit_cost": 0.4097,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 326": {
+      "part": "BRT 326",
+      "desc": "2 IN PLSTC THREADED",
+      "uom": "EA",
+      "unit_cost": 0.6983,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 327": {
+      "part": "BRT 327",
+      "desc": "2-1/2 IN PLSTC THREADED",
+      "uom": "EA",
+      "unit_cost": 1.4296,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 328": {
+      "part": "BRT 328",
+      "desc": "3 IN PLSTC THREADED",
+      "uom": "EA",
+      "unit_cost": 1.6358,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 3838ASP": {
+      "part": "BRT 3838ASP",
+      "desc": "3/8 INSULATED DUPLEX E-Z",
+      "uom": "EA",
+      "unit_cost": 2.8317,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 407-DC2": {
+      "part": "BRT 407-DC2",
+      "desc": "1/2 IN SQZ FLEX CONN",
+      "uom": "EA",
+      "unit_cost": 1.2092,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 408-DC2": {
+      "part": "BRT 408-DC2",
+      "desc": "3/4 IN SQZ FLEX CONN",
+      "uom": "EA",
+      "unit_cost": 2.0324,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 410-DC2": {
+      "part": "BRT 410-DC2",
+      "desc": "1 IN SQZ FLEX CONN",
+      "uom": "EA",
+      "unit_cost": 4.5214,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 412-DC2": {
+      "part": "BRT 412-DC2",
+      "desc": "1-1/4 IN SQZ FLEX",
+      "uom": "EA",
+      "unit_cost": 8.6746,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 414-DC2": {
+      "part": "BRT 414-DC2",
+      "desc": "1-1/2 IN SQZ FLEX",
+      "uom": "EA",
+      "unit_cost": 12.5755,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 666-DC2": {
+      "part": "BRT 666-DC2",
+      "desc": "2-IN 2SCR SEC CONN",
+      "uom": "EA",
+      "unit_cost": 7.57,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 670-DC2": {
+      "part": "BRT 670-DC2",
+      "desc": "3/4 2 SCR SEC CONN",
+      "uom": "EA",
+      "unit_cost": 1.2372,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 672-DC2": {
+      "part": "BRT 672-DC2",
+      "desc": "1 IN 2 SCR SEC CONN",
+      "uom": "EA",
+      "unit_cost": 2.1926,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 674-DC2": {
+      "part": "BRT 674-DC2",
+      "desc": "1-1/4 2 SCR SEC CONN",
+      "uom": "EA",
+      "unit_cost": 3.238,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 801-DC2": {
+      "part": "BRT 801-DC2",
+      "desc": "3/8 90D 2 SCR FLEX",
+      "uom": "EA",
+      "unit_cost": 1.3712,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 804-DC2": {
+      "part": "BRT 804-DC2",
+      "desc": "1/2 90D 2 SCR FLEX",
+      "uom": "EA",
+      "unit_cost": 1.8704,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 806-DC2": {
+      "part": "BRT 806-DC2",
+      "desc": "3/4 90D 2 SCR FLEX",
+      "uom": "EA",
+      "unit_cost": 5.0369,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 807-DC2": {
+      "part": "BRT 807-DC2",
+      "desc": "1 IN 90D FLEX CONN",
+      "uom": "EA",
+      "unit_cost": 10.8462,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 808-DC2": {
+      "part": "BRT 808-DC2",
+      "desc": "1-1/4 90D FLEX CONN",
+      "uom": "EA",
+      "unit_cost": 16.4892,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 920-S": {
+      "part": "BRT 920-S",
+      "desc": "1/2 1H STL EMT STRAP",
+      "uom": "EA",
+      "unit_cost": 0.151,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 921-S": {
+      "part": "BRT 921-S",
+      "desc": "3/4 1H STL EMT STRAP",
+      "uom": "EA",
+      "unit_cost": 0.2526,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 922-S": {
+      "part": "BRT 922-S",
+      "desc": "1-IN 1H STL EMTSTRAP",
+      "uom": "EA",
+      "unit_cost": 0.3665,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 923-S": {
+      "part": "BRT 923-S",
+      "desc": "1-1/4 1H EMT STRAP",
+      "uom": "EA",
+      "unit_cost": 0.6216,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT 924-S": {
+      "part": "BRT 924-S",
+      "desc": "1-1/2 1H EMT STRAP",
+      "uom": "EA",
+      "unit_cost": 1.0896,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BRT US-4461": {
+      "part": "BRT US-4461",
+      "desc": "3/8 STL 1HL STRAP",
+      "uom": "EA",
+      "unit_cost": 0.3437,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "BUR CT50425SSBC": {
+      "part": "BUR CT50425SSBC",
+      "desc": "4-1/4 NY CBL TIE",
+      "uom": "EA",
+      "unit_cost": 0.25,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD 512HD": {
+      "part": "CAD 512HD",
+      "desc": "24IN BOX HANGER",
+      "uom": "EA",
+      "unit_cost": 10.46929,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD 812M24": {
+      "part": "CAD 812M24",
+      "desc": "3/4 COND HGRnCLAMP",
+      "uom": "EA",
+      "unit_cost": 2.50455,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD 812M24SM": {
+      "part": "CAD 812M24SM",
+      "desc": "3/4 HGRnCLAMP",
+      "uom": "EA",
+      "unit_cost": 1.99424,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD BC": {
+      "part": "CAD BC",
+      "desc": "1/2 ADJUSTABLE BEAM",
+      "uom": "EA",
+      "unit_cost": 1.88172,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD CD0B": {
+      "part": "CAD CD0B",
+      "desc": "1/2 IN EMT/RIGID CONDUIT",
+      "uom": "EA",
+      "unit_cost": 0.6334,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD CD1B": {
+      "part": "CAD CD1B",
+      "desc": "3/4 IN EMT/RIGID CONDUIT",
+      "uom": "EA",
+      "unit_cost": 0.6267,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD CD2B": {
+      "part": "CAD CD2B",
+      "desc": "1 IN EMT/RIGID CONDUIT",
+      "uom": "EA",
+      "unit_cost": 0.8455,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD CD3B": {
+      "part": "CAD CD3B",
+      "desc": "1-1/4 RIGID OR 1-1/2 EMT",
+      "uom": "EA",
+      "unit_cost": 1.0968,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD CD5B": {
+      "part": "CAD CD5B",
+      "desc": "2 IN EMT/RIGID CONDUIT",
+      "uom": "EA",
+      "unit_cost": 1.684,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD CS812": {
+      "part": "CAD CS812",
+      "desc": "STUD ATTACH ASSEMBLY",
+      "uom": "EA",
+      "unit_cost": 1.02192,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD CS812D": {
+      "part": "CAD CS812D",
+      "desc": "STUD ATTACH ASSEMBLY",
+      "uom": "EA",
+      "unit_cost": 0.95556,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD CWP1J": {
+      "part": "CAD CWP1J",
+      "desc": "1/2-1 2STR BRZ GRD CLMP",
+      "uom": "EA",
+      "unit_cost": 8.65,
+      "category": "service",
+      "package_qty": 1
+    },
+    "CAD CWP2J": {
+      "part": "CAD CWP2J",
+      "desc": "1-1/4-2 2ST BRZ GR CLMP",
+      "uom": "EA",
+      "unit_cost": 28.04,
+      "category": "service",
+      "package_qty": 1
+    },
+    "CAD M24": {
+      "part": "CAD M24",
+      "desc": "1/4-1/4 FLANGE HAMMER",
+      "uom": "EA",
+      "unit_cost": 1.59556,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD MP1S": {
+      "part": "CAD MP1S",
+      "desc": "PLATE MOUNTING CLIP",
+      "uom": "EA",
+      "unit_cost": 3.1052,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD SCH12B": {
+      "part": "CAD SCH12B",
+      "desc": "3/4IN EMT & 1/2IN GRC",
+      "uom": "EA",
+      "unit_cost": 1.5049,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD SCH16B": {
+      "part": "CAD SCH16B",
+      "desc": "1IN EMT & 3/4IN GRC",
+      "uom": "EA",
+      "unit_cost": 1.5501,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD SCH8B": {
+      "part": "CAD SCH8B",
+      "desc": "1/2 EMT TO STRUT CLIP",
+      "uom": "EA",
+      "unit_cost": 1.5897,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CAD TSGB24": {
+      "part": "CAD TSGB24",
+      "desc": "24 IN OUTLET BOX BRACKET",
+      "uom": "EA",
+      "unit_cost": 6.28576,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CLE 9733SW8809": {
+      "part": "CLE 9733SW8809",
+      "desc": "3 FT 16/3 SPT-3 STRAIGHT",
+      "uom": "EA",
+      "unit_cost": 8.8,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "CLE 9736SW8809": {
+      "part": "CLE 9736SW8809",
+      "desc": "6 FT 16/3 SPT-3 STRAIGHT",
+      "uom": "EA",
+      "unit_cost": 13.74,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "COND EMT 050": {
+      "part": "COND EMT 050",
+      "desc": "1/2 IN EMT CONDUIT",
+      "uom": "FT",
+      "unit_cost": 0.5687,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "COND EMT 075": {
+      "part": "COND EMT 075",
+      "desc": "3/4 IN EMT CONDUIT",
+      "uom": "FT",
+      "unit_cost": 1.0053,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "COND PVC SCH40 050": {
+      "part": "COND PVC SCH40 050",
+      "desc": "49005 1/2 IN SCH 40",
+      "uom": "FT",
+      "unit_cost": 0.3061,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "COND PVC SCH40 075": {
+      "part": "COND PVC SCH40 075",
+      "desc": "49007 3/4 IN SCH 40",
+      "uom": "FT",
+      "unit_cost": 0.3676,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "COND PVC SCH40 100": {
+      "part": "COND PVC SCH40 100",
+      "desc": "49008 1 IN SCH 40",
+      "uom": "FT",
+      "unit_cost": 0.5365,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "COND PVC SCH40 125": {
+      "part": "COND PVC SCH40 125",
+      "desc": "49009 1-1/4 IN SCH",
+      "uom": "FT",
+      "unit_cost": 0.7724,
+      "category": "raceway",
+      "package_qty": 125
+    },
+    "COND PVC SCH40 200": {
+      "part": "COND PVC SCH40 200",
+      "desc": "49011 2 IN SCH 40",
+      "uom": "FT",
+      "unit_cost": 1.1169,
+      "category": "raceway",
+      "package_qty": 200
+    },
+    "COND PVC SCH80 250": {
+      "part": "COND PVC SCH80 250",
+      "desc": "49412 2 1/2 IN SCH 80",
+      "uom": "FT",
+      "unit_cost": 2.6716,
+      "category": "raceway",
+      "package_qty": 250
+    },
+    "CORD 184-250": {
+      "part": "CORD 184-250",
+      "desc": "18/4 18GA T-STAT WHITE",
+      "uom": "FT",
+      "unit_cost": 0.25058,
+      "category": "wire",
+      "package_qty": 250
+    },
+    "DIO DI-12V-FV27-8016": {
+      "part": "DIO DI-12V-FV27-8016",
+      "desc": "FLUID VIEW TAPE LIGHT",
+      "uom": "EA",
+      "unit_cost": 133.51,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "DIO DI-CKT-24SP8": {
+      "part": "DIO DI-CKT-24SP8",
+      "desc": "2FT SPLICE CONN CLCKTGHT",
+      "uom": "EA",
+      "unit_cost": 9.34,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "DIO DI-CKT-48SP8": {
+      "part": "DIO DI-CKT-48SP8",
+      "desc": "4FT SPLICE CONN CLCKTGHT",
+      "uom": "EA",
+      "unit_cost": 11.49,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "DIO DI-MLV-12V100W": {
+      "part": "DIO DI-MLV-12V100W",
+      "desc": "12V 100 MAGNETIC",
+      "uom": "EA",
+      "unit_cost": 128.66,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "DIO DI-MLV-12V60W": {
+      "part": "DIO DI-MLV-12V60W",
+      "desc": "12V 60W MAGNETIC",
+      "uom": "EA",
+      "unit_cost": 107.56,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "DIO DI-PA-12V36W-CL2-W": {
+      "part": "DIO DI-PA-12V36W-CL2-W",
+      "desc": "36 WATT PLUG-IN ADAPTER",
+      "uom": "EA",
+      "unit_cost": 44.61,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "DIO DI-PA-12V60W-CL2-W": {
+      "part": "DIO DI-PA-12V60W-CL2-W",
+      "desc": "60 WATT PLUG IN ADAPTER",
+      "uom": "EA",
+      "unit_cost": 71.38,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "DIO DI-SXR1-12V60W": {
+      "part": "DIO DI-SXR1-12V60W",
+      "desc": "SWITCHEX + R1 DRIVER &",
+      "uom": "EA",
+      "unit_cost": 201.98,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "DIO DI-TB8-CONN-TTT-1": {
+      "part": "DIO DI-TB8-CONN-TTT-1",
+      "desc": "3MM TAPE TO TAPE CONN",
+      "uom": "EA",
+      "unit_cost": 2.88,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "DOT 1032TC": {
+      "part": "DOT 1032TC",
+      "desc": "10-32X3/8 GRD SCR",
+      "uom": "EA",
+      "unit_cost": 0.0619,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT DT260": {
+      "part": "DOT DT260",
+      "desc": "2X60YD DUCT TAPE",
+      "uom": "EA",
+      "unit_cost": 12.97,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT FENW141": {
+      "part": "DOT FENW141",
+      "desc": "1/4 X 1 FENDER WASHER",
+      "uom": "EA",
+      "unit_cost": 0.0846,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT FENW14114": {
+      "part": "DOT FENW14114",
+      "desc": "1/4 X 1-1/4 FENDER",
+      "uom": "EA",
+      "unit_cost": 0.1152,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT FENW381": {
+      "part": "DOT FENW381",
+      "desc": "3/8 X 1 FENDER WASHER",
+      "uom": "EA",
+      "unit_cost": 0.1224,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT K6COTP": {
+      "part": "DOT K6COTP",
+      "desc": "#10 PHIL/SLOT SCRKIT",
+      "uom": "EA",
+      "unit_cost": 14.29,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT KO50": {
+      "part": "DOT KO50",
+      "desc": "1/2 SNAPIN KO BLANK",
+      "uom": "EA",
+      "unit_cost": 0.2336,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "DOT KO75": {
+      "part": "DOT KO75",
+      "desc": "3/4 SNAPIN KO BLANK",
+      "uom": "EA",
+      "unit_cost": 0.3009,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "DOT RMC1438": {
+      "part": "DOT RMC1438",
+      "desc": "1/4 X 3/8 ROUND HEAD",
+      "uom": "EA",
+      "unit_cost": 0.0867,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT RMC6322": {
+      "part": "DOT RMC6322",
+      "desc": "6-32 X 2 ROUND HEAD",
+      "uom": "EA",
+      "unit_cost": 0.0999,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT RMC8322": {
+      "part": "DOT RMC8322",
+      "desc": "8-32 X 2IN ROUND HEAD",
+      "uom": "EA",
+      "unit_cost": 0.1111,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT RTV10": {
+      "part": "DOT RTV10",
+      "desc": "10.1OZ SILICONE SEALANT",
+      "uom": "EA",
+      "unit_cost": 12.27,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT TBC364": {
+      "part": "DOT TBC364",
+      "desc": "3/16 X 4 TOGGLE BOLTS",
+      "uom": "EA",
+      "unit_cost": 0.5441,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT TEKHW101": {
+      "part": "DOT TEKHW101",
+      "desc": "10 X 1 HEX WASHER HEAD",
+      "uom": "EA",
+      "unit_cost": 0.1403,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT TEKHW1012": {
+      "part": "DOT TEKHW1012",
+      "desc": "10 X 1/2 HEX WASHER HEAD",
+      "uom": "EA",
+      "unit_cost": 0.1284,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DOT WDK8": {
+      "part": "DOT WDK8",
+      "desc": "#8 ANCHOR KIT WALL BOARD",
+      "uom": "EA",
+      "unit_cost": 25.65,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "DUA CERRC": {
+      "part": "DUA CERRC",
+      "desc": "EXIT BATTERY REMOTE CAP",
+      "uom": "EA",
+      "unit_cost": 45.53,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "DUA CU2": {
+      "part": "DUA CU2",
+      "desc": "LED EMERG2-HEAD 6V",
+      "uom": "EA",
+      "unit_cost": 28.47,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "ECN RIG NIP 050X200": {
+      "part": "ECN RIG NIP 050X200",
+      "desc": "1/2 X 2 RIG GALV NIP",
+      "uom": "EA",
+      "unit_cost": 1.8467,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ECN RIG NIP 200X250": {
+      "part": "ECN RIG NIP 200X250",
+      "desc": "2 X 2-1/2 RIG GALV NIP",
+      "uom": "EA",
+      "unit_cost": 5.9595,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ECN RIG NIP 200X350": {
+      "part": "ECN RIG NIP 200X350",
+      "desc": "2 X 3-1/2 NIPPLE",
+      "uom": "EA",
+      "unit_cost": 8.0795,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "EIK 13056": {
+      "part": "EIK 13056",
+      "desc": "L13WA19/840PF/D/E26",
+      "uom": "EA",
+      "unit_cost": 3.77,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "ETE AF639W-WH": {
+      "part": "ETE AF639W-WH",
+      "desc": "6\" WHITE BAFFLE WITH",
+      "uom": "EA",
+      "unit_cost": 6.78,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "ETE B6RIC-ATW": {
+      "part": "ETE B6RIC-ATW",
+      "desc": "6\" IC Air Tight REMODEL",
+      "uom": "EA",
+      "unit_cost": 11.71,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "ETE REL637-950L (CCT)": {
+      "part": "ETE REL637-950L (CCT)",
+      "desc": "DIMTR-120-27K/30K",
+      "uom": "EA",
+      "unit_cost": 13.92,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "ETE RL-ACC-SLIM-6": {
+      "part": "ETE RL-ACC-SLIM-6",
+      "desc": "RL-ACC-SLIM-6-ROUGHPLATE",
+      "uom": "EA",
+      "unit_cost": 5.16,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "ETE RL-UNV-4/5/6": {
+      "part": "ETE RL-UNV-4/5/6",
+      "desc": "UNIVERSAL ROUGH IN PLATE",
+      "uom": "EA",
+      "unit_cost": 5.32,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "ETE RL475-850L (CCT)": {
+      "part": "ETE RL475-850L (CCT)",
+      "desc": "DIMTR-120-27K/30K/35K/40",
+      "uom": "EA",
+      "unit_cost": 17.04,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "ETE RL665-1100l-DIMTR": {
+      "part": "ETE RL665-1100l-DIMTR",
+      "desc": "RL665-1100L-DIMTR-120",
+      "uom": "EA",
+      "unit_cost": 37.16,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "ETE SE109LEDWW120VWH": {
+      "part": "ETE SE109LEDWW120VWH",
+      "desc": "SE109-LED-WH STEP LIGHT",
+      "uom": "EA",
+      "unit_cost": 27.0,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "FLEX ALUM 050 100": {
+      "part": "FLEX ALUM 050 100",
+      "desc": "1/2 IN ALUM FLEX 100",
+      "uom": "FT",
+      "unit_cost": 0.7983,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "FLEX ALUM 075 100": {
+      "part": "FLEX ALUM 075 100",
+      "desc": "3/4 IN ALUM FLEX 100",
+      "uom": "FT",
+      "unit_cost": 1.0997,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "FLEX ALUM 100 50": {
+      "part": "FLEX ALUM 100 50",
+      "desc": "1 IN ALUM FLEX 50",
+      "uom": "FT",
+      "unit_cost": 2.1189,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "FLEX STL 050 100": {
+      "part": "FLEX STL 050 100",
+      "desc": "1/2 IN STEEL FLEX",
+      "uom": "FT",
+      "unit_cost": 0.9408,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "FLEX STL 075 100": {
+      "part": "FLEX STL 075 100",
+      "desc": "3/4 IN STEEL FLEX",
+      "uom": "FT",
+      "unit_cost": 1.1712,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "FLEX STL 100 50": {
+      "part": "FLEX STL 100 50",
+      "desc": "1 IN STEEL FLEX 50",
+      "uom": "FT",
+      "unit_cost": 2.3335,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "GEL 73027": {
+      "part": "GEL 73027",
+      "desc": "45R20/YR-PRO-120",
+      "uom": "EA",
+      "unit_cost": 1.85,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "HOF ASE12X12X4": {
+      "part": "HOF ASE12X12X4",
+      "desc": "43090 P-BX SCR CVR",
+      "uom": "EA",
+      "unit_cost": 39.60606,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "HOF ASE12X12X4NK": {
+      "part": "HOF ASE12X12X4NK",
+      "desc": "43380 P-BX SCR CVR",
+      "uom": "EA",
+      "unit_cost": 39.60606,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "HOF ASE12X12X6NK": {
+      "part": "HOF ASE12X12X6NK",
+      "desc": "43510 P-BX SCR CVR",
+      "uom": "EA",
+      "unit_cost": 46.43434,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "HOF ASE6X6X4NK": {
+      "part": "HOF ASE6X6X4NK",
+      "desc": "43300 P-BX SCR CVR",
+      "uom": "EA",
+      "unit_cost": 17.26263,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "IDL 30-072": {
+      "part": "IDL 30-072",
+      "desc": "SIZE 72B BLU WIRECON",
+      "uom": "EA",
+      "unit_cost": 0.10616,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "IDL 30-073": {
+      "part": "IDL 30-073",
+      "desc": "SIZE 73B ORG WIRECON",
+      "uom": "EA",
+      "unit_cost": 0.13044,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ILS DE-OX-4OZ": {
+      "part": "ILS DE-OX-4OZ",
+      "desc": "OXIDE INHIBITOR",
+      "uom": "EA",
+      "unit_cost": 22.72,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ILS PBTS-2-1/0": {
+      "part": "ILS PBTS-2-1/0",
+      "desc": "2PRT INS TAP CONN",
+      "uom": "EA",
+      "unit_cost": 25.04,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ILS PBTS-2-250": {
+      "part": "ILS PBTS-2-250",
+      "desc": "2PRT INS TAP CONN",
+      "uom": "EA",
+      "unit_cost": 45.65,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "ILS SPA-250": {
+      "part": "ILS SPA-250",
+      "desc": "250MCM ALCU SPLICER",
+      "uom": "EA",
+      "unit_cost": 28.5,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "INT EK4136S": {
+      "part": "INT EK4136S",
+      "desc": "LED PHOTO CONTROL",
+      "uom": "EA",
+      "unit_cost": 26.16,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "INT EK4236S": {
+      "part": "INT EK4236S",
+      "desc": "LED PHOTO CONTROL",
+      "uom": "EA",
+      "unit_cost": 28.58,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "INT K4321C": {
+      "part": "INT K4321C",
+      "desc": "120 V 50/60 HZ 1800W T",
+      "uom": "EA",
+      "unit_cost": 20.51,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "INT ST01": {
+      "part": "INT ST01",
+      "desc": "WALL TIMER",
+      "uom": "EA",
+      "unit_cost": 83.8,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "INT T101": {
+      "part": "INT T101",
+      "desc": "40A 120V SPST T-SW N",
+      "uom": "EA",
+      "unit_cost": 88.4,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "IPX 012047": {
+      "part": "IPX 012047",
+      "desc": "1-1/4 IN ENT 1000 FT",
+      "uom": "FT",
+      "unit_cost": 1.7116,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "KIC 43846WHLED30B": {
+      "part": "KIC 43846WHLED30B",
+      "desc": "LOW-PROFILE LED",
+      "uom": "EA",
+      "unit_cost": 14.27,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "KIL EALB-1CGN": {
+      "part": "KIL EALB-1CGN",
+      "desc": "E-PAK 1/2\" LB N GSKT S",
+      "uom": "EA",
+      "unit_cost": 5.33,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "KIL EALB-2CGN": {
+      "part": "KIL EALB-2CGN",
+      "desc": "E-PAK 3/4\" LB N GSKT",
+      "uom": "EA",
+      "unit_cost": 6.53,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "KIL EALB-3CGN": {
+      "part": "KIL EALB-3CGN",
+      "desc": "E-PAK 1\" LB N GSKT",
+      "uom": "EA",
+      "unit_cost": 8.93,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "KIL EALB-4CGN": {
+      "part": "KIL EALB-4CGN",
+      "desc": "E-PAK 1-1/4\" LB N GSKT S",
+      "uom": "EA",
+      "unit_cost": 12.52,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "KIL EALB-5CGN": {
+      "part": "KIL EALB-5CGN",
+      "desc": "E-PAK 1-1/2\" LB N GSKT S",
+      "uom": "EA",
+      "unit_cost": 15.39,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "KIL EALB-6CGN": {
+      "part": "KIL EALB-6CGN",
+      "desc": "E-PAK 2\" LB N GSKT",
+      "uom": "EA",
+      "unit_cost": 25.2,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "LEV 9850-LED": {
+      "part": "LEV 9850-LED",
+      "desc": "GU24 LED LMPHLDR/LMP/GRD",
+      "uom": "EA",
+      "unit_cost": 40.73,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "LEV 9852-LED": {
+      "part": "LEV 9852-LED",
+      "desc": "LED PULL CHAIN FULL KIT",
+      "uom": "EA",
+      "unit_cost": 56.12,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "LEV 9864-LED": {
+      "part": "LEV 9864-LED",
+      "desc": "LED OCCUPANCY SENSOR",
+      "uom": "EA",
+      "unit_cost": 77.74,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "LEV DSL06-1LZ": {
+      "part": "LEV DSL06-1LZ",
+      "desc": "1P 3WY 120V DIMMER",
+      "uom": "EA",
+      "unit_cost": 29.36,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT AYCL-153P-WH": {
+      "part": "LUT AYCL-153P-WH",
+      "desc": "PRESET DMR 150W CFL/LED",
+      "uom": "EA",
+      "unit_cost": 22.03,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT AYFSQ-F-LA": {
+      "part": "LUT AYFSQ-F-LA",
+      "desc": "TOGGLE 3SPD FAN CNTRL",
+      "uom": "EA",
+      "unit_cost": 25.82,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT DVCL-153P-LA": {
+      "part": "LUT DVCL-153P-LA",
+      "desc": "ROCKER DMR 150W CFL/LED",
+      "uom": "EA",
+      "unit_cost": 27.71,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT DVSTV-WH": {
+      "part": "LUT DVSTV-WH",
+      "desc": "ROCKER DMR 0-10V 1P 3WAY",
+      "uom": "EA",
+      "unit_cost": 69.09,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT LRF2-OCR2B-P-WH": {
+      "part": "LUT LRF2-OCR2B-P-WH",
+      "desc": "LUTRON OCCUPANCY SENSOR",
+      "uom": "EA",
+      "unit_cost": 81.56,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT MRF2S-6ANS-WH": {
+      "part": "LUT MRF2S-6ANS-WH",
+      "desc": "6A LTG 3A FAN NEU REQ",
+      "uom": "EA",
+      "unit_cost": 114.41,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT MRF2S-6CL-WH": {
+      "part": "LUT MRF2S-6CL-WH",
+      "desc": "VIVE WIRELESS CL DMR",
+      "uom": "EA",
+      "unit_cost": 114.41,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT MS-OPS2-LA": {
+      "part": "LUT MS-OPS2-LA",
+      "desc": "PIR OCC SWITCH 2A 1P",
+      "uom": "EA",
+      "unit_cost": 22.83,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT PD-10NXD-WH": {
+      "part": "LUT PD-10NXD-WH",
+      "desc": "CASETA PRO 1000W DIMMER",
+      "uom": "EA",
+      "unit_cost": 94.99,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT PD-5WS-DV-WH": {
+      "part": "LUT PD-5WS-DV-WH",
+      "desc": "CASETA WIRELESS IN-WALL",
+      "uom": "EA",
+      "unit_cost": 84.54,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT PICO-WBX-ADAPT": {
+      "part": "LUT PICO-WBX-ADAPT",
+      "desc": "WALLBOX ADAPTER",
+      "uom": "EA",
+      "unit_cost": 8.39,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT PJ2-2B-GWH-L01": {
+      "part": "LUT PJ2-2B-GWH-L01",
+      "desc": "PICO WIRELESS 2 BUTTON",
+      "uom": "EA",
+      "unit_cost": 21.98,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT PJ2-3BRL-GWH-L01": {
+      "part": "LUT PJ2-3BRL-GWH-L01",
+      "desc": "PICO WIRELESS 3 BUTTON",
+      "uom": "EA",
+      "unit_cost": 21.98,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT RMJS-16R-DV-B": {
+      "part": "LUT RMJS-16R-DV-B",
+      "desc": "VIVE RF POWERPAK SWITCH",
+      "uom": "EA",
+      "unit_cost": 132.5,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "LUT RMJS-8T-DV-B": {
+      "part": "LUT RMJS-8T-DV-B",
+      "desc": "VIVE RF POWPAK 0-10V DMR",
+      "uom": "EA",
+      "unit_cost": 153.86,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "MEP R055C010": {
+      "part": "MEP R055C010",
+      "desc": "TEMPSITE SERV EQP",
+      "uom": "EA",
+      "unit_cost": 520.36,
+      "category": "service",
+      "package_qty": 1
+    },
+    "MMM 33+SUPER-3/4X76FT": {
+      "part": "MMM 33+SUPER-3/4X76FT",
+      "desc": "34IN X 76FT SUPER 33+",
+      "uom": "EA",
+      "unit_cost": 8.97,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "MMM 35-BLUE-3/4X66FT": {
+      "part": "MMM 35-BLUE-3/4X66FT",
+      "desc": "VINYL COLOR CODING TAPE",
+      "uom": "EA",
+      "unit_cost": 8.84,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "MMM 35-GREEN-3/4X66FT": {
+      "part": "MMM 35-GREEN-3/4X66FT",
+      "desc": "VINYL COLOR CODING TAPE",
+      "uom": "EA",
+      "unit_cost": 8.84,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "MMM 35-RED-3/4X66FT": {
+      "part": "MMM 35-RED-3/4X66FT",
+      "desc": "VINYL COLOR CODING TAPE",
+      "uom": "EA",
+      "unit_cost": 8.84,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "MMM 35-WHITE-3/4X66FT": {
+      "part": "MMM 35-WHITE-3/4X66FT",
+      "desc": "VINYL COLOR CODING TAPE",
+      "uom": "EA",
+      "unit_cost": 8.84,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "MMM B/G+BOX": {
+      "part": "MMM B/G+BOX",
+      "desc": "BLUE/GRAY WIRE",
+      "uom": "FT",
+      "unit_cost": 0.4308,
+      "category": "wire",
+      "package_qty": 100
+    },
+    "MMM SI-1": {
+      "part": "MMM SI-1",
+      "desc": "CABLE STACKER (25/BAG)",
+      "uom": "EA",
+      "unit_cost": 0.36,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "MMM SPB-03": {
+      "part": "MMM SPB-03",
+      "desc": "WIRE MARKER BOOK: 10",
+      "uom": "EA",
+      "unit_cost": 13.35,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "MMM SPB-14": {
+      "part": "MMM SPB-14",
+      "desc": "WIRE MARKER BOOK: 10",
+      "uom": "EA",
+      "unit_cost": 13.76,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "MMM T/R+JUG": {
+      "part": "MMM T/R+JUG",
+      "desc": "SUPER TAN/RED WIRE",
+      "uom": "FT",
+      "unit_cost": 0.14159,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "MMM UF2": {
+      "part": "MMM UF2",
+      "desc": "UNDERGRND FEEDER SPLICE",
+      "uom": "EA",
+      "unit_cost": 56.38,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "MTP SP1816": {
+      "part": "MTP SP1816",
+      "desc": "1-1/2IN  X 18IN 16 GAUGE",
+      "uom": "EA",
+      "unit_cost": 0.9382,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "MTP SP316100": {
+      "part": "MTP SP316100",
+      "desc": "1-1/2 X 3 NAIL GUARD",
+      "uom": "EA",
+      "unit_cost": 0.1988,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "NUT 744": {
+      "part": "NUT 744",
+      "desc": "RCSD FAN/LIGHT",
+      "uom": "EA",
+      "unit_cost": 132.05,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "NUT AE80BL": {
+      "part": "NUT AE80BL",
+      "desc": "80 CFM 1.5 SONES LED",
+      "uom": "EA",
+      "unit_cost": 103.1,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "PAN BSV14X-L": {
+      "part": "PAN BSV14X-L",
+      "desc": "#14 VNL BUTT SPLCE",
+      "uom": "EA",
+      "unit_cost": 0.3451,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PAN BSV18X-LY": {
+      "part": "PAN BSV18X-LY",
+      "desc": "PINK 22-18AWG BUTT",
+      "uom": "EA",
+      "unit_cost": 0.3451,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PNS 1597TR": {
+      "part": "PNS 1597TR",
+      "desc": "SELF TEST GFCI RECEP TR",
+      "uom": "EA",
+      "unit_cost": 18.74747,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 1597TRBK": {
+      "part": "PNS 1597TRBK",
+      "desc": "SELF-TEST GFCI RECE TR 1",
+      "uom": "EA",
+      "unit_cost": 18.74747,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 1597TRI": {
+      "part": "PNS 1597TRI",
+      "desc": "15A 125V GFCI RCPT",
+      "uom": "EA",
+      "unit_cost": 18.74747,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 1597TRLA": {
+      "part": "PNS 1597TRLA",
+      "desc": "15A 125V GFCI RCPT",
+      "uom": "EA",
+      "unit_cost": 18.74747,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 22200": {
+      "part": "PNS 22200",
+      "desc": "FAN BRACE PREMIUM GRADE",
+      "uom": "EA",
+      "unit_cost": 32.22,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 3232TR": {
+      "part": "PNS 3232TR",
+      "desc": "TR DUP REC 15A/125V BRN",
+      "uom": "EA",
+      "unit_cost": 1.61616,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 3232TRI": {
+      "part": "PNS 3232TRI",
+      "desc": "TR DUP REC 15A/125V IV",
+      "uom": "EA",
+      "unit_cost": 1.61616,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 3232TRLA": {
+      "part": "PNS 3232TRLA",
+      "desc": "TR DUP REC 15A/125V",
+      "uom": "EA",
+      "unit_cost": 1.61616,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 3232TRWRW": {
+      "part": "PNS 3232TRWRW",
+      "desc": "15A 125V WR RCPT",
+      "uom": "EA",
+      "unit_cost": 2.70707,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 660G": {
+      "part": "PNS 660G",
+      "desc": "TOGGLE SWITCH 1P 15A",
+      "uom": "EA",
+      "unit_cost": 0.92141,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 660IG": {
+      "part": "PNS 660IG",
+      "desc": "TOGGLE SWITCH 1P",
+      "uom": "EA",
+      "unit_cost": 0.92141,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 660LAG": {
+      "part": "PNS 660LAG",
+      "desc": "TOGGLE SWITCH 1P",
+      "uom": "EA",
+      "unit_cost": 0.92141,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 660WG": {
+      "part": "PNS 660WG",
+      "desc": "TOGGLE SWITCH 1P",
+      "uom": "EA",
+      "unit_cost": 0.92141,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 663G": {
+      "part": "PNS 663G",
+      "desc": "TOGGLE SWITCH 3P 15A",
+      "uom": "EA",
+      "unit_cost": 1.66949,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 663IG": {
+      "part": "PNS 663IG",
+      "desc": "TOGGLE SWITCH 3P",
+      "uom": "EA",
+      "unit_cost": 1.66949,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 663LAG": {
+      "part": "PNS 663LAG",
+      "desc": "TOGGLE SWITCH 3P 15A",
+      "uom": "EA",
+      "unit_cost": 1.66949,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 663WG": {
+      "part": "PNS 663WG",
+      "desc": "TOGGLE SWITCH 3P",
+      "uom": "EA",
+      "unit_cost": 1.66949,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 664LAG": {
+      "part": "PNS 664LAG",
+      "desc": "TOGGLE SWITCH 4P 15A",
+      "uom": "EA",
+      "unit_cost": 9.481,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 664WG": {
+      "part": "PNS 664WG",
+      "desc": "TOGGLE SWITCH 4P",
+      "uom": "EA",
+      "unit_cost": 9.2048,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 885TR": {
+      "part": "PNS 885TR",
+      "desc": "TR DEC RECP 15A/25V",
+      "uom": "EA",
+      "unit_cost": 2.92929,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 885TRBK": {
+      "part": "PNS 885TRBK",
+      "desc": "DECOR 15A RECEPT",
+      "uom": "EA",
+      "unit_cost": 2.92929,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 885TRLA": {
+      "part": "PNS 885TRLA",
+      "desc": "DECOR 15A RECEPT",
+      "uom": "EA",
+      "unit_cost": 2.92929,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS 885TRW": {
+      "part": "PNS 885TRW",
+      "desc": "DECOR 15A RECEPT",
+      "uom": "EA",
+      "unit_cost": 2.92929,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS CS20AC1W": {
+      "part": "PNS CS20AC1W",
+      "desc": "TOGGLE SWITCH 20A",
+      "uom": "EA",
+      "unit_cost": 3.36364,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS CSB15AC4W": {
+      "part": "PNS CSB15AC4W",
+      "desc": "TOGGLE SWITCH 15A 4-WAY",
+      "uom": "EA",
+      "unit_cost": 21.18,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS CSB20AC2W": {
+      "part": "PNS CSB20AC2W",
+      "desc": "TOGGLE SWITCH 20A 2",
+      "uom": "EA",
+      "unit_cost": 7.78788,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS RCD11LA": {
+      "part": "PNS RCD11LA",
+      "desc": "RADIANT 2 SWITCH SP+SP",
+      "uom": "EA",
+      "unit_cost": 16.33,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS RCD11W": {
+      "part": "PNS RCD11W",
+      "desc": "RADIANT 2 SWITCH SP+SP",
+      "uom": "EA",
+      "unit_cost": 15.4,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TM1110": {
+      "part": "PNS TM1110",
+      "desc": "TELEPHONE PUNCHDOWN",
+      "uom": "EA",
+      "unit_cost": 47.9,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "PNS TM1542TRBR": {
+      "part": "PNS TM1542TRBR",
+      "desc": "BRN RCPT COVER",
+      "uom": "EA",
+      "unit_cost": 66.39,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TM1542TRGRY": {
+      "part": "PNS TM1542TRGRY",
+      "desc": "GRY RCPT COVER",
+      "uom": "EA",
+      "unit_cost": 68.39,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TM1542TRLA": {
+      "part": "PNS TM1542TRLA",
+      "desc": "LT ALM RCPT COVER",
+      "uom": "EA",
+      "unit_cost": 68.39,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TM870": {
+      "part": "PNS TM870",
+      "desc": "DECORA SWITCH 1P15A",
+      "uom": "EA",
+      "unit_cost": 2.11111,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TM870LA": {
+      "part": "PNS TM870LA",
+      "desc": "DECORA SWITCH 1P15A",
+      "uom": "EA",
+      "unit_cost": 2.11111,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TM873": {
+      "part": "PNS TM873",
+      "desc": "DECORA SWITCH 3P15A",
+      "uom": "EA",
+      "unit_cost": 2.90909,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TM873LA": {
+      "part": "PNS TM873LA",
+      "desc": "DECORA SWITCH 3P15A",
+      "uom": "EA",
+      "unit_cost": 2.90909,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TM874": {
+      "part": "PNS TM874",
+      "desc": "DECORA SWITCH 4P15A",
+      "uom": "EA",
+      "unit_cost": 8.87879,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TM874I": {
+      "part": "PNS TM874I",
+      "desc": "DECORA SWITCH 4P15A",
+      "uom": "EA",
+      "unit_cost": 9.88889,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TM874LA": {
+      "part": "PNS TM874LA",
+      "desc": "DECORA SWITCH 4P15A",
+      "uom": "EA",
+      "unit_cost": 9.88889,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP1": {
+      "part": "PNS TP1",
+      "desc": "TOGGLE SWITCH PLATE 1G",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP126I": {
+      "part": "PNS TP126I",
+      "desc": "PLATE 1 TOGGLE 1 GFCI",
+      "uom": "EA",
+      "unit_cost": 1.1097,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP126LA": {
+      "part": "PNS TP126LA",
+      "desc": "PLATE 1 TOGGLE 1 GFCI",
+      "uom": "EA",
+      "unit_cost": 1.1097,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP126W": {
+      "part": "PNS TP126W",
+      "desc": "PLATE 1 TOGGLE 1",
+      "uom": "EA",
+      "unit_cost": 1.1097,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP13": {
+      "part": "PNS TP13",
+      "desc": "1G BOX MOUNT BLANK BROWN",
+      "uom": "EA",
+      "unit_cost": 0.38414,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP13I": {
+      "part": "PNS TP13I",
+      "desc": "1G BOX MOUNT BLANK",
+      "uom": "EA",
+      "unit_cost": 0.38414,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP13LA": {
+      "part": "PNS TP13LA",
+      "desc": "1G BOX MOUNT BLANK",
+      "uom": "EA",
+      "unit_cost": 0.38414,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP13W": {
+      "part": "PNS TP13W",
+      "desc": "1G BOX MOUNT BLANK",
+      "uom": "EA",
+      "unit_cost": 0.38414,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP18I": {
+      "part": "PNS TP18I",
+      "desc": "PLATE 1 TOGGLE 1 DUPLEX",
+      "uom": "EA",
+      "unit_cost": 0.75404,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP18LA": {
+      "part": "PNS TP18LA",
+      "desc": "PLATE 1 TOGGLE 1 DUPLEX",
+      "uom": "EA",
+      "unit_cost": 0.75404,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP18W": {
+      "part": "PNS TP18W",
+      "desc": "PLATE 1 TOGGLE 1 DUPLEX",
+      "uom": "EA",
+      "unit_cost": 0.75404,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP1I": {
+      "part": "PNS TP1I",
+      "desc": "TOGGLE SWITCH PLATE",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP1LA": {
+      "part": "PNS TP1LA",
+      "desc": "TOGGLE SWITCH PLATE",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP1W": {
+      "part": "PNS TP1W",
+      "desc": "TOGGLE SWITCH PLATE",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP2": {
+      "part": "PNS TP2",
+      "desc": "PLATE 2 TOGGLE 2G BROWN",
+      "uom": "EA",
+      "unit_cost": 0.73343,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP23": {
+      "part": "PNS TP23",
+      "desc": "BRN 2G BLANK PLT",
+      "uom": "EA",
+      "unit_cost": 2.2006,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP23I": {
+      "part": "PNS TP23I",
+      "desc": "PLATE 2 BLANK 2G IVORY",
+      "uom": "EA",
+      "unit_cost": 2.1986,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP23LA": {
+      "part": "PNS TP23LA",
+      "desc": "PLATE 2 BLANK 2G LIGHT",
+      "uom": "EA",
+      "unit_cost": 2.2626,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP23W": {
+      "part": "PNS TP23W",
+      "desc": "PLATE 2 BLANK 2G",
+      "uom": "EA",
+      "unit_cost": 2.1345,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP26": {
+      "part": "PNS TP26",
+      "desc": "PLATE 1 GFCI 1G BROWN",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP262": {
+      "part": "PNS TP262",
+      "desc": "PLATE 2 GFCI 2G BROWN",
+      "uom": "EA",
+      "unit_cost": 0.73343,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP262LA": {
+      "part": "PNS TP262LA",
+      "desc": "PLATE 2 GFCI 2G",
+      "uom": "EA",
+      "unit_cost": 0.73343,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP262W": {
+      "part": "PNS TP262W",
+      "desc": "PLATE 2 GFCI 2G",
+      "uom": "EA",
+      "unit_cost": 0.73343,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP263": {
+      "part": "PNS TP263",
+      "desc": "PLATE 3 GFCI 3G BROWN",
+      "uom": "EA",
+      "unit_cost": 1.10354,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP263LA": {
+      "part": "PNS TP263LA",
+      "desc": "PLATE 3 GFCI 3G",
+      "uom": "EA",
+      "unit_cost": 1.13465,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP263W": {
+      "part": "PNS TP263W",
+      "desc": "PLATE 3 GFCI 3G",
+      "uom": "EA",
+      "unit_cost": 1.13465,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP264LA": {
+      "part": "PNS TP264LA",
+      "desc": "PLATE 4 GFCI 4G LIGHT",
+      "uom": "EA",
+      "unit_cost": 1.4796,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP264W": {
+      "part": "PNS TP264W",
+      "desc": "PLATE 4 GFCI 4G WHITE",
+      "uom": "EA",
+      "unit_cost": 1.4796,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP26BK": {
+      "part": "PNS TP26BK",
+      "desc": "PLATE 1 GFCI 1G BLACK",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP26I": {
+      "part": "PNS TP26I",
+      "desc": "PLATE 1 GFCI 1G",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP26LA": {
+      "part": "PNS TP26LA",
+      "desc": "PLATE 1 GFCI 1G",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP2I": {
+      "part": "PNS TP2I",
+      "desc": "PLATE 2 TOGGLE 2G",
+      "uom": "EA",
+      "unit_cost": 0.73343,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP2LA": {
+      "part": "PNS TP2LA",
+      "desc": "PLATE 2 TOGGLE 2G",
+      "uom": "EA",
+      "unit_cost": 0.73343,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP2W": {
+      "part": "PNS TP2W",
+      "desc": "PLATE 2 TOGGLE 2G",
+      "uom": "EA",
+      "unit_cost": 0.73343,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP3": {
+      "part": "PNS TP3",
+      "desc": "PLATE 3 TOGGLE 3G BROWN",
+      "uom": "EA",
+      "unit_cost": 1.10354,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP3I": {
+      "part": "PNS TP3I",
+      "desc": "PLATE 3 TOGGLE 3G",
+      "uom": "EA",
+      "unit_cost": 1.13465,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP3LA": {
+      "part": "PNS TP3LA",
+      "desc": "PLATE 3 TOGGLE 3G",
+      "uom": "EA",
+      "unit_cost": 1.13465,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP3W": {
+      "part": "PNS TP3W",
+      "desc": "PLATE 3 TOGGLE 3G",
+      "uom": "EA",
+      "unit_cost": 1.13465,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP4": {
+      "part": "PNS TP4",
+      "desc": "PLATE 4 TOGGLE 4G BROWN",
+      "uom": "EA",
+      "unit_cost": 1.43909,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP4LA": {
+      "part": "PNS TP4LA",
+      "desc": "PLATE 4 TOGGLE 4G LIGHT",
+      "uom": "EA",
+      "unit_cost": 1.4796,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP4W": {
+      "part": "PNS TP4W",
+      "desc": "PLATE 4 TOGGLE 4G",
+      "uom": "EA",
+      "unit_cost": 1.4796,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP703W": {
+      "part": "PNS TP703W",
+      "desc": "POWER OUTLET PLATE",
+      "uom": "EA",
+      "unit_cost": 2.03444,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP7LA": {
+      "part": "PNS TP7LA",
+      "desc": "PLATE 1 RECEPTACLE 1G",
+      "uom": "EA",
+      "unit_cost": 0.38414,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP7W": {
+      "part": "PNS TP7W",
+      "desc": "PLATE SINGLE",
+      "uom": "EA",
+      "unit_cost": 0.38414,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP8": {
+      "part": "PNS TP8",
+      "desc": "PLATE 1 DUPLEX 1G",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP82I": {
+      "part": "PNS TP82I",
+      "desc": "PLATE 2 DUPLEX 2G",
+      "uom": "EA",
+      "unit_cost": 0.75404,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP82LA": {
+      "part": "PNS TP82LA",
+      "desc": "PLATE 2 DUPLEX 2G LIGHT",
+      "uom": "EA",
+      "unit_cost": 0.75404,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP82W": {
+      "part": "PNS TP82W",
+      "desc": "PLATE 2 DUPLEX 2G",
+      "uom": "EA",
+      "unit_cost": 0.75404,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP8I": {
+      "part": "PNS TP8I",
+      "desc": "PLATE 1 DUPLEX 1G",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TP8LA": {
+      "part": "PNS TP8LA",
+      "desc": "PLATE 1 DUPLEX 1G",
+      "uom": "EA",
+      "unit_cost": 0.35495,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TPCATV": {
+      "part": "PNS TPCATV",
+      "desc": "PLATE F TYPE 1 COAX",
+      "uom": "EA",
+      "unit_cost": 2.25788,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TPCATVLA": {
+      "part": "PNS TPCATVLA",
+      "desc": "PLATE F TYPE 1 COAX",
+      "uom": "EA",
+      "unit_cost": 2.25788,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TPCATVW": {
+      "part": "PNS TPCATVW",
+      "desc": "PLATE F TYPE 1 COAX",
+      "uom": "EA",
+      "unit_cost": 2.25788,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TPTE1LA": {
+      "part": "PNS TPTE1LA",
+      "desc": "PLATE 1 TELEPHONE",
+      "uom": "EA",
+      "unit_cost": 2.32323,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TPTE1W": {
+      "part": "PNS TPTE1W",
+      "desc": "PLATE 1 TELEPHONE",
+      "uom": "EA",
+      "unit_cost": 2.32323,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TPTELTVW": {
+      "part": "PNS TPTELTVW",
+      "desc": "PLATE 1 TELEPHONE",
+      "uom": "EA",
+      "unit_cost": 3.87879,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TR5251LA": {
+      "part": "PNS TR5251LA",
+      "desc": "RECEP SGL TAMPER RESIS",
+      "uom": "EA",
+      "unit_cost": 5.33333,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TR5251W": {
+      "part": "PNS TR5251W",
+      "desc": "RECEP SGL TAMPER RESIS",
+      "uom": "EA",
+      "unit_cost": 5.33333,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS TR5351W": {
+      "part": "PNS TR5351W",
+      "desc": "20A/125V WH SGL RCPT",
+      "uom": "EA",
+      "unit_cost": 5.47475,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS WP1014WH": {
+      "part": "PNS WP1014WH",
+      "desc": "1G DECORA CABLE ACCESS",
+      "uom": "EA",
+      "unit_cost": 6.0,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "PNS WP3402WH": {
+      "part": "PNS WP3402WH",
+      "desc": "2P KEYSTONE FACEPLATE WH",
+      "uom": "EA",
+      "unit_cost": 1.16,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "PNS WP3450WH": {
+      "part": "PNS WP3450WH",
+      "desc": "CAT 5E RJ45 T568 A/B",
+      "uom": "EA",
+      "unit_cost": 3.7,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "PVC 15005-001 CUTS": {
+      "part": "PVC 15005-001 CUTS",
+      "desc": "1/2 IN CARFLEX LIQUID",
+      "uom": "FT",
+      "unit_cost": 0.893,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "PVC 15007-001 CUTS": {
+      "part": "PVC 15007-001 CUTS",
+      "desc": "3/4 IN CARFLEX LIQUID",
+      "uom": "FT",
+      "unit_cost": 1.2116,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "PVC 15008-500 CUTS": {
+      "part": "PVC 15008-500 CUTS",
+      "desc": "1 IN CARFLEX LIQUID",
+      "uom": "FT",
+      "unit_cost": 1.8707,
+      "category": "raceway",
+      "package_qty": 100
+    },
+    "PVC E940D": {
+      "part": "PVC E940D",
+      "desc": "1/2 IN SCH 40 CPLG",
+      "uom": "EA",
+      "unit_cost": 0.1758,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E940E": {
+      "part": "PVC E940E",
+      "desc": "3/4 IN SCH 40 CPLG",
+      "uom": "EA",
+      "unit_cost": 0.2169,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E940F": {
+      "part": "PVC E940F",
+      "desc": "1 IN SCH 40 CPLG",
+      "uom": "EA",
+      "unit_cost": 0.3341,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E940G": {
+      "part": "PVC E940G",
+      "desc": "1-1/4 IN SCH 40 CPLG",
+      "uom": "EA",
+      "unit_cost": 0.4454,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E940H": {
+      "part": "PVC E940H",
+      "desc": "1-1/2 IN SCH 40 CPLG",
+      "uom": "EA",
+      "unit_cost": 0.6216,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E940J": {
+      "part": "PVC E940J",
+      "desc": "2 IN SCH 40 CPLG",
+      "uom": "EA",
+      "unit_cost": 0.809,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E940K": {
+      "part": "PVC E940K",
+      "desc": "2-1/2 IN SCH 40 CPLG",
+      "uom": "EA",
+      "unit_cost": 1.4833,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E940L": {
+      "part": "PVC E940L",
+      "desc": "3 SCH 40 CPLG",
+      "uom": "EA",
+      "unit_cost": 2.4532,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E943D": {
+      "part": "PVC E943D",
+      "desc": "1/2 IN SCH 40 MALE",
+      "uom": "EA",
+      "unit_cost": 0.2338,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E943E": {
+      "part": "PVC E943E",
+      "desc": "3/4 IN SCH 40 MALE",
+      "uom": "EA",
+      "unit_cost": 0.4137,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E943F": {
+      "part": "PVC E943F",
+      "desc": "1 IN SCH 40 MALE",
+      "uom": "EA",
+      "unit_cost": 0.5219,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E943G": {
+      "part": "PVC E943G",
+      "desc": "1-1/4 IN SCH 40 MALE",
+      "uom": "EA",
+      "unit_cost": 0.6713,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E943H": {
+      "part": "PVC E943H",
+      "desc": "1-1/2 IN SCH 40",
+      "uom": "EA",
+      "unit_cost": 0.8096,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E943J": {
+      "part": "PVC E943J",
+      "desc": "2 IN SCH 40 MALE",
+      "uom": "EA",
+      "unit_cost": 1.1636,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E943K": {
+      "part": "PVC E943K",
+      "desc": "2-1/2 IN SCH 40 MALE",
+      "uom": "EA",
+      "unit_cost": 2.0595,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E943L": {
+      "part": "PVC E943L",
+      "desc": "3 IN SCH 40 MALE",
+      "uom": "EA",
+      "unit_cost": 3.0174,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E945J": {
+      "part": "PVC E945J",
+      "desc": "2 IN SCH 40 EXP CPLG",
+      "uom": "EA",
+      "unit_cost": 35.2557,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E945K": {
+      "part": "PVC E945K",
+      "desc": "2-1/2 IN SCH 40 EXP CPLG",
+      "uom": "EA",
+      "unit_cost": 52.1575,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E977DC": {
+      "part": "PVC E977DC",
+      "desc": "1/2 IN PVC CONDUIT STRAP",
+      "uom": "EA",
+      "unit_cost": 0.3792,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E977EC": {
+      "part": "PVC E977EC",
+      "desc": "3/4 IN PVC CONDUIT STRAP",
+      "uom": "EA",
+      "unit_cost": 0.4492,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E977FC": {
+      "part": "PVC E977FC",
+      "desc": "1 IN PVC CONDUIT STRAP",
+      "uom": "EA",
+      "unit_cost": 0.5531,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E977HC": {
+      "part": "PVC E977HC",
+      "desc": "1-1/2 IN PVC CONDUIT",
+      "uom": "EA",
+      "unit_cost": 0.7031,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E986D": {
+      "part": "PVC E986D",
+      "desc": "1/2 IN TYPE LB",
+      "uom": "EA",
+      "unit_cost": 3.6178,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E986E": {
+      "part": "PVC E986E",
+      "desc": "3/4 IN TYPE LB",
+      "uom": "EA",
+      "unit_cost": 4.6427,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E986F": {
+      "part": "PVC E986F",
+      "desc": "1 IN TYPE LB CONDUIT",
+      "uom": "EA",
+      "unit_cost": 5.1109,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E986G": {
+      "part": "PVC E986G",
+      "desc": "1-1/4 IN TYPE LB CONDUIT",
+      "uom": "EA",
+      "unit_cost": 7.7689,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E986H": {
+      "part": "PVC E986H",
+      "desc": "1-1/2 IN TYPE LB CONDUIT",
+      "uom": "EA",
+      "unit_cost": 9.3438,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E986J": {
+      "part": "PVC E986J",
+      "desc": "2 IN TYPE LB CONDUIT",
+      "uom": "EA",
+      "unit_cost": 16.5332,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC E987R": {
+      "part": "PVC E987R",
+      "desc": "6 X 6 X 4 JUNCTION",
+      "uom": "EA",
+      "unit_cost": 24.561,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "PVC E989NNJ": {
+      "part": "PVC E989NNJ",
+      "desc": "4 X 4 X 2 PVC ELEC BOX",
+      "uom": "EA",
+      "unit_cost": 12.1626,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "PVC EZ14SO": {
+      "part": "PVC EZ14SO",
+      "desc": "1G PLSTC CUT-IN BOX",
+      "uom": "EA",
+      "unit_cost": 2.8781,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "PVC EZ25DO": {
+      "part": "PVC EZ25DO",
+      "desc": "2G PLSTC CUT-IN BX",
+      "uom": "EA",
+      "unit_cost": 4.2663,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "PVC EZ44TN": {
+      "part": "PVC EZ44TN",
+      "desc": "3G NAIL-ON PLSTC BX",
+      "uom": "EA",
+      "unit_cost": 2.6444,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "PVC LT20E": {
+      "part": "PVC LT20E",
+      "desc": "3/4 IN 90D LIQUID",
+      "uom": "EA",
+      "unit_cost": 7.2948,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC LT20F": {
+      "part": "PVC LT20F",
+      "desc": "1 IN 90D LIQUID TIGHT",
+      "uom": "EA",
+      "unit_cost": 15.3708,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC LT43E": {
+      "part": "PVC LT43E",
+      "desc": "3/4 IN STRAIGHT",
+      "uom": "EA",
+      "unit_cost": 4.2463,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC LT43F": {
+      "part": "PVC LT43F",
+      "desc": "1 IN STRAIGHT LIQUID",
+      "uom": "EA",
+      "unit_cost": 6.2784,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC UA9AJ": {
+      "part": "PVC UA9AJ",
+      "desc": "2 IN SCH 40 STD 90D",
+      "uom": "EA",
+      "unit_cost": 4.3534,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PVC VC9982": {
+      "part": "PVC VC9982",
+      "desc": "QUICK SET CEMENT",
+      "uom": "EA",
+      "unit_cost": 24.4735,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "PWF DFM12700": {
+      "part": "PWF DFM12700",
+      "desc": "TAPPER+ HWH 3/16 X 1 1/4",
+      "uom": "EA",
+      "unit_cost": 0.1217,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "PWF DFM12706": {
+      "part": "PWF DFM12706",
+      "desc": "TAPPER+ HWH 3/16 X 2 3/4",
+      "uom": "EA",
+      "unit_cost": 0.171,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "RAC 1218": {
+      "part": "RAC 1218",
+      "desc": "2IN MALL INSUL GRD BUSH",
+      "uom": "EA",
+      "unit_cost": 7.9801,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 125": {
+      "part": "RAC 125",
+      "desc": "4 OCT 1-1/2D BOX 1/2 KO",
+      "uom": "EA",
+      "unit_cost": 1.83717,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 187": {
+      "part": "RAC 187",
+      "desc": "4IN SQUARE 1-1/2IN DEEP",
+      "uom": "EA",
+      "unit_cost": 3.6662,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 189": {
+      "part": "RAC 189",
+      "desc": "4IN SQUARE 1-1/2IN DEEP",
+      "uom": "EA",
+      "unit_cost": 1.03273,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 196": {
+      "part": "RAC 196",
+      "desc": "4SQ 1-1/2D METAL STUD",
+      "uom": "EA",
+      "unit_cost": 2.71667,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2002": {
+      "part": "RAC 2002",
+      "desc": "1/2 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 0.19545,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2003": {
+      "part": "RAC 2003",
+      "desc": "3/4 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 0.30535,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2004": {
+      "part": "RAC 2004",
+      "desc": "1 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 0.59909,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2005": {
+      "part": "RAC 2005",
+      "desc": "1-1/4 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 1.12253,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2006": {
+      "part": "RAC 2006",
+      "desc": "1-1/2 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 1.34747,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2008": {
+      "part": "RAC 2008",
+      "desc": "2 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 1.73242,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2022": {
+      "part": "RAC 2022",
+      "desc": "1/2 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 0.25949,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2023": {
+      "part": "RAC 2023",
+      "desc": "3/4 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 0.37515,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2024": {
+      "part": "RAC 2024",
+      "desc": "1 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 0.68384,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2025": {
+      "part": "RAC 2025",
+      "desc": "1-1/4 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 1.36495,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2026": {
+      "part": "RAC 2026",
+      "desc": "1-1/2 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 1.96687,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2028": {
+      "part": "RAC 2028",
+      "desc": "2 IN STEEL SET SCREW",
+      "uom": "EA",
+      "unit_cost": 2.66141,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 203": {
+      "part": "RAC 203",
+      "desc": "4IN SQUARE 1-1/2IN DEEP",
+      "uom": "EA",
+      "unit_cost": 2.26485,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 2084": {
+      "part": "RAC 2084",
+      "desc": "1 IN 1H STEEL EMT STRAP",
+      "uom": "EA",
+      "unit_cost": 0.22434,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 235": {
+      "part": "RAC 235",
+      "desc": "4SQ 2-1/8D BOX W/FLAT",
+      "uom": "EA",
+      "unit_cost": 3.30899,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 257": {
+      "part": "RAC 257",
+      "desc": "4-11/16IN SQUARE 2-1/8IN",
+      "uom": "EA",
+      "unit_cost": 3.10131,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 260": {
+      "part": "RAC 260",
+      "desc": "4-11/16 STL SQUARE BOX",
+      "uom": "EA",
+      "unit_cost": 12.8362,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 2902": {
+      "part": "RAC 2902",
+      "desc": "1/2 IN STEEL COMPRESSION",
+      "uom": "EA",
+      "unit_cost": 0.33354,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2902RT": {
+      "part": "RAC 2902RT",
+      "desc": "EMT COMPR CONN RAINTIGHT",
+      "uom": "EA",
+      "unit_cost": 1.24263,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2903": {
+      "part": "RAC 2903",
+      "desc": "3/4 IN STEEL COMPRESSION",
+      "uom": "EA",
+      "unit_cost": 0.46778,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2903RT": {
+      "part": "RAC 2903RT",
+      "desc": "EMT COMPR CONN RAINTIGHT",
+      "uom": "EA",
+      "unit_cost": 1.4795,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2904": {
+      "part": "RAC 2904",
+      "desc": "1 IN STEEL COMPRESSION",
+      "uom": "EA",
+      "unit_cost": 0.85737,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2905": {
+      "part": "RAC 2905",
+      "desc": "1-1/4 IN STEEL COMP",
+      "uom": "EA",
+      "unit_cost": 1.64333,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2906": {
+      "part": "RAC 2906",
+      "desc": "1-1/2 IN STEEL COMP",
+      "uom": "EA",
+      "unit_cost": 2.40091,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2908": {
+      "part": "RAC 2908",
+      "desc": "2 IN STEEL COMPRESSION",
+      "uom": "EA",
+      "unit_cost": 3.52313,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 292": {
+      "part": "RAC 292",
+      "desc": "3-1/2RND 1/2D NMC BOX",
+      "uom": "EA",
+      "unit_cost": 2.7802,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 2922": {
+      "part": "RAC 2922",
+      "desc": "1/2 IN STEEL COMPRESSION",
+      "uom": "EA",
+      "unit_cost": 0.42384,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2922RT": {
+      "part": "RAC 2922RT",
+      "desc": "1/2 R/T COUPLING",
+      "uom": "EA",
+      "unit_cost": 1.43232,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2923": {
+      "part": "RAC 2923",
+      "desc": "3/4 IN STEEL COMPRESSION",
+      "uom": "EA",
+      "unit_cost": 0.56899,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2923RT": {
+      "part": "RAC 2923RT",
+      "desc": "EMT COMPR COUPLING 3/4IN",
+      "uom": "EA",
+      "unit_cost": 1.72636,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2924": {
+      "part": "RAC 2924",
+      "desc": "1 IN STEEL COMPRESSION",
+      "uom": "EA",
+      "unit_cost": 1.02374,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2925": {
+      "part": "RAC 2925",
+      "desc": "1-1/4 IN STEEL COMP",
+      "uom": "EA",
+      "unit_cost": 1.7997,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2926": {
+      "part": "RAC 2926",
+      "desc": "1-1/2 IN STEEL COMP",
+      "uom": "EA",
+      "unit_cost": 2.62434,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 2928": {
+      "part": "RAC 2928",
+      "desc": "2 IN STEEL COMPRESSION",
+      "uom": "EA",
+      "unit_cost": 3.52848,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RAC 293": {
+      "part": "RAC 293",
+      "desc": "4RND 1/2D BOX 1/2 KO",
+      "uom": "EA",
+      "unit_cost": 2.83232,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 295": {
+      "part": "RAC 295",
+      "desc": "4 RND CEILING FAN BOX",
+      "uom": "EA",
+      "unit_cost": 6.66495,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 410": {
+      "part": "RAC 410",
+      "desc": "1-1/2D NMC SW BOX W/EARS",
+      "uom": "EA",
+      "unit_cost": 6.685,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 420": {
+      "part": "RAC 420",
+      "desc": "2D SW BOX W/EARS&1/2 KO",
+      "uom": "EA",
+      "unit_cost": 4.4908,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 500": {
+      "part": "RAC 500",
+      "desc": "2-1/2D SW BOX W/EARS&KO",
+      "uom": "EA",
+      "unit_cost": 3.05,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 5146-0": {
+      "part": "RAC 5146-0",
+      "desc": "SG VERTICAL DM COVER",
+      "uom": "EA",
+      "unit_cost": 7.7103,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 5173-0": {
+      "part": "RAC 5173-0",
+      "desc": "1G WP BLANK COVER",
+      "uom": "EA",
+      "unit_cost": 1.24354,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 5175-0": {
+      "part": "RAC 5175-0",
+      "desc": "2G WP BLANK COVER",
+      "uom": "EA",
+      "unit_cost": 2.36051,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 5320-0": {
+      "part": "RAC 5320-0",
+      "desc": "1G WP BOX W/3",
+      "uom": "EA",
+      "unit_cost": 5.103,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 5324-0": {
+      "part": "RAC 5324-0",
+      "desc": "1G WP BOX W/3 3/4IN",
+      "uom": "EA",
+      "unit_cost": 6.9364,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 5345-0": {
+      "part": "RAC 5345-0",
+      "desc": "2G WP BOX W/5",
+      "uom": "EA",
+      "unit_cost": 16.8463,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 5361-0": {
+      "part": "RAC 5361-0",
+      "desc": "4-IN ROUND SPLICE",
+      "uom": "EA",
+      "unit_cost": 8.6775,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 590": {
+      "part": "RAC 590",
+      "desc": "3-1/2D SW BOX W/EARS&KO",
+      "uom": "EA",
+      "unit_cost": 3.87576,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 660": {
+      "part": "RAC 660",
+      "desc": "1-7/8D HANDYBOX 1/2 KO",
+      "uom": "EA",
+      "unit_cost": 1.84263,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 722": {
+      "part": "RAC 722",
+      "desc": "4IN RND FLAT BLANK COVER",
+      "uom": "EA",
+      "unit_cost": 0.8785,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 752": {
+      "part": "RAC 752",
+      "desc": "4IN SQUARE FLAT BLANK",
+      "uom": "EA",
+      "unit_cost": 0.49929,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 756": {
+      "part": "RAC 756",
+      "desc": "4IN SQ 5/8D PLASTER RING",
+      "uom": "EA",
+      "unit_cost": 1.2163,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 768": {
+      "part": "RAC 768",
+      "desc": "4IN SQUARE 5/8IN RAISED",
+      "uom": "EA",
+      "unit_cost": 0.7298,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 769": {
+      "part": "RAC 769",
+      "desc": "4IN SQUARE 5/8IN RAISED",
+      "uom": "EA",
+      "unit_cost": 0.79364,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 772": {
+      "part": "RAC 772",
+      "desc": "4IN SQUARE 1/2IN RAISED",
+      "uom": "EA",
+      "unit_cost": 0.782,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 778": {
+      "part": "RAC 778",
+      "desc": "4IN SQUARE 1/2IN RAISED",
+      "uom": "EA",
+      "unit_cost": 1.7502,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 800C": {
+      "part": "RAC 800C",
+      "desc": "4IN SQUARE 1 TOGGLE",
+      "uom": "EA",
+      "unit_cost": 2.18121,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 801C": {
+      "part": "RAC 801C",
+      "desc": "4IN SQUARE 1 RECEP 1.406",
+      "uom": "EA",
+      "unit_cost": 2.13303,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 803C": {
+      "part": "RAC 803C",
+      "desc": "4IN SQUARE 2 TOGGLE",
+      "uom": "EA",
+      "unit_cost": 2.5911,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 808C": {
+      "part": "RAC 808C",
+      "desc": "4IN SQUARE 1 GFCI",
+      "uom": "EA",
+      "unit_cost": 2.7072,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 809C": {
+      "part": "RAC 809C",
+      "desc": "4IN SQUARE 2 GFCI",
+      "uom": "EA",
+      "unit_cost": 2.88576,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 812C": {
+      "part": "RAC 812C",
+      "desc": "4IN SQUARE 20A RECEP",
+      "uom": "EA",
+      "unit_cost": 2.1897,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 832": {
+      "part": "RAC 832",
+      "desc": "4-11/16IN SQUARE FLAT",
+      "uom": "EA",
+      "unit_cost": 0.8697,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 862": {
+      "part": "RAC 862",
+      "desc": "GFCI HANDYBOX COVER",
+      "uom": "EA",
+      "unit_cost": 1.00202,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 863": {
+      "part": "RAC 863",
+      "desc": "HANDYBOX COVER F/SGL",
+      "uom": "EA",
+      "unit_cost": 0.8686,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 864": {
+      "part": "RAC 864",
+      "desc": "HANDYBOX COVER F/DPLX",
+      "uom": "EA",
+      "unit_cost": 0.6371,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 865": {
+      "part": "RAC 865",
+      "desc": "HANDYBOX COVER F/SWITCH",
+      "uom": "EA",
+      "unit_cost": 0.6371,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 902C": {
+      "part": "RAC 902C",
+      "desc": "4IN SQUARE DUPLEX",
+      "uom": "EA",
+      "unit_cost": 1.73242,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 907C": {
+      "part": "RAC 907C",
+      "desc": "4IN SQUARE 2 DUPLEX",
+      "uom": "EA",
+      "unit_cost": 2.26687,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 926": {
+      "part": "RAC 926",
+      "desc": "1-1/2 OCT BOX CEIL FAN",
+      "uom": "EA",
+      "unit_cost": 22.02505,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC 977": {
+      "part": "RAC 977",
+      "desc": "GRIP LOCK ACCESSORY 1PR",
+      "uom": "EA",
+      "unit_cost": 0.8898,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAC ML2500G": {
+      "part": "RAC ML2500G",
+      "desc": "2G WP EXTRA DTY EXP",
+      "uom": "EA",
+      "unit_cost": 32.0168,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "RAT JB400": {
+      "part": "RAT JB400",
+      "desc": "OPEN SPLICE",
+      "uom": "EA",
+      "unit_cost": 10.33,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "RCH WCSM-34/8-1200-S-(B2": {
+      "part": "RCH WCSM-34/8-1200-S-(B2",
+      "desc": "TUBING",
+      "uom": "EA",
+      "unit_cost": 28.21,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "SQD DU322RB": {
+      "part": "SQD DU322RB",
+      "desc": "49176 SWITCH NOT",
+      "uom": "EA",
+      "unit_cost": 177.25253,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD GTK03": {
+      "part": "SQD GTK03",
+      "desc": "42181 KIT EQUIPMENT",
+      "uom": "EA",
+      "unit_cost": 7.34343,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM115DF": {
+      "part": "SQD HOM115DF",
+      "desc": "74132 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 63.87879,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM115GFI": {
+      "part": "SQD HOM115GFI",
+      "desc": "06536 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 50.83838,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM120DF": {
+      "part": "SQD HOM120DF",
+      "desc": "74136 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 63.87879,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM1HT": {
+      "part": "SQD HOM1HT",
+      "desc": "06542 CIRCUIT BREAKER",
+      "uom": "EA",
+      "unit_cost": 0.78788,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM2100": {
+      "part": "SQD HOM2100",
+      "desc": "06575 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 33.9899,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM2125": {
+      "part": "SQD HOM2125",
+      "desc": "06579 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 67.76768,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM215": {
+      "part": "SQD HOM215",
+      "desc": "06526 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 13.15152,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM2175SB": {
+      "part": "SQD HOM2175SB",
+      "desc": "21090 LOAD CENTER HOM",
+      "uom": "EA",
+      "unit_cost": 79.58586,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM220": {
+      "part": "SQD HOM220",
+      "desc": "06528 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 13.15152,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM225": {
+      "part": "SQD HOM225",
+      "desc": "06548 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 13.15152,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM230": {
+      "part": "SQD HOM230",
+      "desc": "06529 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 13.15152,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM240": {
+      "part": "SQD HOM240",
+      "desc": "06530 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 13.15152,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM260": {
+      "part": "SQD HOM260",
+      "desc": "06533 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 13.15152,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM3060L125PC": {
+      "part": "SQD HOM3060L125PC",
+      "desc": "97719 HOM INDR 125A MLO",
+      "uom": "EA",
+      "unit_cost": 79.61616,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOM3060L225PC": {
+      "part": "SQD HOM3060L225PC",
+      "desc": "97720 HOM INDR 225A MLO",
+      "uom": "EA",
+      "unit_cost": 90.30303,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOMT1515": {
+      "part": "SQD HOMT1515",
+      "desc": "06538 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 11.40404,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD HOMT2020": {
+      "part": "SQD HOMT2020",
+      "desc": "06540 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 11.40404,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD PK27GTA": {
+      "part": "SQD PK27GTA",
+      "desc": "15681 LOAD CENTER",
+      "uom": "EA",
+      "unit_cost": 11.09091,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD PKSB1HA": {
+      "part": "SQD PKSB1HA",
+      "desc": "LOAD CTR 1PH QOM2 BARRIE",
+      "uom": "EA",
+      "unit_cost": 6.18182,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD PKSB1LA": {
+      "part": "SQD PKSB1LA",
+      "desc": "LOAD CTR 1PH QOM1 BARRIE",
+      "uom": "EA",
+      "unit_cost": 6.18182,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO115": {
+      "part": "SQD QO115",
+      "desc": "40006 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 8.18182,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO115DF": {
+      "part": "SQD QO115DF",
+      "desc": "40160 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 67.86869,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO115GFI": {
+      "part": "SQD QO115GFI",
+      "desc": "25506 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 57.57576,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO120": {
+      "part": "SQD QO120",
+      "desc": "40010 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 8.18182,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO120DF": {
+      "part": "SQD QO120DF",
+      "desc": "40162 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 67.86869,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO120GFI": {
+      "part": "SQD QO120GFI",
+      "desc": "25507 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 57.57576,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO1515": {
+      "part": "SQD QO1515",
+      "desc": "40090 MINIATURE CB",
+      "uom": "EA",
+      "unit_cost": 68.9,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO1LO": {
+      "part": "SQD QO1LO",
+      "desc": "51904 LOAD CENTER CLAMP",
+      "uom": "EA",
+      "unit_cost": 1.33333,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO200TR": {
+      "part": "SQD QO200TR",
+      "desc": "53596 MOLDED CASE",
+      "uom": "EA",
+      "unit_cost": 15.17172,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO2020": {
+      "part": "SQD QO2020",
+      "desc": "40094 MINIATURE CB",
+      "uom": "EA",
+      "unit_cost": 68.9,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO2100": {
+      "part": "SQD QO2100",
+      "desc": "50130 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 56.0202,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO2175SB": {
+      "part": "SQD QO2175SB",
+      "desc": "21089 LOAD CENTER QO",
+      "uom": "EA",
+      "unit_cost": 92.67677,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO220": {
+      "part": "SQD QO220",
+      "desc": "40036 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 18.82828,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO230": {
+      "part": "SQD QO230",
+      "desc": "40042 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 18.82828,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO240": {
+      "part": "SQD QO240",
+      "desc": "40048 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 18.82828,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO250": {
+      "part": "SQD QO250",
+      "desc": "40052 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 18.82828,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SQD QO260": {
+      "part": "SQD QO260",
+      "desc": "40056 MINIATURE CIRCUIT",
+      "uom": "EA",
+      "unit_cost": 18.82828,
+      "category": "service",
+      "package_qty": 1
+    },
+    "SYS 4002-PB-WH-500": {
+      "part": "SYS 4002-PB-WH-500",
+      "desc": "16/2 STR HTS CM/CL2 SPKR",
+      "uom": "FT",
+      "unit_cost": 0.31856,
+      "category": "wire",
+      "package_qty": 500
+    },
+    "TCP LED9BR30D30K": {
+      "part": "TCP LED9BR30D30K",
+      "desc": "LED 65BR30 EQUAL 3K CCT",
+      "uom": "EA",
+      "unit_cost": 3.05,
+      "category": "lighting",
+      "package_qty": 1
+    },
+    "TNB B114R-UPC": {
+      "part": "TNB B114R-UPC",
+      "desc": "1G OLD WORK ZIPBOX",
+      "uom": "EA",
+      "unit_cost": 3.1019,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "TNB B225R-UPC": {
+      "part": "TNB B225R-UPC",
+      "desc": "2G SW BOX W/CLAMPS",
+      "uom": "EA",
+      "unit_cost": 6.1334,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "TNB E945JX": {
+      "part": "TNB E945JX",
+      "desc": "2 SCH 40 EXP CPLG",
+      "uom": "EA",
+      "unit_cost": 47.8358,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "TNB LT20D-NEW": {
+      "part": "TNB LT20D-NEW",
+      "desc": "1/2IN DEG LIQ-TITE FTG",
+      "uom": "EA",
+      "unit_cost": 7.3077,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "TNB LT43D-NEW": {
+      "part": "TNB LT43D-NEW",
+      "desc": "1/2IN STR LIQ-TITE FTG",
+      "uom": "EA",
+      "unit_cost": 4.4806,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "TNB SC200DV": {
+      "part": "TNB SC200DV",
+      "desc": "2G DUALVOLT BOX/BRKT",
+      "uom": "EA",
+      "unit_cost": 5.8792,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "VOLT 03-00049": {
+      "part": "VOLT 03-00049",
+      "desc": "3 FT 16/3 SPT-3 STRAIGHT",
+      "uom": "EA",
+      "unit_cost": 3.13,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "VOLT 03-00050": {
+      "part": "VOLT 03-00050",
+      "desc": "6 FT 16/3 SPT-3 STRAIGHT",
+      "uom": "EA",
+      "unit_cost": 5.01,
+      "category": "hardware",
+      "package_qty": 1
+    },
+    "WAG 216-223": {
+      "part": "WAG 216-223",
+      "desc": "AWG18 FERRULE 1.0MM RED",
+      "uom": "EA",
+      "unit_cost": 0.13,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "WAG 2773-404/K000-0002": {
+      "part": "WAG 2773-404/K000-0002",
+      "desc": "PUSHWIRE  RED SPLICING",
+      "uom": "EA",
+      "unit_cost": 10.85,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "WAG 2773-406/K000-0002": {
+      "part": "WAG 2773-406/K000-0002",
+      "desc": "PUSHWIRE  GRAY SPLICING",
+      "uom": "EA",
+      "unit_cost": 10.87,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "WAG 2773-408/K000-0002": {
+      "part": "WAG 2773-408/K000-0002",
+      "desc": "PUSHWIRE LT GRAY SPLICE",
+      "uom": "EA",
+      "unit_cost": 9.27,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "WAG 773-164/K194-4045": {
+      "part": "WAG 773-164/K194-4045",
+      "desc": "WALL-NUTS 4W PUSHW",
+      "uom": "EA",
+      "unit_cost": 12.1,
+      "category": "fittings",
+      "package_qty": 1
+    },
+    "WIRE MCL 12/2 WG 250": {
+      "part": "WIRE MCL 12/2 WG 250",
+      "desc": "MCLITE 12/2 WG ALUM 250",
+      "uom": "FT",
+      "unit_cost": 0.84799,
+      "category": "wire",
+      "package_qty": 250
+    },
+    "WIRE MCL 12/3 WG 250": {
+      "part": "WIRE MCL 12/3 WG 250",
+      "desc": "MCLITE 12/3 WG 250 COIL",
+      "uom": "FT",
+      "unit_cost": 1.4973,
+      "category": "wire",
+      "package_qty": 250
+    },
+    "WIRE MCL 18BG-42-L00": {
+      "part": "WIRE MCL 18BG-42-L00",
+      "desc": "12-3 SOL TYPE MC-PCS",
+      "uom": "FT",
+      "unit_cost": 2.28334,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN 12 BLK": {
+      "part": "WIRE THHN 12 BLK",
+      "desc": "THHN 12 BLK SOL 500",
+      "uom": "FT",
+      "unit_cost": 0.23284,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN 12 BLU": {
+      "part": "WIRE THHN 12 BLU",
+      "desc": "THHN 12 BLU SOL 500",
+      "uom": "FT",
+      "unit_cost": 0.23284,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN 12 GRN": {
+      "part": "WIRE THHN 12 GRN",
+      "desc": "THHN 12 GRN SOL 500",
+      "uom": "FT",
+      "unit_cost": 0.23284,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN 12 RED": {
+      "part": "WIRE THHN 12 RED",
+      "desc": "THHN 12 SOL RED 500",
+      "uom": "FT",
+      "unit_cost": 0.23284,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN 12 WHT": {
+      "part": "WIRE THHN 12 WHT",
+      "desc": "THHN 12 SOL WHT 500",
+      "uom": "FT",
+      "unit_cost": 0.23284,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN X 10 BLK": {
+      "part": "WIRE THHN X 10 BLK",
+      "desc": "THHN 10 BLK STRD",
+      "uom": "FT",
+      "unit_cost": 0.38151,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN X 10 BLU": {
+      "part": "WIRE THHN X 10 BLU",
+      "desc": "THHN 10 BLU STRD",
+      "uom": "FT",
+      "unit_cost": 0.38151,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN X 10 GRN": {
+      "part": "WIRE THHN X 10 GRN",
+      "desc": "THHN 10 GRN STRD",
+      "uom": "FT",
+      "unit_cost": 0.38151,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN X 10 RED": {
+      "part": "WIRE THHN X 10 RED",
+      "desc": "THHN 10 RED STRD",
+      "uom": "FT",
+      "unit_cost": 0.38151,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN X 10 WHT": {
+      "part": "WIRE THHN X 10 WHT",
+      "desc": "THHN 10 WHT STRD",
+      "uom": "FT",
+      "unit_cost": 0.38151,
+      "category": "wire",
+      "package_qty": 1000
+    },
+    "WIRE THHN X 6 BLK 500": {
+      "part": "WIRE THHN X 6 BLK 500",
+      "desc": "THHN 6 BLK STRD 500",
+      "uom": "FT",
+      "unit_cost": 1.08951,
+      "category": "wire",
+      "package_qty": 500
+    },
+    "WIRE THHN X 8 BLK 500": {
+      "part": "WIRE THHN X 8 BLK 500",
+      "desc": "THHN 8 BLK STRD 500",
+      "uom": "FT",
+      "unit_cost": 0.70814,
+      "category": "wire",
+      "package_qty": 500
+    },
+    "TEMP_POWER_ALLOW": {
+      "part": "",
+      "desc": "Temp power material allowance: pole/post, temp meter socket, WP GFCI, misc (PLACEHOLDER — calibrated from 25-138; not in price file)",
+      "uom": "LOT",
+      "unit_cost": 225.0,
+      "category": "site",
+      "package_qty": 1
+    },
+    "GDO_BUTTON": {
+      "part": "",
+      "desc": "Garage door opener wall pushbutton (PLACEHOLDER — not in price file)",
+      "uom": "EA",
+      "unit_cost": 9.0,
+      "category": "low_voltage",
+      "package_qty": 1
+    },
+    "BRUSH_PLATE": {
+      "part": "",
+      "desc": "1G brush pass-through wall plate for A/V chase (PLACEHOLDER — not in price file)",
+      "uom": "EA",
+      "unit_cost": 12.0,
+      "category": "devices",
+      "package_qty": 1
+    },
+    "MUD_RING_1G": {
+      "part": "",
+      "desc": "4SQ 1G mud ring (PLACEHOLDER — not in price file)",
+      "uom": "EA",
+      "unit_cost": 1.6,
+      "category": "boxes",
+      "package_qty": 1
+    },
+    "CONCRETE_CUT_ALLOW": {
+      "part": "",
+      "desc": "Concrete cut/patch consumables: blade wear, patch mix, marking (PLACEHOLDER — calibrated from 25-138; not in price file)",
+      "uom": "LOT",
+      "unit_cost": 150.0,
+      "category": "site",
+      "package_qty": 1
+    }
+  },
+  "assemblies": {
+    "receptacle": {
+      "desc": "Duplex receptacle 15A TR",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 28,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "REC_15_TR",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        },
+        {
+          "item": "GND_PIGTAIL",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.35,
+        "trim": 0.18
+      }
+    },
+    "gfci": {
+      "desc": "GFCI receptacle 15A TR",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 28,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "REC_GFCI_15",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G_DEC",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        },
+        {
+          "item": "GND_PIGTAIL",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.35,
+        "trim": 0.25
+      }
+    },
+    "gfci20": {
+      "desc": "GFCI receptacle 20A TR \u2014 first device on required 20A circuit (kitchen/bath/garage/laundry, 210.11(C))",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_12_2",
+          "qty": 28,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "REC_GFCI_20",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G_DEC",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        },
+        {
+          "item": "GND_PIGTAIL",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.35,
+        "trim": 0.25
+      }
+    },
+    "recep20": {
+      "desc": "Duplex receptacle 15A TR on 20A circuit (12/2, downstream of GFCI \u2014 210.21(B)(3))",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_12_2",
+          "qty": 28,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "REC_15_TR",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        },
+        {
+          "item": "GND_PIGTAIL",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.35,
+        "trim": 0.18
+      }
+    },
+    "wr": {
+      "desc": "Exterior GFCI TR/WR + in-use cover",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 32,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "REC_GFCI_WR",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "COVER_INUSE",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        },
+        {
+          "item": "GND_PIGTAIL",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.45,
+        "trim": 0.3
+      }
+    },
+    "wr20": {
+      "desc": "Exterior GFCI 20A TR/WR + in-use cover (garage/kitchen-fed 20A circuits)",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_12_2",
+          "qty": 32,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "REC_GFCI_20_WR",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "COVER_INUSE",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        },
+        {
+          "item": "GND_PIGTAIL",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.45,
+        "trim": 0.3
+      }
+    },
+    "floor_recep": {
+      "desc": "Floor receptacle (TM1542 series)",
+      "materials": [
+        {
+          "item": "FLOOR_BOX",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 35,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "FLOOR_RECEP",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "FLOOR_COVER",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.8,
+        "trim": 0.3
+      }
+    },
+    "switch": {
+      "desc": "Single-pole switch (decora)",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 25,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 5,
+          "phase": "rough"
+        },
+        {
+          "item": "SW_SP_15",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G_DEC",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.3,
+        "trim": 0.15
+      }
+    },
+    "switch3": {
+      "desc": "Three-way switch (decora)",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_3",
+          "qty": 30,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "SW_3W_15",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G_DEC",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 4,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.4,
+        "trim": 0.18
+      }
+    },
+    "switch4": {
+      "desc": "Four-way switch (decora)",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_3",
+          "qty": 30,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "SW_4W_15",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G_DEC",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 5,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.45,
+        "trim": 0.2
+      }
+    },
+    "dimmer": {
+      "desc": "LED dimmer (Diva CL)",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 25,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 5,
+          "phase": "rough"
+        },
+        {
+          "item": "DIMMER_LED",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G_DEC",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.3,
+        "trim": 0.22
+      }
+    },
+    "occ_sensor": {
+      "desc": "Occupancy sensor switch (PIR)",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 25,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 5,
+          "phase": "rough"
+        },
+        {
+          "item": "SW_OCC",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G_DEC",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.3,
+        "trim": 0.2
+      }
+    },
+    "usb_recep": {
+      "desc": "Duplex + USB charger receptacle",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 28,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "REC_USB",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G_DEC",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        },
+        {
+          "item": "GND_PIGTAIL",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.35,
+        "trim": 0.2
+      }
+    },
+    "can": {
+      "desc": "6in recessed can (IC housing + LED retrofit)",
+      "materials": [
+        {
+          "item": "CAN_HOUSING_6",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 18,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 4,
+          "phase": "rough"
+        },
+        {
+          "item": "CAN_TRIM_LED",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 2,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.35,
+        "trim": 0.15
+      }
+    },
+    "wafer": {
+      "desc": "6in wafer LED (canless)",
+      "materials": [
+        {
+          "item": "NM_14_2",
+          "qty": 18,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 4,
+          "phase": "rough"
+        },
+        {
+          "item": "WAFER_LED",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 2,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.3,
+        "trim": 0.2
+      }
+    },
+    "fixture": {
+      "desc": "Decorative fixture (allowance)",
+      "materials": [
+        {
+          "item": "BOX_CEIL_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 20,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 4,
+          "phase": "rough"
+        },
+        {
+          "item": "FIXTURE_ALLOW",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.4,
+        "trim": 0.5
+      }
+    },
+    "keyless": {
+      "desc": "Keyless lampholder + A19 LED lamp",
+      "materials": [
+        {
+          "item": "BOX_CEIL_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 20,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 4,
+          "phase": "rough"
+        },
+        {
+          "item": "KEYLESS",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "LAMP_A19",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 2,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.35,
+        "trim": 0.15
+      }
+    },
+    "ceiling_fan": {
+      "desc": "Ceiling fan prewire: fan-rated box + 14/3 (fan by owner/allowance; control at switch symbol)",
+      "materials": [
+        {
+          "item": "BOX_FAN_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_3",
+          "qty": 28,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 6,
+          "phase": "rough"
+        },
+        {
+          "item": "FIXTURE_ALLOW",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 4,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.5,
+        "trim": 0.8
+      }
+    },
+    "bath_fan": {
+      "desc": "Bath exhaust fan 80CFM (switch leg by switch symbol)",
+      "materials": [
+        {
+          "item": "BATH_FAN",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 25,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 5,
+          "phase": "rough"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 2,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.9,
+        "trim": 0.3
+      }
+    },
+    "undercab": {
+      "desc": "Undercab LED tape run + Switchex driver/dimmer (verify tape footage pricing)",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 20,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 4,
+          "phase": "rough"
+        },
+        {
+          "item": "LED_DRIVER",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "LED_TAPE",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "TAPE_CONN",
+          "qty": 2,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.6,
+        "trim": 0.8
+      }
+    },
+    "smoke": {
+      "desc": "Smoke/CO combo, interconnected",
+      "materials": [
+        {
+          "item": "BOX_CEIL_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_3",
+          "qty": 25,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 5,
+          "phase": "rough"
+        },
+        {
+          "item": "SMOKE_COMBO",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 4,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.4,
+        "trim": 0.2
+      }
+    },
+    "doorbell": {
+      "desc": "Doorbell chime kit (2 buttons + transformer)",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "TSTAT_18_2",
+          "qty": 60,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 10,
+          "phase": "rough"
+        },
+        {
+          "item": "CHIME_KIT",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 2,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.6,
+        "trim": 0.4
+      }
+    },
+    "data": {
+      "desc": "Cat6 data outlet (bulk Cat6 not in price file \u2014 placeholder cost)",
+      "materials": [
+        {
+          "item": "LV_RING",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "CAT6",
+          "qty": 60,
+          "phase": "rough"
+        },
+        {
+          "item": "CAT6_JACK",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_KEYSTONE",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.3,
+        "trim": 0.25
+      }
+    },
+    "tv": {
+      "desc": "TV/coax outlet (keystone)",
+      "materials": [
+        {
+          "item": "LV_RING",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "RG6",
+          "qty": 60,
+          "phase": "rough"
+        },
+        {
+          "item": "COAX_F_JACK",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_KEYSTONE",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.3,
+        "trim": 0.2
+      }
+    },
+    "appliance": {
+      "desc": "Dedicated 20A appliance circuit",
+      "materials": [
+        {
+          "item": "BOX_1G_NM",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_12_2",
+          "qty": 45,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 10,
+          "phase": "rough"
+        },
+        {
+          "item": "REC_20_TR",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "PLATE_1G",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.9,
+        "trim": 0.25
+      }
+    },
+    "ac_disconnect": {
+      "desc": "A/C disconnect 60A NF + whip (branch feeder priced separately)",
+      "materials": [
+        {
+          "item": "DISC_60_NF",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "FLEX_WHIP",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "DUCT_SEAL",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 3,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.5,
+        "trim": 1.0
+      }
+    },
+    "ev": {
+      "desc": "EV charger circuit 50A (NEMA 14-50 \u2014 receptacle not in price file)",
+      "materials": [
+        {
+          "item": "NM_6_3",
+          "qty": 60,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 12,
+          "phase": "rough"
+        },
+        {
+          "item": "EVSE_RECEP",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 2.5,
+        "trim": 0.75
+      }
+    },
+    "panel": {
+      "desc": "200A Homeline panel set + makeup",
+      "materials": [
+        {
+          "item": "PANEL_200",
+          "qty": 1,
+          "phase": "service"
+        },
+        {
+          "item": "GND_BAR_KIT",
+          "qty": 1,
+          "phase": "service"
+        }
+      ],
+      "labor_hours": {
+        "service": 6.0
+      }
+    },
+    "generator": {
+      "desc": "Generator inlet + interlock (kit not in price file)",
+      "materials": [
+        {
+          "item": "GEN_INLET_KIT",
+          "qty": 1,
+          "phase": "service"
+        },
+        {
+          "item": "NM_6_3",
+          "qty": 25,
+          "phase": "rough"
+        }
+      ],
+      "labor_hours": {
+        "rough": 1.5,
+        "service": 3.0
+      }
+    },
+    "service": {
+      "desc": "Service: 200A meter/main + grounding electrode system",
+      "materials": [
+        {
+          "item": "MTR_MAIN_200",
+          "qty": 1,
+          "phase": "service"
+        },
+        {
+          "item": "GND_ROD",
+          "qty": 2,
+          "phase": "service"
+        },
+        {
+          "item": "GND_ROD_CLAMP",
+          "qty": 2,
+          "phase": "service"
+        },
+        {
+          "item": "BARE_CU_4",
+          "qty": 30,
+          "phase": "service"
+        },
+        {
+          "item": "SVC_MISC",
+          "qty": 1,
+          "phase": "service"
+        }
+      ],
+      "labor_hours": {
+        "service": 8.0
+      }
+    },
+    "appliance.dryer30": {
+      "desc": "Dryer circuit 240V 30A \u2014 MC 10/3, flush 30A receptacle",
+      "materials": [
+        {
+          "item": "BOX_4SQ_2125",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "MC_10_3",
+          "qty": 30,
+          "phase": "rough"
+        },
+        {
+          "item": "MC_CONN_38",
+          "qty": 2,
+          "phase": "rough"
+        },
+        {
+          "item": "MC_STRAP",
+          "qty": 8,
+          "phase": "rough"
+        },
+        {
+          "item": "REC_DRYER_30",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "COVER_30_50A",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 1.2,
+        "trim": 0.4
+      }
+    },
+    "appliance.range50": {
+      "desc": "Range circuit 240V 50A \u2014 NM 6/3, flush 50A receptacle",
+      "materials": [
+        {
+          "item": "BOX_4SQ_2125",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_6_3",
+          "qty": 30,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 8,
+          "phase": "rough"
+        },
+        {
+          "item": "REC_RANGE_50",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "COVER_30_50A",
+          "qty": 1,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 1.4,
+        "trim": 0.4
+      }
+    },
+    "can.4in": {
+      "desc": "4in recessed can (mini IC + LED retrofit)",
+      "materials": [
+        {
+          "item": "CAN_HOUSING_4",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 18,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 4,
+          "phase": "rough"
+        },
+        {
+          "item": "CAN_TRIM_4_LED",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 2,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.35,
+        "trim": 0.15
+      }
+    },
+    "can.slope": {
+      "desc": "6in recessed can, sloped ceiling (IC + LED retrofit)",
+      "materials": [
+        {
+          "item": "CAN_HOUSING_SLOPE",
+          "qty": 1,
+          "phase": "rough"
+        },
+        {
+          "item": "NM_14_2",
+          "qty": 18,
+          "phase": "rough"
+        },
+        {
+          "item": "STAPLE",
+          "qty": 4,
+          "phase": "rough"
+        },
+        {
+          "item": "CAN_TRIM_LED",
+          "qty": 1,
+          "phase": "trim"
+        },
+        {
+          "item": "WIRENUT",
+          "qty": 2,
+          "phase": "trim"
+        }
+      ],
+      "labor_hours": {
+        "rough": 0.45,
+        "trim": 0.18
+      }
+    },
+    "panel.100a": {
+      "desc": "100A Homeline panel set + makeup",
+      "materials": [
+        {
+          "item": "PANEL_100",
+          "qty": 1,
+          "phase": "service"
+        },
+        {
+          "item": "GND_BAR_KIT",
+          "qty": 1,
+          "phase": "service"
+        }
+      ],
+      "labor_hours": {
+        "service": 5.0
+      }
+    },
+    "panel.sub225": {
+      "desc": "225A MLO subpanel + SER 6/3 AL feeder",
+      "materials": [
+        {
+          "item": "PANEL_SUB_225",
+          "qty": 1,
+          "phase": "service"
+        },
+        {
+          "item": "GND_BAR_KIT",
+          "qty": 1,
+          "phase": "service"
+        },
+        {
+          "item": "SER_6_3_AL",
+          "qty": 40,
+          "phase": "rough"
+        }
+      ],
+      "labor_hours": {
+        "rough": 1.0,
+        "service": 5.0
+      }
+    },
+    "service.100a": {
+      "desc": "Service: 100A meter/main + grounding electrode system",
+      "materials": [
+        {
+          "item": "MTR_MAIN_100",
+          "qty": 1,
+          "phase": "service"
+        },
+        {
+          "item": "GND_ROD",
+          "qty": 2,
+          "phase": "service"
+        },
+        {
+          "item": "GND_ROD_CLAMP",
+          "qty": 2,
+          "phase": "service"
+        },
+        {
+          "item": "BARE_CU_4",
+          "qty": 30,
+          "phase": "service"
+        },
+        {
+          "item": "SVC_MISC",
+          "qty": 1,
+          "phase": "service"
+        }
+      ],
+      "labor_hours": {
+        "service": 7.0
+      }
+    },
+    "temp_power": {
+      "desc": "SITE: temporary power pole/pedestal set + connect (counted qty, not a plan symbol — from 25-138)",
+      "materials": [
+        {"item": "TEMP_POWER_ALLOW", "qty": 1, "phase": "service"}
+      ],
+      "labor_hours": {"service": 4.0}
+    },
+    "furnace_conn": {
+      "desc": "SITE: gas furnace connection — 15A circuit, service switch, whip (from 25-138)",
+      "materials": [
+        {"item": "BOX_1G_NM", "qty": 1, "phase": "rough"},
+        {"item": "NM_14_2", "qty": 35, "phase": "rough"},
+        {"item": "STAPLE", "qty": 7, "phase": "rough"},
+        {"item": "SW_SP_15", "qty": 1, "phase": "trim"},
+        {"item": "PLATE_1G_DEC", "qty": 1, "phase": "trim"},
+        {"item": "FLEX_WHIP", "qty": 1, "phase": "trim"},
+        {"item": "WIRENUT", "qty": 4, "phase": "trim"}
+      ],
+      "labor_hours": {"rough": 0.9, "trim": 0.5}
+    },
+    "step_light": {
+      "desc": "SITE: LED step light, real SKU (ETE SE109-LED)",
+      "materials": [
+        {"item": "BOX_1G_NM", "qty": 1, "phase": "rough"},
+        {"item": "NM_14_2", "qty": 20, "phase": "rough"},
+        {"item": "STAPLE", "qty": 4, "phase": "rough"},
+        {"item": "ETE SE109LEDWW120VWH", "qty": 1, "phase": "trim"},
+        {"item": "WIRENUT", "qty": 2, "phase": "trim"}
+      ],
+      "labor_hours": {"rough": 0.5, "trim": 0.3}
+    },
+    "gdo_lv": {
+      "desc": "SITE: garage door opener LV — 18/2 run + wall button",
+      "materials": [
+        {"item": "TSTAT_18_2", "qty": 25, "phase": "rough"},
+        {"item": "STAPLE", "qty": 5, "phase": "rough"},
+        {"item": "GDO_BUTTON", "qty": 1, "phase": "trim"}
+      ],
+      "labor_hours": {"rough": 0.3, "trim": 0.2}
+    },
+    "av_chase": {
+      "desc": "SITE: A/V chase in cabinet — 1-1/4 ENT between two brush plates",
+      "materials": [
+        {"item": "IPX 012047", "qty": 10, "phase": "rough"},
+        {"item": "LV_RING", "qty": 2, "phase": "rough"},
+        {"item": "BRUSH_PLATE", "qty": 2, "phase": "trim"}
+      ],
+      "labor_hours": {"rough": 0.8, "trim": 0.3}
+    },
+    "fiber_conduit": {
+      "desc": "SITE: fiber/data comm conduit — 3/4 sch40 demarc run w/ LB + pull point",
+      "materials": [
+        {"item": "COND PVC SCH40 075", "qty": 40, "phase": "rough"},
+        {"item": "PVC E940E", "qty": 3, "phase": "rough"},
+        {"item": "KIL EALB-2CGN", "qty": 1, "phase": "rough"},
+        {"item": "LV_RING", "qty": 1, "phase": "rough"}
+      ],
+      "labor_hours": {"rough": 1.5}
+    },
+    "conduit_opening": {
+      "desc": "SITE: conduit opening (GFCI/SW/outlet) — 4SQ + mud ring + 1/2 EMT stub; device counted separately",
+      "materials": [
+        {"item": "BOX_4SQ_2125", "qty": 1, "phase": "rough"},
+        {"item": "MUD_RING_1G", "qty": 1, "phase": "rough"},
+        {"item": "COND EMT 050", "qty": 8, "phase": "rough"},
+        {"item": "BRT 920-S", "qty": 2, "phase": "rough"}
+      ],
+      "labor_hours": {"rough": 0.75}
+    },
+    "concrete_cut": {
+      "desc": "SITE: concrete cut / underground conduit — saw, trench, 3/4 sch40, patch (from 25-138)",
+      "materials": [
+        {"item": "CONCRETE_CUT_ALLOW", "qty": 1, "phase": "rough"},
+        {"item": "COND PVC SCH40 075", "qty": 20, "phase": "rough"},
+        {"item": "PVC E940E", "qty": 2, "phase": "rough"}
+      ],
+      "labor_hours": {"rough": 3.0}
+    }
+  },
+  "finish_subs": {
+    "la": {
+      "REC_15_TR": "PNS 3232TRLA",
+      "REC_GFCI_15": "PNS 1597TRLA",
+      "SW_SP_15": "PNS TM870LA",
+      "SW_3W_15": "PNS TM873LA",
+      "SW_4W_15": "PNS TM874LA",
+      "DIMMER_LED": "LUT DVCL-153P-LA",
+      "PLATE_1G": "PNS TP8LA",
+      "PLATE_1G_DEC": "PNS TP26LA"
+    },
+    "iv": {
+      "REC_15_TR": "PNS 3232TRI",
+      "REC_GFCI_15": "PNS 1597TRI",
+      "SW_4W_15": "PNS TM874I",
+      "PLATE_1G": "PNS TP8I",
+      "PLATE_1G_DEC": "PNS TP26I"
+    }
+  }
+}
